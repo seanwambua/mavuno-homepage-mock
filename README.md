@@ -1,1 +1,110 @@
-MyMavuno homepage concept — layout comparison (v1 deck on top vs v2 slider beneath Events).
+# MyMavuno — Mobile Homepage Concept & Layout Comparison
+
+A self-contained, high-fidelity UI/UX mock of the **MyMavuno** member home screen (Mavuno Church), plus a side-by-side **layout comparison** page with three page-order variants. Built as static HTML/CSS/JS — no build step, no dependencies except the Poppins webfont from Google Fonts and YouTube thumbnails.
+
+**Live:** https://seanwambua.github.io/mavuno-homepage-mock/homepage-compare.html
+
+---
+
+## Pages
+
+| File | What it is |
+| --- | --- |
+| `homepage-compare.html` | Side-by-side comparison of **Version 1, 2 and 3**. Each version is an iframe of `homepage-concept.html` with a `?layout=` query. |
+| `homepage-concept.html` | The full phone mock (372 × 760 frame) with all interactions, overlays, themes and states. Default = Version 1. |
+
+### Layout versions
+
+| Version | Query | Order inside the phone (below the header) |
+| --- | --- | --- |
+| **1** | `?layout=1` (default) | Today deck → Verse of the day → Quick-action tiles → Resources → Explore Mavuno |
+| **2** | `?layout=2` | Verse of the day → Quick-action tiles → Today deck (beneath **Events**) → Resources → Explore Mavuno |
+| **3** | `?layout=3` | Today deck (top) → Quick-action tiles → Verse of the day (after **Events**) → Resources → Explore Mavuno |
+
+Add `&nw=1` to skip the welcome overlay (used by the comparison page), `&theme=dark` to force dark mode and `&tz=<IANA zone>` to override the timezone used for the time-of-day greeting (defaults to `Africa/Nairobi`).
+
+---
+
+## UI / UX guide
+
+### 1. Visual language
+
+- **Brand orange** `#F04E23`; deep ink `#1B1614`; paper `#FAF7F4`.
+- **Typography:** Poppins. Wordmark 32 px/800 with an orange-to-white `Mavuno`; section titles 14 px/700 with a 3 px orange bar; eyebrows 9.5 px/700 uppercase + 0.09em tracking; verse text in a serif face.
+- **Header:** curved orange gradient (`#D8461B → #C73B13`) with a gold bottom line, static `MyMavuno` wordmark (gold sheen animation on "Mavuno"), pulsing gold Star of Bethlehem button, tagline below.
+- **Top row (340 px):** hamburger · Member/Admin segmented switch · notification bell with gold unread dot · profile chip (`SW` avatar + **Ngong Road**, no location pin).
+- **Bottom nav:** Home · Services · raised orange **Give** circle (white heart-in-hands) · Inbox · Prayer.
+- **Dark mode:** `html.dark-page` page backdrop + `.phone.dark` token overrides (ink/paper/line/muted, cards, nav, toast, tiles). Triggered by the sun/moon button in the header; persisted in `localStorage` under `mymavuno-theme`; shared across every embedded phone **and** the host page (storage-event sync) so the background always matches.
+
+### 2. Today deck (card slider)
+
+- Three cards, one job each: **Community · Morning prayers** (blue), **Family night** (amber), **Bible plan** (Canonical Bible Reading 2026).
+- 92 % card width, scroll-snap, 22 px radius, 340 × ~124 px, share icon top-right on every card.
+- **Dot/arrow navigator** under the deck: 38 px circular prev/next chevrons plus three dots (active dot stretches to a 22 × 8 px orange pill). Arrows disable at the ends.
+- Auto-advances every 6.5 s, pauses while the user interacts, and holds on a card that is **Live now**.
+- Card taps open a **story-board sequence**; the share button shares; the **Read** pill on the Bible card opens the reading (not the story).
+- **Morning prayers** — Join unlocks weekdays 4:25–5:30 AM with a countdown to 4:30 AM; outside the season the foot reads **Next season 2027** and Join is disabled.
+- **Family night** — live Wednesdays 5:25–6:30 PM (countdown to 5:30 PM, Join enabled from 5:25 PM); otherwise the button becomes **Watch previous** and plays the last episode in the in-app YouTube player. Live state shows "Live now" plus a pulsing red dot.
+
+### 3. Verse of the day
+
+- White card with eyebrow, two-state dot indicator, date, serif verse text, reference and two actions: solid orange **Read** then outline **Devotional**.
+- Switches between today's verse (Colossians 4:2) and the Canonical Reading verse; share icon top-right.
+- Christmas mode swaps the verse to Luke 2:11.
+
+### 4. Quick-action tiles (match staging.mavuno.church)
+
+- Full-width 340 × 54 px tiles, 16 px radius, vertical gradients sampled from the live staging home: Connect `#ED5D1E→#D54116`, Reflection `#CD3668→#A92351`, FIC `#475463→#313C49`, Events `#6F5085→#543B6B`.
+- Layout: white line icon → translucent 1 px divider → title (16.5 px/700) + subtitle (11 px/500) → chevron. **Events** carries a bold "Coming soon" line and is 64 px tall.
+- Copy: "Your Mavuno community", "Bible, devotion, journal and prayer", "Fearless Investment Co-operative", "Discover events and register to attend · Coming soon".
+
+### 5. Resources & Explore
+
+- **Resources:** minimized YouTube card (*It's Really Merry* — Pst. Kevin Kilonzi) that plays an in-app embed (with a graceful link-out fallback).
+- **Explore Mavuno:** link rows (Visit MavunoChurch.org, WhatsApp channel, Spotify) with coloured icon chips, social buttons, chevrons.
+
+### 6. Overlays & delight
+
+- **Welcome sequence:** 3-step onboarding dialog (brand gradient, dots, Next/Get started, Skip, Esc) on first visit; remembered in `localStorage` (`mavuno-welcomed`).
+- **Christmas verse card:** dark starfield card (Luke 2:11 + Isaiah 9:6 + **Amen**) with staged fade-to-black → stars → text; opens from the gold star, closes via Amen/×/Esc. After closing, the tagline swaps to "Tap the gold star for today's good news" for 8 s.
+- **Story-board overlay:** full-bleed dark story player with progress segments, serif typography, arrow/× controls, action buttons and auto-advance.
+- **Toasts** for every action (share copied, opening verse/devotional/Bible reading, player open, theme switch).
+
+### 7. Motion & accessibility
+
+- Entrance stagger on deck/tiles/section titles (`riseIn`, `slideFade`), sheen/glow on the wordmark and tagline, twinkle on stars, live-pulse ring.
+- Everything respects `prefers-reduced-motion: reduce` (animations and transforms disabled, instant scrolls).
+- Semantic roles: `navigation`, `dialog` + `aria-modal`, `tablist`, `status` live regions for toasts, `aria-pressed`/`aria-label` on toggles and share buttons, ≥ 44 px tap targets for primary controls, Esc closes all overlays.
+- Keyboard: focus-visible rings on pills, tiles, cards and dialogs; Enter/Space activates cards.
+
+### 8. Spacing rules
+
+- 16 px outer gutter; 8 px gaps inside tile/rail groups; 16 px block rhythm (14 px added under the Verse of the day and tile sections → 30 px visible breathing room); slider-to-heading gap tightened to 6 px; 44 px minimum target size.
+
+---
+
+## Run locally
+
+```bash
+# open directly
+start homepage-compare.html
+
+# or serve (needed if you want iframe DOM access / storage sync to behave like production)
+python -m http.server 8765
+# → http://localhost:8765/homepage-compare.html
+```
+
+## Deploying updates (GitHub Pages)
+
+```bash
+git add homepage-compare.html homepage-concept.html README.md
+git commit -m "Update homepage mock"
+git push
+```
+
+Pages publishes from `main` at the repository root; the site refreshes within ~1 minute.
+
+## Notes
+
+- Content is grounded in the staging member home (plan names, verses, timings, resource titles) but this is a **static concept** — buttons show toasts or open mock overlays rather than calling the backend.
+- Time-dependent states (Morning prayers, Family night) use the visitor's clock; test them with a fake clock or by changing the system date.
