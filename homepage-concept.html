@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>MyMavuno homepage · one combined concept</title>
+<script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -980,12 +981,49 @@
     .brand-wrap, .hero .welcome { transform: none !important; opacity: 1 !important; }
     .dcard { transform: none !important; opacity: 1 !important; }
     * { scroll-behavior: auto !important; }
+    .pl-ring { animation: none !important; }
   }
+
+  /* ---------- page loading animation ---------- */
+  .page-loader {
+    position: absolute; inset: 0; z-index: 90; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; color: #fff;
+    background: linear-gradient(180deg, #D8461B 0%, #C73B13 100%);
+    opacity: 1; transition: opacity .55s ease, visibility .55s ease;
+  }
+  .phone.xmas .page-loader { background: linear-gradient(180deg, #14532D 0%, #0B3B22 100%); }
+  .page-loader.done { opacity: 0; visibility: hidden; }
+  .pl-brand { font-size: 30px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  .pl-brand em { font-style: normal; color: #fff; }
+  .pl-ring {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,.28); border-top-color: #fff;
+    animation: plSpin .8s linear infinite;
+  }
+  .pl-txt { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; opacity: .85; }
+  @keyframes plSpin { to { transform: rotate(360deg); } }
+
+  /* ---------- embedded mode (inside the comparison page) ---------- */
+  html.embedded, html.embedded body { background: transparent !important; }
+  html.embedded body { padding: 0 !important; overflow: hidden; }
+  html.embedded.dark-page body { background: transparent !important; }
+  html.embedded .stage { padding: 0; }
+  html.embedded .phone {
+    width: 100%; max-width: 372px; border-radius: 0; box-shadow: none; background: transparent;
+    overflow: visible;
+  }
+  html.embedded .page-loader { border-radius: 0; }
+  html.embedded .wc-overlay, html.embedded .storyboard, html.embedded .yt-sheet, html.embedded .xmas-card, html.embedded .dark-stars, html.embedded .snow, html.embedded .readbar { border-radius: 0; }
 </style>
 </head>
 <body>
   <main class="stage">
     <div class="phone" aria-label="Phone preview of the combined MyMavuno homepage">
+      <div class="page-loader" id="pageLoader" role="status" aria-label="Loading MyMavuno">
+        <div class="pl-brand">My<em>Mavuno</em></div>
+        <span class="pl-ring" aria-hidden="true"></span>
+        <span class="pl-txt">Preparing your home…</span>
+      </div>
       <div class="readbar" id="readbar" aria-hidden="true"></div>
       <div class="dark-stars" id="darkStars" aria-hidden="true"></div>
       <div class="hero">
@@ -1329,6 +1367,21 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* ===== page loading animation ===== */
+  (function pageLoader() {
+    const loader = document.getElementById('pageLoader');
+    if (!loader) return;
+    let finished = false;
+    const finish = () => {
+      if (finished) return; finished = true;
+      setTimeout(() => loader.classList.add('done'), 350);
+      setTimeout(() => { loader.hidden = true; }, 1000);
+    };
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', finish);
+    setTimeout(finish, 2600); // safety net if a font/image stalls
+  })();
+
   const timers = new Set();
 
   /* ===== theme (light / dark) ===== */
