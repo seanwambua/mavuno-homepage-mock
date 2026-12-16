@@ -355,6 +355,16 @@
   }
   .dcard .foot { margin-top: auto; display: flex; align-items: center; gap: 10px; }
   .dcard .tap-hint { position: absolute; top: 20px; right: 46px; margin: 0; text-align: right; font-size: 7.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); line-height: 1; pointer-events: none; }
+  .dcard .tap-hint::after {
+    content: "\1F446"; position: absolute; right: 1px; top: 100%; margin-top: 2px;
+    font-size: 11px; line-height: 1; opacity: 0; transform: translateY(3px);
+    transition: opacity .18s ease; pointer-events: none;
+  }
+  .dcard:hover .tap-hint, .dcard:focus-visible .tap-hint { color: rgba(255,255,255,.88); }
+  .dcard:hover .tap-hint::after, .dcard:focus-visible .tap-hint::after {
+    opacity: .92; animation: fingerTap 1.05s ease-in-out infinite;
+  }
+  @keyframes fingerTap { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-1px); } }
   .bar { flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,.24); overflow: hidden; }
   .bar i { display: block; height: 100%; width: 43%; background: #FFD9A8; border-radius: 99px; transition: width .45s cubic-bezier(.3,.9,.3,1); }
   .pill {
@@ -961,6 +971,7 @@
     .hero-stars i { opacity: .3 !important; }
     .brand em { -webkit-text-fill-color: #fff; color: #fff; background: none; }
     .snow { display: none !important; }
+    .dcard .tap-hint::after { animation: none !important; transform: translateY(1px) !important; }
     .qpill:hover, .qpill:active, .pill:active, .card-share:active, .dnav-arrow:active { transform: none !important; }
     .rv { opacity: 1 !important; transform: none !important; }
     .brand-wrap, .hero .welcome { transform: none !important; opacity: 1 !important; }
