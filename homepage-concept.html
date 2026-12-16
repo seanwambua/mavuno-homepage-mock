@@ -347,6 +347,7 @@
     display: grid; place-items: center; font-size: 11px; font-weight: 700;
   }
   .dcard .foot { margin-top: auto; display: flex; align-items: center; gap: 10px; }
+  .dcard .tap-hint { display: block; margin-top: 6px; text-align: center; font-size: 7.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5); line-height: 1; }
   .bar { flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,.24); overflow: hidden; }
   .bar i { display: block; height: 100%; width: 43%; background: #FFD9A8; border-radius: 99px; transition: width .45s cubic-bezier(.3,.9,.3,1); }
   .pill {
@@ -1024,6 +1025,8 @@
                   Join
                 </button>
               </div>
+            
+              <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
             <article class="dcard family" tabindex="0" aria-label="Community card: Family night">
               <button class="card-share" type="button" data-share="Family night" aria-label="Share Family night">
@@ -1043,6 +1046,8 @@
                   <span id="familyJoinLabel">Watch</span>
                 </button>
               </div>
+            
+              <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
             <article class="dcard plan" tabindex="0" aria-label="Bible plan card">
               <button class="card-share" type="button" data-share="Canonical Bible Reading 2026" aria-label="Share Bible plan">
@@ -1055,6 +1060,8 @@
                 <div class="bar" aria-hidden="true"><i style="width:2%;background:#C9A6F5"></i></div>
                 <button class="pill" id="planRead" type="button">Read</button>
               </div>
+            
+              <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
           </div>
           <button class="dnav-arrow deck-arrow" id="deckPrev" type="button" aria-label="Previous card">
