@@ -242,11 +242,13 @@
   .welcome { text-align: center; font-size: 13px; font-weight: 600; margin: 6px 0 0; color: rgba(255,255,255,.96); letter-spacing: .005em; }
   .welcome.greet-left { text-align: left; font-size: 13.5px; margin: 9px 0 0 2px; padding: 0; }
   .hero-link {
-    display: block; margin: 5px auto 0; border: 0; background: transparent; padding: 3px 8px;
+    display: flex; width: fit-content; align-items: center; gap: 2px; margin: 5px auto 0; border: 0; background: transparent; padding: 3px 8px;
     color: #fff; font-family: inherit; font-size: 10px; font-weight: 500; letter-spacing: .03em;
     text-decoration: none; opacity: .68; cursor: pointer; transition: opacity .15s ease;
   }
+  .hero-link .hl-arrow { width: 11px; height: 11px; flex: none; opacity: .8; transition: transform .18s ease, opacity .18s ease; }
   .hero-link:hover { opacity: .95; }
+  .hero-link:hover .hl-arrow { transform: translateX(2px); opacity: 1; }
   .hero-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
 
   .screen { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 4px 0 44px; }
@@ -1018,7 +1020,7 @@
           <svg class="swoosh" viewBox="0 0 62 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2.6C18 6.4 44 6.4 60 2.6" fill="none" stroke="#FBB040" stroke-width="2.6" stroke-linecap="round"/></svg>
         </div>
         <p class="hero-tag" id="tagLine">Welcome to the Mavuno Church ecosystem.</p>
-        <button class="hero-link" id="gettingStarted" type="button">Getting started</button>
+        <button class="hero-link" id="gettingStarted" type="button">Getting started<svg class="hl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></button>
       </div>
 
       <div class="screen" id="screen">
