@@ -241,6 +241,14 @@
   .swoosh { width: 62px; height: 6px; margin-top: 2px; margin-left: 26px; display: block; }
   .welcome { text-align: center; font-size: 13px; font-weight: 600; margin: 6px 0 0; color: rgba(255,255,255,.96); letter-spacing: .005em; }
   .welcome.greet-left { text-align: left; font-size: 13.5px; margin: 9px 0 0 2px; padding: 0; }
+  .hero-link {
+    display: block; margin: 5px auto 0; border: 0; background: transparent; padding: 3px 8px;
+    color: #fff; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: .01em;
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.65);
+    opacity: .95; cursor: pointer; transition: opacity .15s ease;
+  }
+  .hero-link:hover { opacity: 1; text-decoration-color: #fff; }
+  .hero-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
 
   .screen { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 4px 0 44px; }
   .screen::-webkit-scrollbar { display: none; }
@@ -1000,6 +1008,7 @@
           <svg class="swoosh" viewBox="0 0 62 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2.6C18 6.4 44 6.4 60 2.6" fill="none" stroke="#FBB040" stroke-width="2.6" stroke-linecap="round"/></svg>
         </div>
         <p class="hero-tag" id="tagLine">Welcome to the Mavuno Church ecosystem.</p>
+        <button class="hero-link" id="gettingStarted" type="button">Getting started</button>
       </div>
 
       <div class="screen" id="screen">
@@ -1421,6 +1430,20 @@
     else closeWelcome();
   });
   $('#wcSkip').addEventListener('click', closeWelcome);
+  function openWelcome() {
+    clearTimeout(wcTimer);
+    wcIndex = 0;
+    if (typeof hideStarHint === 'function') hideStarHint();
+    wcOverlay.hidden = false;
+    renderWelcome();
+  }
+  const gettingStarted = $('#gettingStarted');
+  if (gettingStarted) {
+    gettingStarted.addEventListener('click', () => {
+      if (typeof openXmasCard === 'function') { /* no-op: welcome first */ }
+      openWelcome();
+    });
+  }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !wcOverlay.hidden) closeWelcome();
   });
