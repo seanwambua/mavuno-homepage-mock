@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyMavuno homepage · layout comparison (v1 vs v2)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #FAF7F4; color: #1B1614;
+    font-family: "Poppins", "Segoe UI", ui-sans-serif, system-ui, sans-serif; }
+  .wrap { display: flex; gap: 28px; justify-content: center; align-items: flex-start; flex-wrap: wrap; padding: 22px 18px 40px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .02em; background: #fff; border: 1px solid rgba(27,22,20,.1);
+    border-radius: 999px; padding: 7px 14px; box-shadow: 0 2px 8px -4px rgba(27,22,20,.2); }
+  .tag b { color: #F04E23; }
+  .frame { width: 420px; height: 880px; border: 0; border-radius: 40px; background: transparent; }
+  @media (max-width: 900px) { .frame { width: 100%; max-width: 372px; height: 840px; } .wrap { gap: 18px; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="col">
+      <div class="tag"><b>Version 1</b> · Today deck on top</div>
+      <iframe class="frame" title="Version 1: deck on top" src="homepage-concept.html?layout=1&amp;nw=1"></iframe>
+    </div>
+    <div class="col">
+      <div class="tag"><b>Version 2</b> · Slider beneath the Events button</div>
+      <iframe class="frame" title="Version 2: slider beneath Events" src="homepage-concept.html?layout=2&amp;nw=1"></iframe>
+    </div>
+  </div>
+</body>
+</html>
