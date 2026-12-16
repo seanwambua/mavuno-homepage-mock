@@ -359,12 +359,12 @@
   .dcard .tap-hint { position: absolute; top: 20px; right: 46px; margin: 0; text-align: right; font-size: 7.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); line-height: 1; pointer-events: none; }
   .dcard .tap-hint::after {
     content: "\1F446"; position: absolute; right: 1px; top: 100%; margin-top: 2px;
-    font-size: 11px; line-height: 1; opacity: 0; transform: translateY(3px);
-    transition: opacity .18s ease; pointer-events: none;
+    font-size: 11px; line-height: 1; opacity: .62; transform: translateY(2px);
+    animation: fingerTap 1.6s ease-in-out infinite; transition: opacity .18s ease; pointer-events: none;
   }
   .dcard:hover .tap-hint, .dcard:focus-visible .tap-hint { color: rgba(255,255,255,.88); }
   .dcard:hover .tap-hint::after, .dcard:focus-visible .tap-hint::after {
-    opacity: .92; animation: fingerTap 1.05s ease-in-out infinite;
+    opacity: .95; animation-duration: 1.05s;
   }
   @keyframes fingerTap { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-1px); } }
   .bar { flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,.24); overflow: hidden; }
