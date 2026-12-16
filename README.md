@@ -2,7 +2,9 @@
 
 A self-contained, high-fidelity UI/UX mock of the **MyMavuno** member home screen (Mavuno Church), plus a side-by-side **layout comparison** page with three page-order variants. Built as static HTML/CSS/JS — no build step, no dependencies except the Poppins webfont from Google Fonts and YouTube thumbnails.
 
-**Live:** https://seanwambua.github.io/mavuno-homepage-mock/homepage-compare.html
+**Live (single link):** https://seanwambua.github.io/mavuno-homepage-mock/ → redirects to the comparison page
+**Comparison:** https://seanwambua.github.io/mavuno-homepage-mock/homepage-compare.html
+**Repo (source of truth):** https://github.com/seanwambua/mavuno-homepage-mock
 
 ---
 
