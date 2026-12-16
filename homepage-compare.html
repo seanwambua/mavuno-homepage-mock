@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>MyMavuno homepage · layout comparison (v1 vs v2 vs v3)</title>
 <style>
   * { box-sizing: border-box; }
@@ -50,6 +51,15 @@
       try { apply(localStorage.getItem('mymavuno-theme') === 'dark'); } catch (e) {}
       window.addEventListener('storage', function (e) {
         if (e.key === 'mymavuno-theme') apply(e.newValue === 'dark');
+      });
+    })();
+    // load every demo phone fresh so all versions pick up the latest mock (no stale cache)
+    (function () {
+      var stamp = Date.now();
+      document.querySelectorAll('iframe.frame').forEach(function (f) {
+        var src = f.getAttribute('src');
+        if (!src) return;
+        f.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'cb=' + stamp;
       });
     })();
   </script>
