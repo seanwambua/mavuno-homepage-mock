@@ -40,11 +40,12 @@ Add `&nw=1` to skip the welcome overlay (used by the comparison page), `&theme=d
 
 ### 2. Today deck (card slider)
 
-- Three cards, one job each: **Community · Morning prayers** (blue), **Family night** (amber), **Bible plan** (Canonical Bible Reading 2026).
+- Four cards, one job each: **Community · Morning prayers** (blue), **Family night** (amber), **Bible plan** (Canonical Bible Reading 2026), **Did you know?** (green).
 - 92 % card width, scroll-snap, 22 px radius, 340 × ~124 px, share icon top-right on every card.
-- **Dot/arrow navigator** under the deck: 38 px circular prev/next chevrons plus three dots (active dot stretches to a 22 × 8 px orange pill). Arrows disable at the ends.
+- **Dot/arrow navigator** under the deck: 38 px circular prev/next chevrons plus four dots (active dot stretches to a 22 × 8 px orange pill). Arrows disable at the ends.
 - Auto-advances every 6.5 s, pauses while the user interacts, and holds on a card that is **Live now**.
 - Card taps open a **story-board sequence**; the share button shares; the **Read** pill on the Bible card opens the reading (not the story).
+- **Did you know?** — rotating facts (Mavuno means harvest / 66 books / Psalms); **Another one** cycles the fact in place, the card tap opens a 3-slide story.
 - **Morning prayers** — Join unlocks weekdays 4:25–5:30 AM with a countdown to 4:30 AM; outside the season the foot reads **Next season 2027** and Join is disabled.
 - **Family night** — live Wednesdays 5:25–6:30 PM (countdown to 5:30 PM, Join enabled from 5:25 PM); otherwise the button becomes **Watch previous** and plays the last episode in the in-app YouTube player. Live state shows "Live now" plus a pulsing red dot.
 
