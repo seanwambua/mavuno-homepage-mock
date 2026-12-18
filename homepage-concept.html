@@ -1133,6 +1133,19 @@
             
               <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
+            <article class="dcard prayer" id="fastCard" tabindex="0" aria-label="21 Days of Fasting card">
+              <button class="card-share" type="button" data-share="21 Days of Fasting" aria-label="Share 21 Days of Fasting">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/></svg>
+              </button>
+              <div class="eyebrow" style="color:#FFD9C2">Season</div>
+              <h3 style="margin-top:6px">21 Days of Fasting</h3>
+              <p id="fastDay">8 to 28 Dec · Day 9 of 21</p>
+              <div class="foot">
+                <div class="bar" aria-hidden="true"><i id="fastBar" style="width:43%;background:#FFD9A8"></i></div>
+                <button class="pill" id="fastDone" type="button">Mark done</button>
+              </div>
+              <span class="tap-hint" aria-hidden="true">Tap here</span>
+            </article>
             <article class="dcard fact" id="factCard" tabindex="0" aria-label="Did you know card">
               <button class="card-share" type="button" data-share="Did you know" aria-label="Share Did you know">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/></svg>
@@ -1158,7 +1171,8 @@
               <button type="button" role="tab" class="on" aria-selected="true" data-i="0" aria-label="Morning prayers"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="1" aria-label="Family night"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="2" aria-label="Bible plan"><i></i></button>
-              <button type="button" role="tab" aria-selected="false" data-i="3" aria-label="Did you know"><i></i></button>
+              <button type="button" role="tab" aria-selected="false" data-i="3" aria-label="21 Days of Fasting"><i></i></button>
+              <button type="button" role="tab" aria-selected="false" data-i="4" aria-label="Did you know"><i></i></button>
             </div>
           </div>
         </div>
@@ -1898,6 +1912,28 @@
     e.stopPropagation();
     phoneToast('Opening Bible Reading 2026');
   });
+  /* ===== 21 Days of Fasting card ===== */
+  const fastCard = $('#fastCard');
+  const fastDone = $('#fastDone');
+  const fastDay = $('#fastDay');
+  const fastBar = $('#fastBar');
+  if (fastDone) fastDone.addEventListener('click', e => {
+    e.stopPropagation();
+    const on = fastDone.classList.toggle('done');
+    fastDone.textContent = on ? 'Done ✓' : 'Mark done';
+    if (fastDay) fastDay.textContent = on ? '8 to 28 Dec · Day 10 of 21' : '8 to 28 Dec · Day 9 of 21';
+    if (fastBar) fastBar.style.width = on ? '48%' : '43%';
+    phoneToast(on ? 'Day 9 marked done' : 'Day 9 unmarked');
+  });
+  if (fastCard) {
+    fastCard.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
+      if (typeof openCardSeq === 'function') openCardSeq('fast');
+    });
+    fastCard.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) { e.preventDefault(); openCardSeq('fast'); }
+    });
+  }
   /* ===== Did you know card ===== */
   const factCard = $('#factCard');
   const factNext = $('#factNext');
@@ -2292,6 +2328,18 @@
         { kicker: 'Reflection', title: 'Sit with it a moment',
           question: 'Where has God been faithful to you this year that you have not stopped to name — and what would you say to Him about it?',
           action: { label: 'Journal', toast: 'Opening your journal' } }
+      ]
+    },
+    fast: {
+      bg: 'radial-gradient(120% 90% at 85% 0%, #E77A4B 0%, #8E3A57 46%, #2A1B38 100%)',
+      slides: [
+        { kicker: 'Season · Prayer & Fasting', title: '21 Days of Fasting',
+          text: '8 to 28 December — three weeks set apart to seek God together as a church family.',
+          stats: [ { value: '9', label: 'of 21 days' }, { value: '43%', label: 'complete' } ] },
+        { kicker: 'Today · Day 9', title: 'Our families',
+          text: 'Pray for households across Mavuno — for peace at home, God’s provision and His presence in every room.' },
+        { kicker: 'Keep going', title: 'One day at a time',
+          text: 'Mark each day done on the card and let the Word shape your fast. The 24-hour prayer chain covers the whole season.' }
       ]
     },
     fact: {
