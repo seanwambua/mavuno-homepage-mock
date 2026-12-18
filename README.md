@@ -25,6 +25,8 @@ A self-contained, high-fidelity UI/UX mock of the **MyMavuno** member home scree
 
 Add `&nw=1` to skip the welcome overlay (used by the comparison page), `&theme=dark` to force dark mode and `&tz=<IANA zone>` to override the timezone used for the time-of-day greeting (defaults to `Africa/Nairobi`).
 
+Comparison page extras: one shared page loader, an eye toggle beside each version title to hide/show its preview (hidden versions drop to a chip row below so the remaining phones stay side by side), theme synced across all three phones, and mobile-only sticky version labels that hide on scroll-down and return on scroll-up.
+
 ---
 
 ## UI / UX guide

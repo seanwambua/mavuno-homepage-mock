@@ -27,6 +27,8 @@
   .col.demo-hidden .view-toggle .eye-off { display: block; }
   .col.demo-hidden .frame { display: none; }
   .col.demo-hidden .tag { opacity: .72; }
+  /* hidden previews drop to their own row so the remaining phones stay side by side, centred */
+  .wrap .col.demo-hidden { order: 10; flex-basis: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; }
   html.dark .view-toggle { background: rgba(255,255,255,.1); }
   html.dark .view-toggle:hover { background: rgba(255,255,255,.18); }
   .tag { transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .25s ease, opacity .25s ease; }
