@@ -2191,7 +2191,7 @@
       steps.push({ target: '.hero-menu', title: 'New members waiting for approval',
         text: GS_ROLE.pendingApprovals + ' people are waiting for your approval. Find them under Shepherding.' });
     }
-    steps.push({ target: '#menuMyDisciples', title: 'Approve Disciples', menu: true,
+    steps.push({ target: '#menuMyDisciples', title: 'Approve Disciples', ov: 'menu',
       text: 'People waiting for your approval live here. Tap to review and approve them.' });
     if (GS_ROLE.leader) {
       steps.push({ target: '.switch', title: 'Member or Admin',
@@ -2211,8 +2211,8 @@
       text: 'Swipe for services, your Bible plan and 21 Days of Fasting.' },
     { target: '.votd', title: 'Verse of the day',
       text: "Tap Read for today's verse, or open the Devotional." },
-    { target: '.qpills .q1', title: 'Connect to your people',
-      text: 'Tap Connect to find or confirm your Discipleship Group.' }
+    { target: '#connectOv .ov-tabs', sort: '.qpills .q1', ov: 'connect', title: 'Connect to your people',
+      text: 'Find or confirm your Discipleship Group here.' }
   ];
   const gsFooterSteps = [
     { target: '.bnav', title: 'Always one tap away',
@@ -2221,7 +2221,7 @@
   // layouts 2 and 3 reorder the cards, tiles and verse — read the live order so the tour flows top-down
   function gsBuildPageSteps() {
     const pos = sel => { const el = $(sel); return el ? el.getBoundingClientRect().top + gsScreen.scrollTop : 0; };
-    const body = gsBodySteps.slice().sort((a, b) => pos(a.target) - pos(b.target));
+    const body = gsBodySteps.slice().sort((a, b) => pos(a.sort || a.target) - pos(b.sort || b.target));
     return [...gsHeaderSteps, ...body, ...gsFooterSteps];
   }
   let gsSteps = gsBuildPageSteps();
@@ -2235,7 +2235,7 @@
   gsBuildDots();
   let gsIndex = 0;
   let gsOpen = false;
-  let gsMenuForStep = false;
+  let gsOvForStep = null;
   let gsRaf = 0;
   let gsLastKey = '';
   let gsPrevFocus = null;
@@ -2401,8 +2401,13 @@
 
   function gsRender(scroll) {
     const s = gsSteps[gsIndex];
-    if (s.menu && !gsMenuForStep) { gsMenuForStep = true; openOv('menu', { force: true }); }
-    else if (!s.menu && gsMenuForStep) { gsMenuForStep = false; closeOv(); if (gsTour.kind === 'page') gsSetPageInert(true); }
+    const wantOv = s.ov || null;
+    if (wantOv !== gsOvForStep) {
+      if (gsOvForStep) closeOv();
+      gsOvForStep = wantOv;
+      if (wantOv) openOv(wantOv, { force: true });
+      else if (gsTour.kind === 'page') gsSetPageInert(true);
+    }
     if (typeof s.before === 'function') s.before();
     $('#gsCount').textContent = `Step ${gsIndex + 1} of ${gsSteps.length}`;
     $('#gsTitle').textContent = s.title;
@@ -2468,7 +2473,7 @@
     gsOpen = false;
     gsAutoCancel();
     cancelAnimationFrame(gsRaf);
-    if (gsMenuForStep) { gsMenuForStep = false; closeOv(); }
+    if (gsOvForStep) { gsOvForStep = null; closeOv(); }
     gsOverlay.hidden = true;
     try { localStorage.setItem(gsTour.key, '1'); } catch (e) {}
     if (gsTour.kind === 'page') {
