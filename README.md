@@ -67,7 +67,7 @@ Add `&nw=1` to skip the welcome overlay (used by the comparison page), `&theme=d
 
 ### 6. Overlays & delight
 
-- **Welcome sequence:** 3-step onboarding dialog (brand gradient, dots, Next/Get started, Skip, Esc) on first visit; remembered in `localStorage` (`mavuno-welcomed`).
+- **Welcome sequence:** 5-step guided tour (brand gradient, step kicker, icon, title, body, "Where" location chip, dots, Next/Get started, Skip, Esc) on first visit; remembered in `localStorage` (`mavuno-welcomed`). Steps: Your home → Connect (start with your people, find or confirm a DG) → Lead a DG (Leader → New members approval queues) → Your group (Manage group: invite link/QR, apprentices, members) → Get around (bottom bar and menu). Replayed from the "Getting started" link under the tagline. Each step auto-advances after 4.6 s.
 - **Christmas verse card:** dark starfield card (Luke 2:11 + Isaiah 9:6 + **Amen**) with staged fade-to-black → stars → text; opens from the gold star, closes via Amen/×/Esc. After closing, the tagline swaps to "Tap the gold star for today's good news" for 8 s.
 - **Story-board overlay:** full-bleed dark story player with progress segments, serif typography, arrow/× controls, action buttons and auto-advance.
 - **Toasts** for every action (share copied, opening verse/devotional/Bible reading, player open, theme switch).
