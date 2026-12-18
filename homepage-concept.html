@@ -56,7 +56,9 @@
     border-bottom: 2px solid #F7A23B;
   }
   .hero-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-  .hero-menu { width: 26px; height: 26px; border: 0; background: transparent; color: #fff; display: grid; place-items: center; padding: 0; flex: none; }
+  .hero-menu { width: 26px; height: 26px; border: 0; background: transparent; color: #fff; display: grid; place-items: center; padding: 0; flex: none; position: relative; }
+  .hero-menu .menu-dot { position: absolute; top: -2px; right: -3px; min-width: 13px; height: 13px; padding: 0 3px; border-radius: 99px; background: #FFD9A8; color: #7A2A0C; font-size: 8px; font-weight: 800; line-height: 13px; text-align: center; box-shadow: 0 0 0 1.5px #D8461B; pointer-events: none; }
+  .menu-item .mi-badge { margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #F04E23; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 18px; text-align: center; flex: none; }
   .hero-menu:hover { background: rgba(255,255,255,.14); border-radius: 50%; }
   .hero-menu svg { width: 20px; height: 20px; }
   .switch { display: flex; background: rgba(255,255,255,.16); border-radius: 999px; padding: 3px; }
@@ -1293,8 +1295,9 @@
       <div class="hero">
         <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
         <div class="hero-row">
-          <button class="hero-menu" type="button" aria-label="Open menu">
+          <button class="hero-menu" type="button" aria-label="Open menu, 2 new members waiting for approval">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span class="menu-dot" id="menuPendingDot" aria-hidden="true">2</span>
           </button>
           <div class="switch" role="tablist" aria-label="Portal view">
             <button type="button" role="tab" aria-selected="true" class="on">Member</button>
@@ -2158,6 +2161,9 @@
 
   const SESSIONS_RESUME = new Date(2027, 0, 1, 0, 0, 0); // sessions return next season 2027
 
+  /* ===== tour role state (demo): Alex leads a DG and has new members waiting ===== */
+  const GS_ROLE = { leader: true, pendingApprovals: 2 };
+
   /* ===== getting started: anchored homepage tour ===== */
   const gsOverlay = $('#welcomeOverlay');
   const gsSpot = $('#gsSpot');
@@ -2166,16 +2172,28 @@
   const gsScreen = $('#screen');
   const heroEl = $('.hero');
   const bnavEl = $('.bnav');
-  const gsHeaderSteps = [
-    { target: '.hero-menu', title: 'Open the menu',
-      text: 'Connect, serving and groups.' },
-    { target: '.switch', title: 'Member or Admin',
-      text: 'Switch between member and admin.' },
-    { target: '#notifBtn', title: 'Notifications',
-      text: 'Alerts and updates land here.' },
-    { target: '.me', title: 'Your campus',
-      text: 'Your campus sets what you see.' }
-  ];
+  function gsHeaderStepsFor() {
+    const steps = [
+      { target: '.hero-menu', title: 'Open the menu',
+        text: 'Connect, serving and groups.' }
+    ];
+    if (GS_ROLE.pendingApprovals > 0) {
+      steps.push({ target: '.hero-menu', title: 'New members waiting for approval',
+        text: GS_ROLE.pendingApprovals + ' people are waiting for your approval. Open the menu, then Leader, then New Members.' });
+    }
+    if (GS_ROLE.leader) {
+      steps.push({ target: '.switch', title: 'Member or Admin',
+        text: 'Leaders can switch between member and admin.' });
+    }
+    steps.push(
+      { target: '#notifBtn', title: 'Notifications',
+        text: 'Alerts and updates land here.' },
+      { target: '.me', title: 'Your campus',
+        text: 'Your campus sets what you see.' }
+    );
+    return steps;
+  }
+  const gsHeaderSteps = gsHeaderStepsFor();
   const gsBodySteps = [
     { target: '.deckshell', title: "Today's cards",
       text: 'Swipe for services, your Bible plan and 21 Days of Fasting.' },
@@ -3673,7 +3691,7 @@
         { label: 'Fearless Institute', icon: 'star', toast: 'Opening Fearless Institute' }
       ] },
       { id: 'leader', title: 'Leader', open: false, items: [
-        { label: 'New Members', icon: 'users', toast: 'Opening New Members' },
+        { label: 'New Members', icon: 'users', toast: 'Opening New Members', badge: GS_ROLE.pendingApprovals || 0 },
         { label: 'Team Performance', icon: 'poll', toast: 'Opening Team Performance' },
         { label: 'Goals', icon: 'star', toast: 'Opening Goals' }
       ] },
@@ -3685,7 +3703,7 @@
       ] }
     ];
     const itemHtml = it => '<button class="menu-item" type="button" data-act="' + (it.act || '') + '" data-toast="' + (it.toast || '') + '">' +
-      ic(ICONS[it.icon] || '') + it.label + '</button>';
+      ic(ICONS[it.icon] || '') + it.label + (it.badge ? '<span class="mi-badge" aria-label="' + it.badge + ' waiting for approval">' + it.badge + '</span>' : '') + '</button>';
     let mhtml = topItems.map(itemHtml).join('');
     mhtml += '<button class="menu-item" type="button" id="menuDark" aria-pressed="false">' + ic(ICONS.moon) +
       '<span>Dark mode</span><span class="menu-switch" id="menuDarkSw" aria-hidden="true"></span></button>';
