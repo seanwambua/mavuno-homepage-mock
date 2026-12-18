@@ -2191,8 +2191,8 @@
       steps.push({ target: '.hero-menu', title: 'New members waiting for approval',
         text: GS_ROLE.pendingApprovals + ' people are waiting for your approval. Find them under Shepherding.' });
     }
-    steps.push({ target: '#menuMyDisciples', title: 'My Disciples', menu: true,
-      text: 'The people you lead live here. Tap to see and follow up with them.' });
+    steps.push({ target: '#menuMyDisciples', title: 'Approve Disciples', menu: true,
+      text: 'People waiting for your approval live here. Tap to review and approve them.' });
     if (GS_ROLE.leader) {
       steps.push({ target: '.switch', title: 'Member or Admin',
         text: 'Leaders can switch between member and admin.' });
@@ -3751,7 +3751,7 @@
     ];
     const sections = [
       { id: 'leader', title: 'Shepherding', open: true, flat: true, items: [
-        { label: 'My Disciples', icon: 'users', toast: 'Opening My Disciples', badge: GS_ROLE.pendingApprovals || 0, id: 'menuMyDisciples' },
+        { label: 'Approve Disciples', icon: 'users', toast: 'Opening Approve Disciples', badge: GS_ROLE.pendingApprovals || 0, id: 'menuMyDisciples' },
         { label: 'Attendance', icon: 'clipboard', toast: 'Opening Attendance' },
         { label: 'Prayer Requests', icon: 'users', toast: 'Opening Prayer Requests' }
       ] },
