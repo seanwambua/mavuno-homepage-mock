@@ -104,7 +104,7 @@ python -m http.server 8765
 ## Deploying updates (GitHub Pages)
 
 ```bash
-git add homepage-compare.html homepage-concept.html README.md
+git add index.html homepage-compare.html homepage-concept.html privacy.html README.md
 git commit -m "Update homepage mock"
 git push
 ```
