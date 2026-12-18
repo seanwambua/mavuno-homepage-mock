@@ -1600,18 +1600,13 @@
   const welcomeDefault = welcomeLine ? welcomeLine.textContent : '';
   let starHintTimer = null;
   function showStarHint() {
-    if (!brandStar || !welcomeLine) return;
-    welcomeLine.textContent = "Tap the gold star for today's good news";
-    welcomeLine.classList.add('hint');
+    if (!brandStar) return;
     brandStar.classList.add('hint');
     clearTimeout(starHintTimer);
     starHintTimer = setTimeout(hideStarHint, 8000);
   }
   function hideStarHint() {
     clearTimeout(starHintTimer);
-    if (!welcomeLine) return;
-    welcomeLine.textContent = welcomeDefault;
-    welcomeLine.classList.remove('hint');
     if (brandStar) brandStar.classList.remove('hint');
   }
   function buildStarfield() {
