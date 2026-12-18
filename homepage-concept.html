@@ -2185,12 +2185,14 @@
   function gsHeaderStepsFor() {
     const steps = [
       { target: '.hero-menu', title: 'Open the menu',
-        text: 'Connect, serving and groups.' }
+        text: 'Connect, Reflection, Calendar and more.' }
     ];
     if (GS_ROLE.pendingApprovals > 0) {
       steps.push({ target: '.hero-menu', title: 'New members waiting for approval',
-        text: GS_ROLE.pendingApprovals + ' people are waiting for your approval. Open the menu, then Shepherding, then My Disciples.' });
+        text: GS_ROLE.pendingApprovals + ' people are waiting for your approval. Find them under Shepherding.' });
     }
+    steps.push({ target: '#menuMyDisciples', title: 'My Disciples', menu: true,
+      text: 'The people you lead live here. Tap to see and follow up with them.' });
     if (GS_ROLE.leader) {
       steps.push({ target: '.switch', title: 'Member or Admin',
         text: 'Leaders can switch between member and admin.' });
@@ -2233,6 +2235,7 @@
   gsBuildDots();
   let gsIndex = 0;
   let gsOpen = false;
+  let gsMenuForStep = false;
   let gsRaf = 0;
   let gsLastKey = '';
   let gsPrevFocus = null;
@@ -2398,6 +2401,8 @@
 
   function gsRender(scroll) {
     const s = gsSteps[gsIndex];
+    if (s.menu && !gsMenuForStep) { gsMenuForStep = true; openOv('menu', { force: true }); }
+    else if (!s.menu && gsMenuForStep) { gsMenuForStep = false; closeOv(); if (gsTour.kind === 'page') gsSetPageInert(true); }
     if (typeof s.before === 'function') s.before();
     $('#gsCount').textContent = `Step ${gsIndex + 1} of ${gsSteps.length}`;
     $('#gsTitle').textContent = s.title;
@@ -2463,6 +2468,7 @@
     gsOpen = false;
     gsAutoCancel();
     cancelAnimationFrame(gsRaf);
+    if (gsMenuForStep) { gsMenuForStep = false; closeOv(); }
     gsOverlay.hidden = true;
     try { localStorage.setItem(gsTour.key, '1'); } catch (e) {}
     if (gsTour.kind === 'page') {
@@ -3490,8 +3496,8 @@
       if (back) back.focus({ preventScroll: true });
     }
   }
-  function openOv(name) {
-    if (tourIsOpen()) return;
+  function openOv(name, opts) {
+    if (tourIsOpen() && !(opts && opts.force)) return;
     const target = ovs[name];
     if (!target) return;
     const first = ovOpen === null;
@@ -3745,7 +3751,7 @@
     ];
     const sections = [
       { id: 'leader', title: 'Shepherding', open: true, flat: true, items: [
-        { label: 'My Disciples', icon: 'users', toast: 'Opening My Disciples', badge: GS_ROLE.pendingApprovals || 0 },
+        { label: 'My Disciples', icon: 'users', toast: 'Opening My Disciples', badge: GS_ROLE.pendingApprovals || 0, id: 'menuMyDisciples' },
         { label: 'Attendance', icon: 'clipboard', toast: 'Opening Attendance' },
         { label: 'Prayer Requests', icon: 'users', toast: 'Opening Prayer Requests' }
       ] },
@@ -3762,7 +3768,7 @@
         { label: 'Support', icon: 'help', toast: 'Opening Support' }
       ] }
     ];
-    const itemHtml = it => '<button class="menu-item" type="button" data-act="' + (it.act || '') + '" data-toast="' + (it.toast || '') + '">' +
+    const itemHtml = it => '<button class="menu-item" type="button"' + (it.id ? ' id="' + it.id + '"' : '') + ' data-act="' + (it.act || '') + '" data-toast="' + (it.toast || '') + '">' +
       ic(ICONS[it.icon] || '') + it.label + (it.badge ? '<span class="mi-badge" aria-label="' + it.badge + ' waiting for approval">' + it.badge + '</span>' : '') + '</button>';
     let mhtml = topItems.map(itemHtml).join('');
     mhtml += '<button class="menu-item" type="button" id="menuDark" aria-pressed="false">' + ic(ICONS.moon) +
