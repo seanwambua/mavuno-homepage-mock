@@ -3337,18 +3337,11 @@
   });
 
   /* ===== layout variants =====
-     ?layout=2 -> tiles first, slider beneath Events
-     ?layout=3 -> slider on top (after header), tiles, then Verse of the day ===== */
+     ?layout=1 (default) -> slider on top, tiles, then Verse of the day
+     ?layout=2 -> slider on top, Verse of the day, then tiles (source order)
+     ?layout=3 -> Verse of the day, tiles, slider beneath Events ===== */
   const layoutParam = new URLSearchParams(location.search).get('layout');
-  if (layoutParam === '2') {
-    const qpillsEl = document.querySelector('.qpills');
-    const deckEl = document.querySelector('.deckwrap');
-    if (qpillsEl && deckEl) {
-      qpillsEl.after(deckEl);
-      updateDeckDepth();
-      deckSync(loadDeckIndex());
-    }
-  } else if (layoutParam === '3') {
+  if (layoutParam !== '2' && layoutParam !== '3') {
     const qpillsEl = document.querySelector('.qpills');
     const deckEl = document.querySelector('.deckwrap');
     const verseTitle = [...document.querySelectorAll('.pad')].find(el => el.querySelector('.section-title.tight'));
@@ -3357,6 +3350,14 @@
       deckEl.after(qpillsEl);
       qpillsEl.after(verseTitle);
       verseTitle.after(verseGrid);
+      updateDeckDepth();
+      deckSync(loadDeckIndex());
+    }
+  } else if (layoutParam === '3') {
+    const qpillsEl = document.querySelector('.qpills');
+    const deckEl = document.querySelector('.deckwrap');
+    if (qpillsEl && deckEl) {
+      qpillsEl.after(deckEl);
       updateDeckDepth();
       deckSync(loadDeckIndex());
     }

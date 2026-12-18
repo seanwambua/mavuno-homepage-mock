@@ -21,9 +21,9 @@ A static, self-contained HTML/CSS/JS mock of the **MyMavuno** member home screen
 
 | Version | Query | Order inside the phone (below the header) |
 | --- | --- | --- |
-| **1** | `?layout=1` (default) | Today deck → Verse of the day → Quick-action tiles → Resources → Explore Mavuno |
-| **2** | `?layout=2` | Verse of the day → Quick-action tiles → Today deck (beneath **Events**) → Resources → Explore Mavuno |
-| **3** | `?layout=3` | Today deck (top) → Quick-action tiles → Verse of the day (after **Events**) → Resources → Explore Mavuno |
+| **1** | `?layout=1` (default) | Today deck (top) → Quick-action tiles → Verse of the day (after **Events**) → Resources → Explore Mavuno |
+| **2** | `?layout=2` | Today deck → Verse of the day → Quick-action tiles → Resources → Explore Mavuno |
+| **3** | `?layout=3` | Verse of the day → Quick-action tiles → Today deck (beneath **Events**) → Resources → Explore Mavuno |
 
 Flags: `&nw=1` skips the getting-started tour (the comparison page uses it), `&theme=dark` forces dark mode, `&tz=<IANA zone>` overrides the greeting timezone (default `Africa/Nairobi`).
 
