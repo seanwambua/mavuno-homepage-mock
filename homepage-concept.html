@@ -155,7 +155,10 @@
   }
   .wc-emoji svg { width: 30px; height: 30px; }
   .wc-body h2 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-  .wc-body p { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.9); max-width: 27ch; }
+  .wc-body p { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.9); max-width: 33ch; }
+  .wc-kicker { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFE4CA; background: rgba(0,0,0,.18); border-radius: 999px; padding: 5px 10px; line-height: 1; margin: 0 0 10px; }
+  .wc-where { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.24); font-size: 10.5px; font-weight: 600; line-height: 1.2; color: #fff; text-align: left; max-width: 32ch; }
+  .wc-where b { font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE4CA; opacity: .95; flex: none; }
   .wc-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .wc-dots { display: flex; gap: 6px; align-items: center; }
   .wc-dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,.4); transition: width .2s ease, background .2s ease; }
@@ -916,8 +919,10 @@
   }
   .wc-overlay > * { position: relative; z-index: 1; }
   .wc-body.swap > * { animation: stepIn .45s cubic-bezier(.2,.7,.2,1) both; }
+  .wc-body.swap .wc-kicker { animation-delay: .03s; }
   .wc-body.swap h2 { animation-delay: .07s; }
   .wc-body.swap p { animation-delay: .14s; }
+  .wc-body.swap .wc-where { animation-delay: .2s; }
   .wc-body.swap .wc-emoji { animation: popIn .45s cubic-bezier(.2,.7,.2,1) both, heartbeat 2.6s ease-in-out .45s infinite; }
   .wc-progress { height: 2px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; margin: 0 0 14px; flex: none; }
   .wc-progress i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, rgba(255,255,255,.75), #fff); animation: wcGrow 3.6s linear forwards; }
@@ -1287,14 +1292,16 @@
         </div>
         <div class="wc-body">
           <span class="wc-emoji" id="wcEmoji" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/><path d="M10 19v-5h4v5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4.5 20.5 11"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/></svg>
           </span>
+          <span class="wc-kicker" id="wcKicker">Your home</span>
           <h2 id="wcTitle">Welcome, Sean</h2>
-          <p id="wcText">Your Mavuno home — what's on today, your community and your walk with God, all in one place.</p>
+          <p id="wcText">Today's verse, your groups and what's on this week, all in one place.</p>
+          <div class="wc-where" id="wcWhere"><b>Where</b><span>Home</span></div>
         </div>
         <div class="wc-progress" aria-hidden="true"><i id="wcBar"></i></div>
         <div class="wc-foot">
-          <div class="wc-dots" id="wcDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <div class="wc-dots" id="wcDots" aria-hidden="true"><i class="on"></i></div>
           <button class="wc-next" id="wcNext" type="button">Next</button>
         </div>
       </div>
@@ -1431,32 +1438,58 @@
 
   const SESSIONS_RESUME = new Date(2027, 0, 1, 0, 0, 0); // sessions return next season 2027
 
-  /* ===== welcome sequence ===== */
+  /* ===== welcome sequence: guided tour ===== */
   const wcOverlay = $('#welcomeOverlay');
-  const wcDots = $$('#wcDots i');
-  const wcTitles = ['Welcome, Sean', 'Never miss a moment', 'Stay rooted daily'];
-  const wcTexts = [
-    "Your Mavuno home — what's on today, your community and your walk with God, all in one place.",
-    'Morning prayers and Family night go live right here, with countdowns so you know exactly when to join.',
-    'Verse of the day, your Bible plan and the weekly recap keep you close to the word every day.'
+  const WC_DUR = 4600;
+  const ICONS = {
+    home: '<path d="M3.5 11 12 4.5 20.5 11"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/>',
+    people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.2 4.5 2 4.5 4.8"/>',
+    check: '<path d="M4 20V6.5A1.5 1.5 0 0 1 5.5 5H13"/><path d="M4 20h8"/><circle cx="17.2" cy="7.6" r="4"/><path d="m15.4 7.6 1.4 1.4 2.4-2.6"/>',
+    qr: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.6v2.6H14zM17.9 17.9h2.6v2.6h-2.6zM14 20.5h1.2M20.5 14v1.2"/>',
+    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>'
+  };
+  const wcSteps = [
+    { kicker: 'Your home', icon: 'home', title: 'Welcome, Sean',
+      text: "Today's verse, your groups and what's on this week, all in one place.",
+      where: 'Home' },
+    { kicker: 'Step 1 · Connect', icon: 'people', title: 'Start with your people',
+      text: 'Tap Connect to see your Discipleship Group or find one. Search your campus DGs by name and the DG leader confirms you. Not sure which? Tell us where you live and your campus pastor will place you.',
+      where: 'Connect · Your Mavuno community' },
+    { kicker: 'Step 2 · Lead a DG', icon: 'check', title: 'Approve new members',
+      text: 'If you lead a DG, open Leader then New members. Two lists wait for you: people who chose your group (your approval completes their membership) and existing members asking to join.',
+      where: 'Menu → Leader → New members' },
+    { kicker: 'Step 3 · Your group', icon: 'qr', title: 'Invite and manage',
+      text: 'Inside your group, Manage group holds your invite link and QR code, your apprentices and your member list.',
+      where: 'Group → Manage group' },
+    { kicker: 'Step 4 · Get around', icon: 'grid', title: 'Everything else is a tap away',
+      text: 'Home, Services, Give, Inbox and Prayer sit in the bar below. The menu keeps Connect, Reflection, Events and your serving rota.',
+      where: 'Menu ☰' }
   ];
+  // build dots to match the number of steps
+  const wcDotsWrap = $('#wcDots');
+  wcDotsWrap.innerHTML = wcSteps.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('');
+  const wcDots = $$('#wcDots i');
   let wcIndex = 0;
   let wcTimer = null;
   const wcBody = $('.wc-body');
   function renderWelcome() {
-    $('#wcTitle').textContent = wcTitles[wcIndex];
-    $('#wcText').textContent = wcTexts[wcIndex];
+    const s = wcSteps[wcIndex];
+    $('#wcKicker').textContent = s.kicker;
+    $('#wcTitle').textContent = s.title;
+    $('#wcText').textContent = s.text;
+    $('#wcWhere').querySelector('span').textContent = s.where;
+    $('#wcEmoji').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.icon]}</svg>`;
     wcDots.forEach((d, k) => d.classList.toggle('on', k === wcIndex));
-    $('#wcNext').textContent = wcIndex === wcTitles.length - 1 ? 'Get started' : 'Next';
+    $('#wcNext').textContent = wcIndex === wcSteps.length - 1 ? 'Get started' : 'Next';
     wcBody.classList.remove('swap'); void wcBody.offsetWidth; wcBody.classList.add('swap');
     const wcBar = $('#wcBar');
-    if (wcBar) { wcBar.style.animation = 'none'; void wcBar.offsetWidth; wcBar.style.animation = 'wcGrow 3.6s linear forwards'; }
+    if (wcBar) { wcBar.style.animation = 'none'; void wcBar.offsetWidth; wcBar.style.animation = `wcGrow ${WC_DUR}ms linear forwards`; }
     clearTimeout(wcTimer);
     wcTimer = setTimeout(() => {
       if (wcOverlay.hidden) return;
-      if (wcIndex < wcTitles.length - 1) { wcIndex += 1; renderWelcome(); }
+      if (wcIndex < wcSteps.length - 1) { wcIndex += 1; renderWelcome(); }
       else closeWelcome();
-    }, 3600);
+    }, WC_DUR);
   }
   function revealApp() {
     const sc = $('#screen');
@@ -1492,7 +1525,7 @@
     setTimeout(() => { if (typeof showStarHint === 'function') showStarHint(); }, 500);
   }
   $('#wcNext').addEventListener('click', () => {
-    if (wcIndex < wcTitles.length - 1) { wcIndex += 1; renderWelcome(); }
+    if (wcIndex < wcSteps.length - 1) { wcIndex += 1; renderWelcome(); }
     else closeWelcome();
   });
   $('#wcSkip').addEventListener('click', closeWelcome);
