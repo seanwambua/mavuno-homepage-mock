@@ -2241,8 +2241,8 @@
   const gsReduce = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // first-run auto-advance: dwell per step before the tour moves on by itself
-  const GS_DWELL_MS = 5000;            // max dwell per step
-  const GS_AUTO_TOTAL_MS = 14000;      // whole first-run tour (incl. load delay) finishes within 15 s
+  const GS_DWELL_MS = 10000;           // max dwell per step
+  const GS_AUTO_TOTAL_MS = 28000;      // whole first-run tour (incl. load delay) finishes within 30 s
   let gsDwellMs = GS_DWELL_MS;         // per-step dwell for the current tour (total / steps)
   const gsTimerFill = $('#gsTimerFill');
   let gsAuto = false;          // true only while a first-run tour is auto-advancing
