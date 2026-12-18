@@ -46,7 +46,7 @@ Comparison page extras: one shared page loader, an eye toggle beside each versio
 - 92 % card width, scroll-snap, 22 px radius, 340 × ~124 px, share icon top-right on every card.
 - **Dot/arrow navigator** under the deck: 38 px circular prev/next chevrons plus four dots (active dot stretches to a 22 × 8 px orange pill). Arrows disable at the ends.
 - Auto-advances every 6.5 s, pauses while the user interacts, and holds on a card that is **Live now**.
-- Card taps open a **story-board sequence**; the share button shares; the **Read** pill on the Bible card opens the reading (not the story).
+- Card taps open a **story-board sequence**; the share button shares; the **Read** pill on the Bible card opens the reading (not the story). Inside a sequence you can swipe left/right (touch or mouse drag), click the left third to go back or the right two-thirds to go forward, or use ← / → keys; Esc or × closes.
 - **Did you know** — black card, eyebrow **Topic: MyMavuno**, white title **Did you know?**, foot "Daily" + **Open**; title and Open launch a 5-slide story of things you can do in the app (join a DG, pick a serving team, kids check-in, daily rhythm, watch in the app).
 - **Morning prayers** — Join unlocks weekdays 4:25–5:30 AM with a countdown to 4:30 AM; outside the season the foot reads **Next season 2027** and Join is disabled.
 - **Family night** — live Wednesdays 5:25–6:30 PM (countdown to 5:30 PM, Join enabled from 5:25 PM); otherwise the button becomes **Watch previous** and plays the last episode in the in-app YouTube player. Live state shows "Live now" plus a pulsing red dot.

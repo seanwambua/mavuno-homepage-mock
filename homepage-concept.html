@@ -2024,18 +2024,24 @@
     else closeStoryboard();
   });
   sbPrev.addEventListener('click', () => { sbPaused = true; renderSb(sbIndex - 1, 'prev'); });
-  /* swipe the recap with touch */
-  let sbStartX = null;
-  storyboard.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; sbStartX = e.clientX; });
+  /* swipe the recap with touch or mouse drag */
+  let sbStartX = null, sbStartY = null, sbSwiped = false;
+  storyboard.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) { sbStartX = null; return; }
+    sbStartX = e.clientX; sbStartY = e.clientY;
+  });
   storyboard.addEventListener('pointerup', e => {
     if (sbStartX === null) return;
-    const dx = e.clientX - sbStartX; sbStartX = null;
-    if (Math.abs(dx) < 40) return;
+    const dx = e.clientX - sbStartX, dy = e.clientY - sbStartY; sbStartX = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    sbSwiped = true; setTimeout(() => { sbSwiped = false; }, 350);
     sbPaused = true;
     if (dx < 0) { if (sbIndex < sbSlides.length - 1) renderSb(sbIndex + 1); else closeStoryboard(); }
     else if (sbIndex > 0) renderSb(sbIndex - 1, 'prev');
   });
+  storyboard.addEventListener('pointercancel', () => { sbStartX = null; });
   sbBody.addEventListener('click', e => {
+    if (sbSwiped) return;
     sbPaused = true;
     const r = sbBody.getBoundingClientRect();
     const left = (e.clientX - r.left) < r.width * 0.35;
@@ -2363,14 +2369,33 @@
     if (csIndex < slides.length - 1) { csIndex += 1; renderCardSeq(); } else closeCardSeq();
   });
   csPrev.addEventListener('click', function () { if (csIndex > 0) { csIndex -= 1; renderCardSeq('prev'); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cardSeq.hidden) closeCardSeq(); });
-  let csSwipeX = null;
-  cardSeq.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; csSwipeX = e.clientX; });
+  document.addEventListener('keydown', function (e) {
+    if (cardSeq.hidden) return;
+    if (e.key === 'Escape') closeCardSeq();
+    if (e.key === 'ArrowRight') csNext.click();
+    if (e.key === 'ArrowLeft') { if (csIndex > 0) { csIndex -= 1; renderCardSeq('prev'); } }
+  });
+  /* swipe (touch or mouse) and tap left / right zones to navigate */
+  let csSwipeX = null, csSwipeY = null, csSwiped = false;
+  cardSeq.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) { csSwipeX = null; return; }
+    csSwipeX = e.clientX; csSwipeY = e.clientY;
+  });
   cardSeq.addEventListener('pointerup', function (e) {
     if (csSwipeX === null) return;
-    const dx = e.clientX - csSwipeX; csSwipeX = null;
-    if (Math.abs(dx) < 40) return;
-    if (dx < 0) csNext.click(); else csPrev.click();
+    const dx = e.clientX - csSwipeX, dy = e.clientY - csSwipeY; csSwipeX = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    csSwiped = true; setTimeout(function () { csSwiped = false; }, 350);
+    if (dx < 0) csNext.click(); else if (csIndex > 0) csPrev.click();
+  });
+  cardSeq.addEventListener('pointercancel', function () { csSwipeX = null; });
+  csBody.addEventListener('click', function (e) {
+    if (csSwiped) return;
+    if (e.target.closest('button')) return;
+    const r = csBody.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    if (x < r.width * 0.35) { if (csIndex > 0) { csIndex -= 1; renderCardSeq('prev'); } }
+    else csNext.click();
   });
 
   /* ===== layout variants =====
