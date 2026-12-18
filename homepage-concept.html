@@ -3736,7 +3736,8 @@
       coin: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10h3.6a1.8 1.8 0 0 1 0 3.6H9.5"/>',
       star: '<path d="M12 3.5 14.7 9l6 .5-4.6 4 1.4 5.9L12 16.5l-5.5 3 1.4-5.9-4.6-4 6-.5L12 3.5Z"/>',
       help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/>',
-      shield: '<path d="M12 3.5 19 6v5.2c0 4.4-2.9 7.6-7 9.3-4.1-1.7-7-4.9-7-9.3V6l7-2.5Z"/>'
+      shield: '<path d="M12 3.5 19 6v5.2c0 4.4-2.9 7.6-7 9.3-4.1-1.7-7-4.9-7-9.3V6l7-2.5Z"/>',
+      clipboard: '<rect x="5" y="3.8" width="14" height="16.7" rx="2.2"/><path d="M9 3.8V2.8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="m8.8 12.4 2.3 2.3 4.2-4.2"/>'
     };
     const topItems = [
       { label: "Today's Canonical Reading", icon: 'book', toast: "Opening Today's Canonical Reading" },
@@ -3745,7 +3746,7 @@
     const sections = [
       { id: 'leader', title: 'Shepherding', open: true, flat: true, items: [
         { label: 'New Disciples', icon: 'users', toast: 'Opening New Disciples', badge: GS_ROLE.pendingApprovals || 0 },
-        { label: 'Group Attendance', icon: 'poll', toast: 'Opening Group Attendance' },
+        { label: 'Attendance', icon: 'clipboard', toast: 'Opening Attendance' },
         { label: 'Prayer Requests', icon: 'users', toast: 'Opening Prayer Requests' }
       ] },
       { id: 'membership', title: 'Discipleship', open: true, items: [
