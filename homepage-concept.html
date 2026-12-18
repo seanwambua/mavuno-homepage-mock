@@ -2210,13 +2210,15 @@
     { target: '.deckshell', title: "Today's cards",
       text: 'Swipe for services, your Bible plan and 21 Days of Fasting.' },
     { target: '.votd', title: 'Verse of the day',
-      text: "Tap Read for today's verse, or open the Devotional." },
-    { target: '#connectOv .ov-tabs', sort: '.qpills .q1', ov: 'connect', title: 'Connect to your people',
-      text: 'Find or confirm your Discipleship Group here.' }
+      text: "Tap Read for today's verse, or open the Devotional." }
   ];
   const gsFooterSteps = [
-    { target: '.bnav', title: 'Always one tap away',
-      text: 'Home, Services, Give, Inbox and Prayer stay in this bar.' }
+    { target: '#connectOv #dgList', ov: 'connect', title: 'Your groups',
+      text: 'Your Discipleship Groups live here. Tap one to open it.' },
+    { target: '.qpills .q4', title: 'FIC',
+      text: 'Fearless Investment Co-operative — open FIC here.' },
+    { target: '.bnav .give', title: 'Give',
+      text: 'Give any time, right from the bottom bar.' }
   ];
   // layouts 2 and 3 reorder the cards, tiles and verse — read the live order so the tour flows top-down
   function gsBuildPageSteps() {
