@@ -319,8 +319,6 @@
   .dcard.plan { background: linear-gradient(150deg, #3B2B52, #241B33); }
   .dcard.fact { background: linear-gradient(150deg, #2E8066 0%, #1B5A47 55%, #0E3327 100%); }
   .dcard.fact .eyebrow { padding-right: 32px; }
-  .dcard.fact h3.swap { animation: votdIn .45s cubic-bezier(.2,.7,.2,1) both; }
-  .dcard.fact p.swap { animation: votdIn .45s cubic-bezier(.2,.7,.2,1) .06s both; }
   .dcard.storyv { background: #171412; cursor: pointer; }
   .ssegs { display: flex; gap: 4px; margin-bottom: 12px; }
   .ssegs i { flex: 1; height: 3px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
@@ -1136,12 +1134,11 @@
               <button class="card-share" type="button" data-share="Did you know" aria-label="Share Did you know">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/></svg>
               </button>
-              <div class="eyebrow" style="color:#CFEFE2">Did you know?</div>
-              <h3 style="margin-top:6px" id="factTitle">About Mavuno</h3>
-              <p id="factText" aria-live="polite">Mavuno is the Kiswahili word for harvest.</p>
+              <div class="eyebrow" style="color:#CFEFE2">Mavuno</div>
+              <h3 style="margin-top:6px" id="factTitle">Did you know</h3>
               <div class="foot">
                 <span class="eyebrow" style="color:rgba(255,255,255,.78);letter-spacing:.04em">Changes daily</span>
-                <button class="pill" id="factNext" style="margin-left:auto" type="button">Another one</button>
+                <button class="pill" id="factNext" style="margin-left:auto" type="button">Open</button>
               </div>
               <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
@@ -1900,25 +1897,10 @@
   });
   /* ===== Did you know card ===== */
   const factCard = $('#factCard');
-  const factText = $('#factText');
-  const factTitle = $('#factTitle');
-  const FACTS = [
-    { title: 'About Mavuno', text: 'Mavuno is the Kiswahili word for harvest.' },
-    { title: 'The Book we read', text: 'The Bible has 66 books — 39 in the Old Testament and 27 in the New.' },
-    { title: 'A song for every season', text: 'Psalms is the Bible\u2019s longest book: 150 songs of praise, grief and hope.' }
-  ];
-  let factIndex = 0;
-  function renderFact() {
-    const f = FACTS[factIndex];
-    factTitle.textContent = f.title;
-    factText.textContent = f.text;
-    [factTitle, factText].forEach(el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
-  }
   const factNext = $('#factNext');
   if (factNext) factNext.addEventListener('click', e => {
     e.stopPropagation();
-    factIndex = (factIndex + 1) % FACTS.length;
-    renderFact();
+    if (typeof openCardSeq === 'function') openCardSeq('fact');
   });
   if (factCard) {
     factCard.addEventListener('click', e => {
