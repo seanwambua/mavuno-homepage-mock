@@ -3772,7 +3772,7 @@
     mhtml += '<button class="menu-item" type="button" id="menuDark" aria-pressed="false">' + ic(ICONS.moon) +
       '<span>Dark mode</span><span class="menu-switch" id="menuDarkSw" aria-hidden="true"></span></button>';
     sections.forEach(sec => {
-      if (sec.flat) {
+      if (sec.flat || sec.items.length === 1) {
         mhtml += '<div class="menu-sec-h is-flat"><span>' + sec.title + '</span></div>' +
           '<div class="menu-sec-body" data-secbody="' + sec.id + '">' + sec.items.map(itemHtml).join('') + '</div>';
         return;
