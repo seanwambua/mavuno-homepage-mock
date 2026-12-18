@@ -113,6 +113,7 @@
   @keyframes gsFade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes gsPulse { 0% { transform: scale(.99); opacity: .7; } 75%, 100% { transform: scale(1.045); opacity: 0; } }
   @keyframes gsTipIn { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes gsTimerFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .gs-overlay {
     position: absolute; inset: 0; z-index: 70; border-radius: 34px; overflow: hidden;
     animation: gsFade .26s ease both; touch-action: none;
@@ -159,6 +160,12 @@
   .gs-next:hover { filter: brightness(1.06); }
   .gs-skip:focus-visible, .gs-back:focus-visible, .gs-next:focus-visible { outline: 2px solid #FFD9A8; outline-offset: 2px; }
   .gs-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* first-run auto-advance: thin dwell bar along the foot of the tip card */
+  .gs-timer { position: absolute; left: 13px; right: 13px; bottom: 4px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; display: none; pointer-events: none; }
+  .gs-tip.auto .gs-timer { display: block; }
+  .gs-timer b { display: block; width: 100%; height: 100%; border-radius: inherit; background: #FFC9A8; transform-origin: left center; transform: scaleX(0); }
+  .gs-timer b.run { animation: gsTimerFill linear both; }
+  .gs-timer b.paused { animation-play-state: paused; }
   .phone.dark .gs-tip { background: #26221F; box-shadow: 0 18px 36px -14px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.18); }
   .phone.dark .gs-arrow { background: #26221F; box-shadow: 0 0 0 1px rgba(255,255,255,.28); }
 
@@ -1024,6 +1031,7 @@
     #morningCount.tick, #familyCount.tick, .snow i, .brand em, .welcome, .hero-tag, .brand-star, .brand-star.hint::after, .xc-star, .xc-star::after, .xc-field i, .hero-stars i,
     .dark-stars i { animation: none !important; }
     .gs-spot, .gs-tip { transition: none !important; }
+    .gs-timer { display: none !important; }
     .hero-stars i { opacity: .3 !important; }
     .brand em { -webkit-text-fill-color: #fff; color: #fff; background: none; }
     .snow { display: none !important; }
@@ -1592,6 +1600,7 @@
             </div>
           </div>
           <p class="gs-live" id="gsLive" role="status" aria-live="polite"></p>
+          <span class="gs-timer" id="gsTimer" aria-hidden="true"><b id="gsTimerFill"></b></span>
         </div>
       </div>
 
@@ -2229,6 +2238,54 @@
   let gsStartScroll = 0;
   let gsTour = { kind: 'page', key: 'mavuno-welcomed', onClose: null };
   const gsReduce = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // first-run auto-advance: dwell per step before the tour moves on by itself
+  const GS_DWELL_MS = 5000;
+  const gsTimerFill = $('#gsTimerFill');
+  let gsAuto = false;          // true only while a first-run tour is auto-advancing
+  let gsAutoTimer = 0;         // pending setTimeout id
+  let gsAutoEndAt = 0;         // timestamp the current dwell ends
+  let gsAutoLeft = GS_DWELL_MS; // remaining dwell when paused (tab hidden)
+  function gsAutoClearTimer() {
+    if (gsAutoTimer) { clearTimeout(gsAutoTimer); gsAutoTimer = 0; }
+  }
+  // stop auto-advance for the rest of this tour (caller interacted, reduced motion, or closed)
+  function gsAutoCancel() {
+    gsAuto = false;
+    gsAutoClearTimer();
+    gsTip.classList.remove('auto');
+    if (gsTimerFill) gsTimerFill.classList.remove('run', 'paused');
+  }
+  function gsAutoPause() {
+    if (!gsAuto || !gsOpen) return;
+    if (gsAutoTimer) {
+      gsAutoLeft = Math.max(0, gsAutoEndAt - Date.now());
+      gsAutoClearTimer();
+    }
+    if (gsTimerFill) gsTimerFill.classList.add('paused');
+  }
+  // fresh=true: new step, full dwell and bar restarts from zero; fresh=false: resume after a hidden-tab pause
+  function gsAutoRun(fresh) {
+    gsAutoClearTimer();
+    if (!gsAuto || !gsOpen) return;
+    if (gsReduce()) { gsAutoCancel(); return; }
+    gsTip.classList.add('auto');
+    if (fresh || gsAutoLeft <= 0) gsAutoLeft = GS_DWELL_MS;
+    if (fresh && gsTimerFill) {
+      gsTimerFill.style.animationDuration = gsAutoLeft + 'ms';
+      gsTimerFill.classList.remove('run', 'paused');
+      void gsTimerFill.offsetWidth;
+      gsTimerFill.classList.add('run');
+    }
+    if (document.hidden) { gsAutoPause(); return; }
+    if (gsTimerFill) gsTimerFill.classList.remove('paused');
+    gsAutoEndAt = Date.now() + gsAutoLeft;
+    gsAutoTimer = setTimeout(() => {
+      gsAutoTimer = 0;
+      if (!gsAuto || !gsOpen) return;
+      gsNext(); // re-renders and re-arms for the next step, or closes on the last step like Done
+    }, gsAutoLeft);
+  }
   const gsClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const gsVisibleButtons = () => [$('#gsSkip'), $('#gsBack'), $('#gsNext')]
     .filter(b => b && !b.hidden && b.offsetParent !== null);
@@ -2356,6 +2413,7 @@
     gsPlace();
     cancelAnimationFrame(gsRaf);
     gsRaf = requestAnimationFrame(gsWatch);
+    if (gsAuto) gsAutoRun(true);
   }
 
   function gsSetPageInert(on) {
@@ -2368,6 +2426,12 @@
   function gsStart(steps, opts) {
     if (gsOpen) return;
     gsTour = { kind: (opts && opts.kind) || 'page', key: (opts && opts.key) || 'mavuno-welcomed', onClose: (opts && opts.onClose) || null };
+    // explicit opt-in from first-run call sites only; manual replays stay manual
+    gsAuto = !!(opts && opts.auto) && !gsReduce();
+    gsAutoLeft = GS_DWELL_MS;
+    gsAutoClearTimer();
+    gsTip.classList.remove('auto');
+    if (gsTimerFill) gsTimerFill.classList.remove('run', 'paused');
     gsSteps = steps;
     gsBuildDots();
     gsOpen = true;
@@ -2385,13 +2449,14 @@
     gsTip.focus({ preventScroll: true });
   }
 
-  function openTour() {
-    gsStart(gsBuildPageSteps(), { kind: 'page', key: 'mavuno-welcomed' });
+  function openTour(auto) {
+    gsStart(gsBuildPageSteps(), { kind: 'page', key: 'mavuno-welcomed', auto: auto === true });
   }
 
   function closeTour() {
     if (!gsOpen) return;
     gsOpen = false;
+    gsAutoCancel();
     cancelAnimationFrame(gsRaf);
     gsOverlay.hidden = true;
     try { localStorage.setItem(gsTour.key, '1'); } catch (e) {}
@@ -2417,17 +2482,22 @@
     if (gsIndex > 0) { gsIndex -= 1; gsRender(true); }
   }
 
-  $('#gsNext').addEventListener('click', gsNext);
-  $('#gsBack').addEventListener('click', gsPrev);
-  $('#gsSkip').addEventListener('click', closeTour);
+  $('#gsNext').addEventListener('click', () => { gsAutoCancel(); gsNext(); });
+  $('#gsBack').addEventListener('click', () => { gsAutoCancel(); gsPrev(); });
+  $('#gsSkip').addEventListener('click', () => { gsAutoCancel(); closeTour(); });
+  gsTip.addEventListener('pointerdown', gsAutoCancel);
   gsOverlay.addEventListener('wheel', e => e.preventDefault(), { passive: false });
   const gettingStarted = $('#gettingStarted');
-  if (gettingStarted) gettingStarted.addEventListener('click', openTour);
+  if (gettingStarted) gettingStarted.addEventListener('click', () => openTour(false));
+  document.addEventListener('visibilitychange', () => {
+    if (!gsOpen || !gsAuto) return;
+    if (document.hidden) gsAutoPause(); else gsAutoRun(false);
+  });
   document.addEventListener('keydown', e => {
     if (!gsOpen) return;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeTour(); return; }
-    if (e.key === 'ArrowRight') { e.preventDefault(); gsNext(); return; }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); gsPrev(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); gsAutoCancel(); closeTour(); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); gsAutoCancel(); gsNext(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); gsAutoCancel(); gsPrev(); return; }
     if (e.key === 'Tab') {
       const btns = gsVisibleButtons();
       if (!btns.length) return;
@@ -2461,7 +2531,7 @@
     revealApp();
     setTimeout(() => { if (typeof showStarHint === 'function') showStarHint(); }, 3000);
   } else {
-    gsWhenLoaderDone(openTour);
+    gsWhenLoaderDone(() => openTour(true));
   }
 
   /* ===== Star of Bethlehem verse card ===== */
@@ -3437,7 +3507,7 @@
       try { seen = localStorage.getItem('mavuno-tour-' + name) === '1'; } catch (e) {}
       if (!seen) setTimeout(() => {
         if (ovOpen !== name || gsOpen) return;
-        if (name === 'connect') startConnectTour(); else startGiveTour();
+        if (name === 'connect') startConnectTour(true); else startGiveTour(true);
       }, 450);
     }
   }
@@ -3469,7 +3539,7 @@
     $$('[data-ctab]', c).forEach(b => b.addEventListener('click', () => setCtab(b.dataset.ctab)));
     connectSetTab = setCtab;
     const connectTourBtn = $('#connectTourBtn', c);
-    if (connectTourBtn) connectTourBtn.addEventListener('click', startConnectTour);
+    if (connectTourBtn) connectTourBtn.addEventListener('click', () => startConnectTour(false));
 
     const dgSearch = $('#dgSearch', c);
     const dgRows = $$('.dg-row', c);
@@ -3530,7 +3600,7 @@
     $$('[data-gtab]', g).forEach(b => b.addEventListener('click', () => setGtab(b.dataset.gtab)));
     giveSetTab = setGtab;
     const giveTourBtn = $('#giveTourBtn', g);
-    if (giveTourBtn) giveTourBtn.addEventListener('click', startGiveTour);
+    if (giveTourBtn) giveTourBtn.addEventListener('click', () => startGiveTour(false));
     const helpBtn = $('#giveHelpBtn', g);
     if (helpBtn) helpBtn.addEventListener('click', () => phoneToast('Opening Giving help'));
 
@@ -3671,6 +3741,11 @@
       { label: 'All services', icon: 'grid', toast: 'Opening All services' }
     ];
     const sections = [
+      { id: 'leader', title: 'Leader', open: false, items: [
+        { label: 'New Members', icon: 'users', toast: 'Opening New Members', badge: GS_ROLE.pendingApprovals || 0 },
+        { label: 'Team Performance', icon: 'poll', toast: 'Opening Team Performance' },
+        { label: 'Goals', icon: 'star', toast: 'Opening Goals' }
+      ] },
       { id: 'membership', title: 'Membership', open: true, items: [
         { label: 'Connect', icon: 'users', act: 'connect' },
         { label: 'Serving', icon: 'heart', toast: 'Opening Serving' },
@@ -3689,11 +3764,6 @@
       { id: 'programs', title: 'Programs and experiences', open: false, items: [
         { label: 'Experiences', icon: 'star', toast: 'Opening Experiences' },
         { label: 'Fearless Institute', icon: 'star', toast: 'Opening Fearless Institute' }
-      ] },
-      { id: 'leader', title: 'Leader', open: false, items: [
-        { label: 'New Members', icon: 'users', toast: 'Opening New Members', badge: GS_ROLE.pendingApprovals || 0 },
-        { label: 'Team Performance', icon: 'poll', toast: 'Opening Team Performance' },
-        { label: 'Goals', icon: 'star', toast: 'Opening Goals' }
       ] },
       { id: 'help', title: 'Help', open: false, items: [
         { label: 'Support', icon: 'help', toast: 'Opening Support' }
@@ -3761,7 +3831,7 @@
   }
 
   /* ----- guided tours for Connect and Give ----- */
-  function startConnectTour() {
+  function startConnectTour(auto) {
     if (gsOpen || ovOpen !== 'connect') return;
     connectSetTab('dg');
     $$('.ov-scroll', ovs.connect).forEach(s => { s.scrollTop = 0; });
@@ -3771,10 +3841,10 @@
       { target: '#connectOv #dgSearch', title: 'Add me to my DG', text: 'Search your campus DGs by name — the leader confirms you.', place: 'above' },
       { target: '#connectOv #dgCantCard', title: "Can't find my DG?", text: 'Send the name and your campus pastor will place you.' },
       { target: '#connectOv #dgJoinCard', title: 'Not in a DG yet?', text: 'Tell us where you live and we will find one near you.' }
-    ], { kind: 'overlay', key: 'mavuno-tour-connect' });
+    ], { kind: 'overlay', key: 'mavuno-tour-connect', auto: auto === true });
   }
 
-  function startGiveTour() {
+  function startGiveTour(auto) {
     if (gsOpen || ovOpen !== 'give') return;
     const cur = $('[data-gtab].on', ovs.give);
     const prev = (cur && cur.dataset.gtab) || 'pledges';
@@ -3790,7 +3860,7 @@
       { tab: 'history', target: '#giveOv .gh-filters', title: 'History', text: 'Filter by type or date, then FILTER.' },
       { tab: 'history', target: '#giveOv .gh-table', title: 'Every gift', text: 'Each gift with its status: paid or failed.' }
     ].map(s => Object.assign({}, s, { before: () => { giveSetPledgeView(false); giveSetTab(s.tab); } }));
-    gsStart(giveSteps, { kind: 'overlay', key: 'mavuno-tour-give', onClose: () => { giveSetTab(prev); } });
+    gsStart(giveSteps, { kind: 'overlay', key: 'mavuno-tour-give', auto: auto === true, onClose: () => { giveSetTab(prev); } });
   }
 
   /* ----- entry points ----- */
