@@ -566,6 +566,73 @@
   .mini-card p { margin: 1px 0 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
   .chev { margin-left: auto; color: rgba(27,22,20,.35); flex: none; }
 
+  /* ---------- 21 Days of Prayer journey overlay ---------- */
+  .journey { position: absolute; inset: 0; z-index: 52; display: flex; flex-direction: column; border-radius: 34px; overflow: hidden; background: var(--paper); color: var(--ink); }
+  .journey[hidden] { display: none; }
+  .journey { animation: fadeIn .26s ease both; }
+  .jr-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 10px 14px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .jr-scroll::-webkit-scrollbar { display: none; }
+  .jr-top { display: flex; align-items: center; gap: 10px; padding: 2px 2px 0; }
+  .jr-close { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(27,22,20,.06); color: var(--ink); font-size: 20px; line-height: 1; display: grid; place-items: center; flex: none; }
+  .phone.dark .jr-close { background: rgba(255,255,255,.08); }
+  .jr-top-title { font-size: 12px; font-weight: 700; letter-spacing: .01em; }
+  .jr-hero { border-radius: 16px; padding: 14px 14px 15px; color: #fff; background: linear-gradient(150deg, #2B2A4C 0%, #5A2E55 55%, #B4472B 100%); }
+  .jr-k { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .jr-hero .jr-k { color: rgba(255,255,255,.8); }
+  .jr-hero h2 { margin: 4px 0 0; font-size: 21px; line-height: 1.1; letter-spacing: -.03em; font-weight: 800; color: #fff; }
+  .jr-hero-meta { margin: 6px 0 0; font-size: 10.5px; line-height: 1.5; font-weight: 600; color: rgba(255,255,255,.9); }
+  .jr-bar { height: 7px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; margin-top: 10px; }
+  .jr-bar > span { display: block; height: 100%; width: 0; border-radius: 99px; background: #FFD9A8; transition: width .7s cubic-bezier(.23,1,.32,1); }
+  .jr-split { display: flex; justify-content: space-between; gap: 8px; }
+  .jr-card { background: #fff; border-radius: 16px; padding: 12px; border: 1px solid var(--line); }
+  .phone.dark .jr-card { background: #1B1816; }
+  .jr-wk { display: grid; grid-template-columns: 40px repeat(7, minmax(0, 1fr)); align-items: center; gap: 6px 4px; }
+  .jr-wk-h { text-align: center; font-size: 8px; font-weight: 700; color: var(--muted); }
+  .jr-wk-l { font-size: 8px; font-weight: 700; color: var(--muted); line-height: 1.15; }
+  .jr-wk-l b { display: block; color: var(--ink); font-size: 9.5px; }
+  .jr-d { aspect-ratio: 1 / 1; width: 100%; max-width: 30px; margin: 0 auto; display: grid; place-items: center; border-radius: 999px; font-size: 9.5px; font-weight: 700; border: 1.5px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .jr-d svg { width: 13px; height: 13px; stroke-width: 2.8; }
+  .jr-d.is-done { background: #F04E23; border-color: #F04E23; color: #fff; }
+  .jr-d.is-grace { background: #E4F5EA; border-color: transparent; color: #237A4B; }
+  .jr-d.is-today { border: 2px solid #F04E23; color: var(--ink); box-shadow: 0 0 0 3px rgba(240,78,35,.14); }
+  .jr-d.is-skipped { border-style: dashed; }
+  .jr-d.is-future { opacity: .55; }
+  .jr-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 8.5px; font-weight: 600; color: var(--muted); }
+  .jr-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .jr-legend i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+  .jr-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .jr-chip { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 99px; background: rgba(27,22,20,.07); font-size: 9px; font-weight: 700; white-space: nowrap; }
+  .phone.dark .jr-chip { background: rgba(255,255,255,.1); }
+  .jr-title { margin: 6px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+  .jr-serif { font-family: Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.42; margin: 8px 0 0; }
+  .jr-s { font-size: 10px; color: var(--muted); margin: 4px 0 0; line-height: 1.45; }
+  .jr-pts { display: grid; gap: 6px; margin: 12px 0 0; }
+  .jr-pt { display: flex; align-items: flex-start; gap: 8px; width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--ink); text-align: left; font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.35; }
+  .phone.dark .jr-pt { background: rgba(255,255,255,.04); }
+  .jr-pt-box { width: 19px; height: 19px; flex: none; display: grid; place-items: center; border-radius: 6px; border: 2px solid var(--line); color: transparent; transition: background .2s, border-color .2s; }
+  .jr-pt-box svg { width: 12px; height: 12px; stroke-width: 3; transform: scale(.4); opacity: 0; transition: transform .26s cubic-bezier(.34,1.56,.64,1), opacity .16s ease; }
+  .jr-pt[aria-pressed="true"] { background: #E4F5EA; border-color: transparent; }
+  .phone.dark .jr-pt[aria-pressed="true"] { background: #16301F; }
+  .jr-pt[aria-pressed="true"] .jr-pt-box { background: #237A4B; border-color: #237A4B; color: #fff; }
+  .jr-pt[aria-pressed="true"] .jr-pt-box svg { transform: none; opacity: 1; }
+  .jr-amen { width: 100%; margin-top: 10px; height: 42px; border: 0; border-radius: 12px; background: #F04E23; color: #fff; font-family: inherit; font-weight: 700; font-size: 12px; }
+  .jr-amen:active { transform: scale(.985); }
+  .jr-amen:disabled { background: #E4F5EA; color: #14532D; }
+  .phone.dark .jr-amen:disabled { background: #16301F; color: #7FD3A3; }
+  .jr-note { font-size: 9px; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
+  .jr-h { margin: 0; font-size: 13px; font-weight: 700; }
+  .jr-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .jr-tile { padding: 9px; border-radius: 12px; background: rgba(27,22,20,.05); }
+  .phone.dark .jr-tile { background: rgba(255,255,255,.06); }
+  .jr-tile b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .jr-tile > span { display: block; margin-top: 2px; font-size: 9px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+  .jr-badge { display: flex; align-items: center; gap: 10px; }
+  .jr-bdg-ico { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(27,22,20,.05); color: var(--muted); border: 2px dashed var(--line); flex: none; }
+  .jr-bdg-ico svg { width: 20px; height: 20px; }
+  .jr-badge[data-earned="1"] .jr-bdg-ico { background: linear-gradient(160deg, #F7A23B, #D8461B); color: #fff; border: 0; }
+  .jr-badge .jr-t { margin: 0; font-size: 11.5px; font-weight: 700; }
+  .jr-badge .jr-s { margin-top: 2px; }
+
   /* ---------- story board overlay (Daily Recap player) ---------- */
   .storyboard {
     position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column;
@@ -1133,16 +1200,16 @@
             
               <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
-            <article class="dcard prayer" id="fastCard" tabindex="0" aria-label="21 Days of Fasting card">
-              <button class="card-share" type="button" data-share="21 Days of Fasting" aria-label="Share 21 Days of Fasting">
+            <article class="dcard prayer" id="fastCard" tabindex="0" aria-label="21 Days of Prayer card">
+              <button class="card-share" type="button" data-share="21 Days of Prayer" aria-label="Share 21 Days of Prayer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/></svg>
               </button>
-              <div class="eyebrow" style="color:#FFD9C2">Season</div>
-              <h3 style="margin-top:6px">21 Days of Fasting</h3>
-              <p id="fastDay">8 to 28 Dec · Day 9 of 21</p>
+              <div class="eyebrow" style="color:#FFD9C2">8 to 28 December</div>
+              <h3 style="margin-top:6px">21 Days of Prayer</h3>
+              <p id="fastDay">Day 11 of 21 · 0 days prayed</p>
               <div class="foot">
-                <div class="bar" aria-hidden="true"><i id="fastBar" style="width:43%;background:#FFD9A8"></i></div>
-                <button class="pill" id="fastDone" type="button">Mark done</button>
+                <div class="bar" aria-hidden="true"><i id="fastBar" style="width:0%;background:#FFD9A8"></i></div>
+                <button class="pill" id="fastDone" type="button">Open</button>
               </div>
               <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
@@ -1171,7 +1238,7 @@
               <button type="button" role="tab" class="on" aria-selected="true" data-i="0" aria-label="Morning prayers"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="1" aria-label="Family night"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="2" aria-label="Bible plan"><i></i></button>
-              <button type="button" role="tab" aria-selected="false" data-i="3" aria-label="21 Days of Fasting"><i></i></button>
+              <button type="button" role="tab" aria-selected="false" data-i="3" aria-label="21 Days of Prayer"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="4" aria-label="Did you know"><i></i></button>
             </div>
           </div>
@@ -1350,6 +1417,92 @@
             <button id="csPrev" type="button">‹ Previous</button>
             <button id="csNext" type="button">Next ›</button>
           </div>
+        </div>
+      </div>
+
+      <!-- 21 Days of Prayer journey overlay (staging /journey parity) -->
+      <div class="journey" id="journey" role="dialog" aria-modal="true" aria-label="21 Days of Prayer" hidden>
+        <div class="jr-scroll" id="jrScroll">
+          <div class="jr-top">
+            <button class="jr-close" id="jrClose" type="button" aria-label="Close 21 Days of Prayer">×</button>
+            <span class="jr-top-title">21 Days of Prayer</span>
+          </div>
+
+          <section class="jr-hero">
+            <span class="jr-k">8 to 28 December 2026</span>
+            <h2>21 Days of Prayer</h2>
+            <p class="jr-hero-meta">Three weeks of praying together as one church: seek God, stand for those around us, and be sent.</p>
+            <div class="jr-bar" aria-hidden="true"><span id="jrBar"></span></div>
+            <div class="jr-hero-meta jr-split"><span>Day 11 of 21</span><span id="jrMeta">0 days prayed</span></div>
+          </section>
+
+          <section class="jr-card" aria-label="Your path through the journey">
+            <div class="jr-wk">
+              <span></span>
+              <span class="jr-wk-h">T</span><span class="jr-wk-h">W</span><span class="jr-wk-h">T</span><span class="jr-wk-h">F</span><span class="jr-wk-h">S</span><span class="jr-wk-h">S</span><span class="jr-wk-h">M</span>
+          <div class="jr-wk-l">Week 1<b>Seek</b></div>
+            <span class="jr-d is-skipped" id="jrD1" data-j-day="1" title="Day 1">1</span>
+            <span class="jr-d is-skipped" id="jrD2" data-j-day="2" title="Day 2">2</span>
+            <span class="jr-d is-skipped" id="jrD3" data-j-day="3" title="Day 3">3</span>
+            <span class="jr-d is-skipped" id="jrD4" data-j-day="4" title="Day 4">4</span>
+            <span class="jr-d is-skipped" id="jrD5" data-j-day="5" title="Day 5">5</span>
+            <span class="jr-d is-skipped" id="jrD6" data-j-day="6" title="Day 6">6</span>
+            <span class="jr-d is-skipped" id="jrD7" data-j-day="7" title="Day 7">7</span>
+          <div class="jr-wk-l">Week 2<b>Stand</b></div>
+            <span class="jr-d is-skipped" id="jrD8" data-j-day="8" title="Day 8">8</span>
+            <span class="jr-d is-skipped" id="jrD9" data-j-day="9" title="Day 9">9</span>
+            <span class="jr-d is-skipped" id="jrD10" data-j-day="10" title="Day 10">10</span>
+            <span class="jr-d is-today" id="jrD11" data-j-day="11" title="Day 11">11</span>
+            <span class="jr-d is-future" id="jrD12" data-j-day="12" title="Day 12">12</span>
+            <span class="jr-d is-future" id="jrD13" data-j-day="13" title="Day 13">13</span>
+            <span class="jr-d is-future" id="jrD14" data-j-day="14" title="Day 14">14</span>
+          <div class="jr-wk-l">Week 3<b>Send</b></div>
+            <span class="jr-d is-future" id="jrD15" data-j-day="15" title="Day 15">15</span>
+            <span class="jr-d is-future" id="jrD16" data-j-day="16" title="Day 16">16</span>
+            <span class="jr-d is-future" id="jrD17" data-j-day="17" title="Day 17">17</span>
+            <span class="jr-d is-future" id="jrD18" data-j-day="18" title="Day 18">18</span>
+            <span class="jr-d is-future" id="jrD19" data-j-day="19" title="Day 19">19</span>
+            <span class="jr-d is-future" id="jrD20" data-j-day="20" title="Day 20">20</span>
+            <span class="jr-d is-future" id="jrD21" data-j-day="21" title="Day 21">21</span>
+            </div>
+            <div class="jr-legend" aria-hidden="true">
+              <span><i style="background:#F04E23"></i>Prayed</span>
+              <span><i style="background:#E4F5EA"></i>Grace day (the journey continues)</span>
+              <span><i style="background:transparent;border:2px solid #F04E23"></i>Today</span>
+            </div>
+          </section>
+
+          <section class="jr-card" aria-label="Today's prayer">
+            <div class="jr-row"><span class="jr-k" id="jrDayLabel">Day 11 · Fri 18 Dec</span><span class="jr-chip">5 min</span></div>
+            <h3 class="jr-title">Our work</h3>
+            <p class="jr-serif">“And whatsoever ye do, do it heartily, as to the Lord, and not unto men.”</p>
+            <p class="jr-s">Colossians 3:23 KJV</p>
+            <div class="jr-pts">
+              <button class="jr-pt" type="button" aria-pressed="false"><span class="jr-pt-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>Offer this week's work to God.</span></button>
+              <button class="jr-pt" type="button" aria-pressed="false"><span class="jr-pt-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>Pray for those looking for work.</span></button>
+              <button class="jr-pt" type="button" aria-pressed="false"><span class="jr-pt-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>Ask to be honest and diligent where you are.</span></button>
+            </div>
+            <button class="jr-amen" id="jrAmen" type="button">Amen · I prayed today</button>
+            <p class="jr-note">Fasting is between you and God. The app never asks about it or shows it.</p>
+          </section>
+
+          <section class="jr-card" aria-label="Praying together">
+            <h3 class="jr-h">Praying together</h3>
+            <div class="jr-tiles">
+              <div class="jr-tile"><b><span id="jrDg0">0</span> of 29</b><span>in MoroMoro prayed today</span></div>
+              <div class="jr-tile"><b><span id="jrDg1">0</span> of 12</b><span>in New Genesis prayed today</span></div>
+              <div class="jr-tile"><b id="jrMv">0</b><span>across Mavuno today</span></div>
+            </div>
+            <p class="jr-note">Counts only. Nobody sees who has or has not prayed.</p>
+          </section>
+
+          <section class="jr-card jr-badge" id="jrBadge" data-earned="0" aria-label="21 Days badge">
+            <span class="jr-bdg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.2"/><path d="m8.6 13.4-1.4 6.6 4.8-2.6 4.8 2.6-1.4-6.6"/></svg></span>
+            <div>
+              <p class="jr-t">21 Days · Demo run</p>
+              <p class="jr-s" id="jrBadgeSub">Pray on at least 18 of the 21 days to earn it. It can only be earned in this season.</p>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -1912,26 +2065,74 @@
     e.stopPropagation();
     phoneToast('Opening Bible Reading 2026');
   });
-  /* ===== 21 Days of Fasting card ===== */
+  /* ===== 21 Days of Prayer journey (staging /journey parity) ===== */
+  const journey = $('#journey');
+  const JR_TODAY = 11, JR_TOTAL = 21, JR_BADGE_MIN = 18;
+  const JR_KEY = 'mavuno-journey';
+  let jrPrayed = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(JR_KEY) || '{}');
+    if (Array.isArray(saved.prayed)) jrPrayed = saved.prayed.map(Number).filter(n => n >= 1 && n <= JR_TOTAL);
+  } catch (e) {}
+  const jrTick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+  function jrMeta() { const n = jrPrayed.length; return n + ' ' + (n === 1 ? 'day' : 'days') + ' prayed'; }
+  function jrRender() {
+    for (let d = 1; d <= JR_TOTAL; d++) {
+      const cell = $('#jrD' + d); if (!cell) continue;
+      const done = jrPrayed.indexOf(d) !== -1;
+      cell.className = 'jr-d ' + (done ? 'is-done' : d === JR_TODAY ? 'is-today' : d < JR_TODAY ? 'is-skipped' : 'is-future');
+      cell.innerHTML = done ? jrTick : String(d);
+    }
+    const pct = Math.round(jrPrayed.length / JR_TOTAL * 100);
+    const bar = $('#jrBar'); if (bar) bar.style.width = pct + '%';
+    const meta = $('#jrMeta'); if (meta) meta.textContent = jrMeta();
+    const todayDone = jrPrayed.indexOf(JR_TODAY) !== -1;
+    const amen = $('#jrAmen');
+    if (amen) { amen.disabled = todayDone; amen.textContent = todayDone ? 'Prayed today. See you tomorrow.' : 'Amen · I prayed today'; }
+    $$('.jr-pt').forEach(b => { b.disabled = todayDone; if (todayDone) b.setAttribute('aria-pressed', 'true'); });
+    const dg0 = $('#jrDg0'); if (dg0) dg0.textContent = todayDone ? 1 : 0;
+    const mv = $('#jrMv'); if (mv) mv.textContent = todayDone ? 1 : 0;
+    const earned = jrPrayed.length >= JR_BADGE_MIN;
+    const badge = $('#jrBadge'); if (badge) badge.dataset.earned = earned ? '1' : '0';
+    const sub = $('#jrBadgeSub'); if (sub) sub.textContent = earned ? 'You earned this badge.' : 'Pray on at least 18 of the 21 days to earn it. It can only be earned in this season.';
+    const cardDay = $('#fastDay'); if (cardDay) cardDay.textContent = 'Day 11 of 21 · ' + jrMeta();
+    const cardBar = $('#fastBar'); if (cardBar) cardBar.style.width = pct + '%';
+  }
+  function openJourney() {
+    if (!journey) return;
+    jrRender(); journey.hidden = false;
+    const sc = $('#jrScroll'); if (sc) sc.scrollTop = 0;
+  }
+  function closeJourney() { if (journey) journey.hidden = true; }
+  if (journey) {
+    $$('.jr-pt').forEach(b => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    }));
+    const jrAmen = $('#jrAmen');
+    if (jrAmen) jrAmen.addEventListener('click', () => {
+      if (jrPrayed.indexOf(JR_TODAY) !== -1) return;
+      jrPrayed.push(JR_TODAY);
+      try { localStorage.setItem(JR_KEY, JSON.stringify({ prayed: jrPrayed })); } catch (e) {}
+      jrRender();
+      const cell = $('#jrD' + JR_TODAY);
+      if (cell && cell.animate) cell.animate([{ transform: 'scale(.7)', opacity: .4 }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      phoneToast(jrPrayed.length >= JR_BADGE_MIN ? 'You earned the 21 Days badge!' : 'Amen. You prayed today.');
+    });
+    const jrClose = $('#jrClose');
+    if (jrClose) jrClose.addEventListener('click', closeJourney);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !journey.hidden) closeJourney(); });
+    jrRender();
+  }
   const fastCard = $('#fastCard');
   const fastDone = $('#fastDone');
-  const fastDay = $('#fastDay');
-  const fastBar = $('#fastBar');
-  if (fastDone) fastDone.addEventListener('click', e => {
-    e.stopPropagation();
-    const on = fastDone.classList.toggle('done');
-    fastDone.textContent = on ? 'Done ✓' : 'Mark done';
-    if (fastDay) fastDay.textContent = on ? '8 to 28 Dec · Day 10 of 21' : '8 to 28 Dec · Day 9 of 21';
-    if (fastBar) fastBar.style.width = on ? '48%' : '43%';
-    phoneToast(on ? 'Day 9 marked done — Day 10 unlocked' : 'Day 9 unmarked');
-  });
+  if (fastDone) fastDone.addEventListener('click', e => { e.stopPropagation(); openJourney(); });
   if (fastCard) {
     fastCard.addEventListener('click', e => {
       if (e.target.closest('button')) return;
-      if (typeof openCardSeq === 'function') openCardSeq('fast');
+      openJourney();
     });
     fastCard.addEventListener('keydown', e => {
-      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) { e.preventDefault(); openCardSeq('fast'); }
+      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) { e.preventDefault(); openJourney(); }
     });
   }
   /* ===== Did you know card ===== */
@@ -2328,18 +2529,6 @@
         { kicker: 'Reflection', title: 'Sit with it a moment',
           question: 'Where has God been faithful to you this year that you have not stopped to name — and what would you say to Him about it?',
           action: { label: 'Journal', toast: 'Opening your journal' } }
-      ]
-    },
-    fast: {
-      bg: 'radial-gradient(120% 90% at 85% 0%, #E77A4B 0%, #8E3A57 46%, #2A1B38 100%)',
-      slides: [
-        { kicker: 'Season · Prayer & Fasting', title: '21 Days of Fasting',
-          text: '8 to 28 December — three weeks set apart to seek God together as a church family.',
-          stats: [ { value: '9', label: 'of 21 days' }, { value: '43%', label: 'complete' } ] },
-        { kicker: 'Today · Day 9', title: 'Our families',
-          text: 'Pray for households across Mavuno — for peace at home, God’s provision and His presence in every room.' },
-        { kicker: 'Keep going', title: 'One day at a time',
-          text: 'Mark each day done on the card and let the Word shape your fast. The 24-hour prayer chain covers the whole season.' }
       ]
     },
     fact: {
