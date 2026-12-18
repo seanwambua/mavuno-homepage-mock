@@ -169,12 +169,14 @@
 
   /* card story sequence */
   .cardseq .sb-canvas { background: var(--cs-bg, #0c0a09); }
-  .cardseq .sb-body p { font-family: "Poppins", sans-serif; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.86); margin: 16px 0 0; max-width: none; }
-  .cardseq .sb-body h2 { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 25px; line-height: 1.2; margin: 22px 0 0; }
-  .cardseq .cs-kicker { display: inline-flex; align-items: center; gap: 6px; font-family: "Poppins", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #FFD9A8; }
-  .cardseq .cs-dots { display: flex; gap: 5px; margin-top: 18px; }
-  .cardseq .cs-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.28); }
-  .cardseq .cs-dots i.on { background: #fff; width: 16px; }
+  .cardseq .sb-body { justify-content: center; padding: 8px 2px 0; }
+  .cardseq .sb-body p { font-family: "Poppins", sans-serif; font-size: 14px; line-height: 1.68; letter-spacing: .002em; color: rgba(255,255,255,.82); margin: 14px 0 0; max-width: none; }
+  .cardseq .sb-body h2 { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -.03em; line-height: 1.12; margin: 16px 0 0; }
+  .cardseq .cs-kicker { display: inline-flex; align-self: flex-start; align-items: center; gap: 7px; font-family: "Poppins", sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #FFD9A8; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 7px 12px; line-height: 1; }
+  .cardseq .cs-kicker::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #F04E23; flex: none; }
+  .cardseq .cs-dots { display: flex; gap: 6px; margin-top: 24px; }
+  .cardseq .cs-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.22); transition: width .2s ease, background .2s ease; }
+  .cardseq .cs-dots i.on { background: #fff; width: 22px; }
   .cardseq .cs-stats { display: flex; gap: 8px; margin-top: 18px; }
   .cardseq .cs-stats div { flex: 1; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 10px; }
   .cardseq .cs-stats b { display: block; font-size: 19px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
@@ -629,8 +631,9 @@
   .sb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .phone-toast {
     position: absolute; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(4px); z-index: 60;
-    background: rgba(15,12,10,.92); color: #fff; font-size: 11px; font-weight: 500; line-height: 1;
-    padding: 9px 14px; border-radius: 999px; white-space: nowrap; opacity: 0; pointer-events: none;
+    background: rgba(20,16,14,.94); color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+    padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); white-space: nowrap; opacity: 0; pointer-events: none;
+    box-shadow: 0 12px 26px -12px rgba(0,0,0,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     transition: .2s ease; max-width: 90%;
   }
   .phone-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -2288,16 +2291,16 @@
     fact: {
       bg: 'radial-gradient(120% 90% at 85% 0%, #2A2A2A 0%, #161616 50%, #070707 100%)',
       slides: [
-        { kicker: 'Did you know · Connect', title: 'Join your DG in a tap',
-          text: 'On Connect, search your campus DGs by name and ask to join — the DG leader confirms you. Not sure which group? Tell us where you live and your campus pastor will place you.' },
-        { kicker: 'Did you know · Serving', title: 'Pick your serving team',
-          text: 'Open Connect then Associate Groups to choose where you serve — Mavuno Kids, Teens, Mizizi, MYF, Schools Ministry, Services and more. Each team leader gets in touch.' },
-        { kicker: 'Did you know · Mavuno Kids', title: 'Check your kids in early',
-          text: 'Register your children once, then check them in from your profile before Sunday. Drop-off takes a minute and the teachers know they are coming.' },
-        { kicker: 'Did you know · Every day', title: 'A daily rhythm in one place',
-          text: 'Verse of the day, the devotion, Reflection journal and Bible Reading 2026 all live here — with a streak to keep and a plan that tracks your progress.' },
-        { kicker: 'Did you know · Resources', title: 'Watch in the app, not a tab',
-          text: 'The latest Sunday message plays right inside MyMavuno, and Family night goes live here on Wednesdays from 5:25 PM. Missed it? The replay is one tap away.' }
+        { kicker: 'Connect', title: 'Find your group',
+          text: 'Search your campus DGs by name and ask to join — your DG leader confirms you. Tell us where you live and your campus pastor will find your place.' },
+        { kicker: 'Serving', title: 'Choose where you serve',
+          text: 'Pick your serving team in Associate Groups — Mavuno Kids, Teens, Mizizi, MYF, Schools Ministry and more. Your team leader will reach out.' },
+        { kicker: 'Mavuno Kids', title: 'Check your kids in early',
+          text: 'Register your children once, then check them in from your profile before Sunday. Drop-off takes a minute.' },
+        { kicker: 'Every day', title: 'Keep a daily rhythm',
+          text: 'Start with the verse and devotion, journal in Reflection, and keep your Bible Reading 2026 streak going — all from your home screen.' },
+        { kicker: 'Resources', title: 'Watch right here',
+          text: 'Tap the Sunday message and it plays in the app. Join Family night live on Wednesdays from 5:25 PM, or catch the replay.' }
       ]
     }
   };
