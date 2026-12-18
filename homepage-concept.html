@@ -1923,7 +1923,7 @@
     fastDone.textContent = on ? 'Done ✓' : 'Mark done';
     if (fastDay) fastDay.textContent = on ? '8 to 28 Dec · Day 10 of 21' : '8 to 28 Dec · Day 9 of 21';
     if (fastBar) fastBar.style.width = on ? '48%' : '43%';
-    phoneToast(on ? 'Day 9 marked done' : 'Day 9 unmarked');
+    phoneToast(on ? 'Day 9 marked done — Day 10 unlocked' : 'Day 9 unmarked');
   });
   if (fastCard) {
     fastCard.addEventListener('click', e => {
