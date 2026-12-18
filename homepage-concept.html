@@ -1321,9 +1321,9 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a6 6 0 0 0-6 6v3.2L4.5 16h15L18 12.7V9.5a6 6 0 0 0-6-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
               <span class="bell-dot" aria-hidden="true"></span>
             </button>
-            <button class="me" type="button" aria-label="Profile: Ngong Road">
+            <button class="me" type="button" aria-label="Profile: Downtown">
               <span class="avatar">AM</span>
-              <span class="me-txt"><i>Ngong Road</i></span>
+              <span class="me-txt"><i>Downtown</i></span>
             </button>
           </div>
         </div>
@@ -1773,7 +1773,7 @@
                 <span class="dg-chev" aria-hidden="true">›</span>
               </button>
               <button class="dg-row" type="button" data-dg="New Genesis">
-                <span><b>New Genesis <span class="ov-badge-you">You lead</span></b><small>Ngong Road campus · Wednesday 20:00 · 12 members</small></span>
+                <span><b>New Genesis <span class="ov-badge-you">You lead</span></b><small>Downtown campus · Wednesday 20:00 · 12 members</small></span>
                 <span class="dg-chev" aria-hidden="true">›</span>
               </button>
               <button class="dg-row" type="button" data-dg="Chezacheza MC First Family">
@@ -1785,7 +1785,7 @@
           </section>
           <section class="ov-card">
             <h3 class="ov-h">Add me to my DG</h3>
-            <p class="ov-p">Already in a DG at Ngong Road? Find it by name and ask to join. The DG leader will confirm you.</p>
+            <p class="ov-p">Already in a DG at Downtown? Find it by name and ask to join. The DG leader will confirm you.</p>
             <label class="ov-label" for="dgSearch">Search your campus DGs by name</label>
             <input class="ov-input" id="dgSearch" type="text" placeholder="Type the DG name" autocomplete="off">
             <div style="text-align:right"><button class="ov-link" type="button" id="dgCantLink">Can't find my DG?</button></div>
@@ -1811,7 +1811,7 @@
             <p class="ov-p">You're not in a serving team yet.</p>
           </section>
           <section class="ov-card">
-            <h3 class="ov-h">Serving teams at Ngong Road</h3>
+            <h3 class="ov-h">Serving teams at Downtown</h3>
             <p class="ov-p">Pick as many as you like, or choose Other; each leader will contact you.</p>
             <div class="ag-chips" id="agChips">
               <button class="ov-chip" type="button" data-team="Associates">Associates</button>
@@ -1839,7 +1839,7 @@
       <div class="ov" id="giveOv" role="dialog" aria-modal="true" aria-label="My Giving" hidden>
         <div class="ov-top">
           <button class="ov-close" type="button" data-ov-close aria-label="Close My Giving">×</button>
-          <div class="ov-title">My Giving <small>· Ngong Road campus</small></div>
+          <div class="ov-title">My Giving <small>· Downtown campus</small></div>
           <button class="ov-tour" type="button" id="giveTourBtn" aria-label="Tour My Giving">Tour</button>
         </div>
         <div class="give-head">
@@ -1919,7 +1919,7 @@
             </div>
             <label class="ov-label" for="gnCampus">Give towards campus</label>
             <select class="ov-select" id="gnCampus">
-              <option selected>Ngong Road</option>
+              <option selected>Downtown</option>
               <option>Waiyaki Way</option>
               <option>Lavington</option>
               <option>Karen</option>
@@ -1990,7 +1990,7 @@
         <aside class="menu-drawer">
           <div class="menu-head">
             <span class="menu-avatar" aria-hidden="true">AM</span>
-            <div class="menu-who"><b>Alex Mwangi</b><span>Ngong Road campus</span></div>
+            <div class="menu-who"><b>Alex Mwangi</b><span>Downtown campus</span></div>
             <button class="ov-close" type="button" data-ov-close aria-label="Close menu">×</button>
           </div>
           <nav class="menu-list" id="menuList" aria-label="Portal menu"></nav>
@@ -2012,7 +2012,7 @@
             <button class="pf-cam-txt" type="button" data-toast="Profile photo options">Add a profile picture</button>
             <div class="pf-eyebrow">Me · My profile</div>
             <h2 class="pf-name">Alex Mwangi</h2>
-            <p class="pf-line">Member since 2021 · Ngong Road · New Genesis</p>
+            <p class="pf-line">Member since 2021 · Downtown · New Genesis</p>
           </section>
 
           <section class="ov-card" aria-label="Your rhythm">
@@ -2156,7 +2156,7 @@
   (function setGreeting() {
     const g = document.getElementById('greetLine');
     if (!g) return;
-    // Greeting follows the member's campus timezone (Ngong Road = Africa/Nairobi), not the device clock
+    // Greeting follows the member's campus timezone (Downtown = Africa/Nairobi), not the device clock
     const TZ = new URLSearchParams(location.search).get('tz') || 'Africa/Nairobi';
     let h = new Date().getHours();
     try {
