@@ -1219,6 +1219,7 @@
   .phone.dark .menu-switch.on { background: var(--orange); }
   .menu-sec-h { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 12px 8px 6px; min-height: 34px; }
   .menu-sec-h .chev-m { transition: transform .2s; font-size: 12px; line-height: 1; }
+  .menu-sec-h.is-flat { cursor: default; }
   .menu-sec-h[aria-expanded="true"] .chev-m { transform: rotate(180deg); }
   .menu-sec-body { display: grid; gap: 1px; }
   .menu-sec-body[hidden] { display: none; }
@@ -3740,10 +3741,9 @@
       { label: 'Notifications', icon: 'bell', toast: 'Opening Notifications' }
     ];
     const sections = [
-      { id: 'leader', title: 'Leader', open: true, items: [
+      { id: 'leader', title: 'Leader', open: true, flat: true, items: [
         { label: 'New Members', icon: 'users', toast: 'Opening New Members', badge: GS_ROLE.pendingApprovals || 0 },
-        { label: 'Team Performance', icon: 'poll', toast: 'Opening Team Performance' },
-        { label: 'Goals', icon: 'star', toast: 'Opening Goals' }
+        { label: 'Team Performance', icon: 'poll', toast: 'Opening Team Performance' }
       ] },
       { id: 'membership', title: 'Membership', open: true, items: [
         { label: 'Connect', icon: 'users', act: 'connect' },
@@ -3772,6 +3772,11 @@
     mhtml += '<button class="menu-item" type="button" id="menuDark" aria-pressed="false">' + ic(ICONS.moon) +
       '<span>Dark mode</span><span class="menu-switch" id="menuDarkSw" aria-hidden="true"></span></button>';
     sections.forEach(sec => {
+      if (sec.flat) {
+        mhtml += '<div class="menu-sec-h is-flat"><span>' + sec.title + '</span></div>' +
+          '<div class="menu-sec-body" data-secbody="' + sec.id + '">' + sec.items.map(itemHtml).join('') + '</div>';
+        return;
+      }
       mhtml += '<button class="menu-sec-h" type="button" data-sec="' + sec.id + '" aria-expanded="' + sec.open + '"><span>' + sec.title + '</span><span class="chev-m" aria-hidden="true">⌄</span></button>' +
         '<div class="menu-sec-body" data-secbody="' + sec.id + '"' + (sec.open ? '' : ' hidden') + '>' + sec.items.map(itemHtml).join('') + '</div>';
     });
@@ -3785,7 +3790,7 @@
     };
     syncMenuDark();
     menuListEl.addEventListener('click', e => {
-      const sec = e.target.closest('.menu-sec-h');
+      const sec = e.target.closest('button.menu-sec-h');
       if (sec) {
         const body = $('[data-secbody="' + sec.dataset.sec + '"]', menuListEl);
         if (!body) return;
