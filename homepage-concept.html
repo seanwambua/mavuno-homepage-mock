@@ -106,66 +106,58 @@
   .phone.dark .avatar { background: #F04E23; color: #fff; }
   .phone.dark .pill { color: #1B1614; }
 
-  /* welcome motion: hearts, drift, progress */
-  @keyframes wcIn { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
-  @keyframes wcDrift {
-    from { transform: translate3d(-2%, -1%, 0) rotate(0deg); }
-    to { transform: translate3d(2%, 2%, 0) rotate(4deg); }
-  }
-  @keyframes heartbeat {
-    0% { transform: scale(1); }
-    12% { transform: scale(1.09); }
-    24% { transform: scale(1); }
-    36% { transform: scale(1.07); }
-    50%, 100% { transform: scale(1); }
-  }
-  @keyframes heartRing {
-    0% { transform: scale(1); opacity: .55; }
-    60% { transform: scale(1.6); opacity: 0; }
-    100% { transform: scale(1.6); opacity: 0; }
-  }
-  @keyframes stepIn { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
-  @keyframes wcGrow { from { width: 0; } to { width: 100%; } }
-  @keyframes dotBeat { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.12); } }
-  /* ---------- welcome sequence overlay ---------- */
-  .wc-overlay {
+  /* ---------- getting started: anchored homepage tour ---------- */
+  @keyframes gsFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes gsPulse { 0% { transform: scale(.99); opacity: .7; } 75%, 100% { transform: scale(1.045); opacity: 0; } }
+  @keyframes gsTipIn { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+  .gs-overlay {
     position: absolute; inset: 0; z-index: 70; border-radius: 34px; overflow: hidden;
-    display: flex; flex-direction: column; color: #fff;
-    background:
-      radial-gradient(90% 55% at 80% 8%, rgba(255,255,255,.16), transparent 60%),
-      radial-gradient(70% 50% at 10% 92%, rgba(0,0,0,.28), transparent 62%),
-      linear-gradient(165deg, #E0551F 0%, #C43C14 48%, #8E2C0D 100%);
-    padding: 16px 20px 20px; transition: opacity .3s ease;
+    animation: gsFade .26s ease both; touch-action: none;
   }
-  .wc-overlay[hidden] { display: none; }
-  .wc-top { display: flex; align-items: center; justify-content: space-between; flex: none; }
-  .wc-brand { font-size: 17px; font-weight: 800; letter-spacing: -.03em; color: #191919; }
-  .wc-brand em { font-style: normal; color: #fff; }
-  .wc-skip { border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 7px 12px; line-height: 1; }
-  .wc-skip:hover { background: rgba(255,255,255,.26); }
-  .wc-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 6px; }
-  .wc-emoji {
-    position: relative; width: 64px; height: 64px; border-radius: 22px; background: rgba(255,255,255,.16);
-    display: grid; place-items: center; margin-bottom: 18px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
-    animation: heartbeat 2.6s ease-in-out infinite;
+  .gs-overlay[hidden] { display: none; }
+  .gs-spot {
+    position: absolute; border-radius: 16px; pointer-events: none;
+    /* ring first, scrim last: the lit frame must paint above the dim layer */
+    box-shadow: 0 0 0 6px rgba(240,78,35,.32), 0 0 0 2px #FFD9A8, 0 0 0 9999px rgba(12, 9, 8, .68);
+    transition: top .34s cubic-bezier(.2,.7,.2,1), left .34s cubic-bezier(.2,.7,.2,1),
+                width .34s cubic-bezier(.2,.7,.2,1), height .34s cubic-bezier(.2,.7,.2,1);
   }
-  .wc-emoji::after {
-    content: ""; position: absolute; inset: 0; border-radius: 22px; border: 1px solid rgba(255,255,255,.5);
-    animation: heartRing 2.6s ease-out infinite; pointer-events: none;
+  .gs-spot::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 20px; border: 2px solid rgba(255,217,168,.65);
+    animation: gsPulse 2.2s ease-out infinite; pointer-events: none;
   }
-  .wc-emoji svg { width: 30px; height: 30px; }
-  .wc-body h2 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-  .wc-body p { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.9); max-width: 33ch; }
-  .wc-kicker { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFE4CA; background: rgba(0,0,0,.18); border-radius: 999px; padding: 5px 10px; line-height: 1; margin: 0 0 10px; }
-  .wc-where { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.24); font-size: 10.5px; font-weight: 600; line-height: 1.2; color: #fff; text-align: left; max-width: 32ch; }
-  .wc-where b { font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE4CA; opacity: .95; flex: none; }
-  .wc-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .wc-dots { display: flex; gap: 6px; align-items: center; }
-  .wc-dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,.4); transition: width .2s ease, background .2s ease; }
-  .wc-dots i.on { width: 20px; background: #fff; }
-  .wc-next { border: 0; border-radius: 999px; background: #fff; color: #1B1614; font-size: 13px; font-weight: 700; padding: 12px 24px; line-height: 1; box-shadow: 0 6px 14px -6px rgba(0,0,0,.4); }
-  .wc-next:hover { filter: brightness(.96); }
-  .wc-skip:focus-visible, .wc-next:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .gs-tip {
+    position: absolute; width: 244px; padding: 12px 13px 11px; border-radius: 18px; z-index: 2; outline: none;
+    background: #1B1614; color: #fff;
+    box-shadow: 0 18px 36px -14px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.09);
+    transition: top .34s cubic-bezier(.2,.7,.2,1), left .34s cubic-bezier(.2,.7,.2,1);
+  }
+  .gs-tip.pop { animation: gsTipIn .28s cubic-bezier(.2,.7,.2,1) both; }
+  .gs-arrow { position: absolute; width: 13px; height: 13px; background: #1B1614; transform: rotate(45deg); border-radius: 3px; z-index: -1; box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
+  .gs-tip.above .gs-arrow { bottom: -5px; }
+  .gs-tip.below .gs-arrow { top: -5px; }
+  .gs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .gs-count { font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFC9A8; }
+  .gs-skip { border: 0; background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); font-size: 10.5px; font-weight: 600; border-radius: 999px; padding: 8px 13px; line-height: 1; }
+  .gs-skip[hidden] { display: none; }
+  .gs-skip:hover { background: rgba(255,255,255,.2); }
+  .gs-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+  .gs-text { margin: 5px 0 0; font-size: 11.5px; line-height: 1.55; color: rgba(255,255,255,.85); }
+  .gs-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+  .gs-dots { display: flex; gap: 5px; align-items: center; }
+  .gs-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.32); transition: width .2s ease, background .2s ease; }
+  .gs-dots i.on { width: 18px; background: #F04E23; }
+  .gs-btns { display: flex; align-items: center; gap: 6px; }
+  .gs-back, .gs-next { border: 0; border-radius: 999px; font-size: 11.5px; font-weight: 700; padding: 11px 16px; line-height: 1; }
+  .gs-back { background: rgba(255,255,255,.1); color: #fff; }
+  .gs-back[hidden] { display: none; }
+  .gs-next { background: #C93E18; color: #fff; padding: 11px 20px; }
+  .gs-back:hover { background: rgba(255,255,255,.18); }
+  .gs-next:hover { filter: brightness(1.06); }
+  .gs-skip:focus-visible, .gs-back:focus-visible, .gs-next:focus-visible { outline: 2px solid #FFD9A8; outline-offset: 2px; }
+  .gs-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .phone.dark .gs-tip { background: #26221F; box-shadow: 0 18px 36px -14px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.18); }
+  .phone.dark .gs-arrow { background: #26221F; box-shadow: 0 0 0 1px rgba(255,255,255,.28); }
 
   /* card story sequence */
   .cardseq .sb-canvas { background: var(--cs-bg, #0c0a09); }
@@ -566,7 +558,7 @@
   .mini-card p { margin: 1px 0 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
   .chev { margin-left: auto; color: rgba(27,22,20,.35); flex: none; }
 
-  /* ---------- 21 Days of Prayer journey overlay ---------- */
+  /* ---------- 21 Days of Fasting journey overlay ---------- */
   .journey { position: absolute; inset: 0; z-index: 52; display: flex; flex-direction: column; border-radius: 34px; overflow: hidden; background: var(--paper); color: var(--ink); }
   .journey[hidden] { display: none; }
   .journey { animation: fadeIn .26s ease both; }
@@ -966,11 +958,11 @@
   .sb-body.swap.dir-prev > * { animation-name: slideFadeLeft; }
 
   /* press / hover feedback */
-  .pill, .qpill, .card-share, .dnav-arrow, .wc-next, .wc-skip, .sb-foot button, .sb-actions button,
+  .pill, .qpill, .card-share, .dnav-arrow, .gs-next, .gs-back, .gs-skip, .sb-foot button, .sb-actions button,
   .p-open, .p-play, .dnav-dots button, .link-row {
     transition: transform .16s ease, background .16s ease, filter .16s ease, border-color .16s ease, color .16s ease;
   }
-  .pill:active, .wc-next:active, .sb-foot button:active, .sb-actions button:active, .p-play:active,
+  .pill:active, .gs-next:active, .gs-back:active, .sb-foot button:active, .sb-actions button:active, .p-play:active,
   .card-share:active, .dnav-arrow:active, .dnav-dots button:active { transform: scale(.92); }
   .qpill:hover { transform: none; }
   .qpill:active, .link-row:active { transform: scale(.985); }
@@ -979,27 +971,6 @@
   .bnav div.on::after { animation: growX .3s ease both; }
   .bnav div { transition: color .18s ease; }
   .bnav div:active { transform: translateY(1px); }
-
-  /* welcome step + overlay animations */
-  .wc-overlay { animation: wcIn .5s cubic-bezier(.2,.7,.2,1) both; }
-  .wc-overlay::before {
-    content: ""; position: absolute; inset: -30%; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(circle at 28% 30%, rgba(255,255,255,.16), transparent 42%),
-      radial-gradient(circle at 74% 72%, rgba(255,205,150,.2), transparent 46%);
-    animation: wcDrift 11s ease-in-out infinite alternate;
-  }
-  .wc-overlay > * { position: relative; z-index: 1; }
-  .wc-body.swap > * { animation: stepIn .45s cubic-bezier(.2,.7,.2,1) both; }
-  .wc-body.swap .wc-kicker { animation-delay: .03s; }
-  .wc-body.swap h2 { animation-delay: .07s; }
-  .wc-body.swap p { animation-delay: .14s; }
-  .wc-body.swap .wc-where { animation-delay: .2s; }
-  .wc-body.swap .wc-emoji { animation: popIn .45s cubic-bezier(.2,.7,.2,1) both, heartbeat 2.6s ease-in-out .45s infinite; }
-  .wc-progress { height: 2px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; margin: 0 0 14px; flex: none; }
-  .wc-progress i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, rgba(255,255,255,.75), #fff); animation: wcGrow 3.6s linear forwards; }
-  .wc-dots i.on { animation: dotBeat 1.6s ease-in-out infinite; transform-origin: center; }
-  .wc-dots i { transition: width .22s ease, background .22s ease; }
 
   /* story board slide + overlay animations */
   .storyboard { animation: fadeIn .26s ease both; }
@@ -1045,10 +1016,10 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .segs i.live b { animation: none; width: 100%; }
-    #screen.enter *, .wc-body.swap *, .sb-body.swap *, .wc-overlay, .storyboard, .yt-sheet, .bnav div.on::after,
+    #screen.enter *, .sb-body.swap *, .gs-overlay, .gs-spot, .gs-spot::after, .gs-tip, .gs-tip.pop, .storyboard, .yt-sheet, .bnav div.on::after,
     #morningCount.tick, #familyCount.tick, .snow i, .brand em, .welcome, .hero-tag, .brand-star, .brand-star.hint::after, .xc-star, .xc-star::after, .xc-field i, .hero-stars i,
-    .wc-emoji, .wc-emoji::after, .wc-overlay::before, .wc-progress i, .wc-dots i.on, .dark-stars i { animation: none !important; }
-    .wc-progress i { width: 100%; }
+    .dark-stars i { animation: none !important; }
+    .gs-spot, .gs-tip { transition: none !important; }
     .hero-stars i { opacity: .3 !important; }
     .brand em { -webkit-text-fill-color: #fff; color: #fff; background: none; }
     .snow { display: none !important; }
@@ -1090,7 +1061,7 @@
     overflow: visible;
   }
   html.embedded .page-loader { display: none; }
-  html.embedded .wc-overlay, html.embedded .storyboard, html.embedded .yt-sheet, html.embedded .xmas-card, html.embedded .dark-stars, html.embedded .snow, html.embedded .readbar { border-radius: 0; }
+  html.embedded .gs-overlay, html.embedded .storyboard, html.embedded .yt-sheet, html.embedded .xmas-card, html.embedded .dark-stars, html.embedded .snow, html.embedded .readbar { border-radius: 0; }
 </style>
 </head>
 <body>
@@ -1200,12 +1171,12 @@
             
               <span class="tap-hint" aria-hidden="true">Tap here</span>
             </article>
-            <article class="dcard prayer" id="fastCard" tabindex="0" aria-label="21 Days of Prayer card">
-              <button class="card-share" type="button" data-share="21 Days of Prayer" aria-label="Share 21 Days of Prayer">
+            <article class="dcard prayer" id="fastCard" tabindex="0" aria-label="21 Days of Fasting card">
+              <button class="card-share" type="button" data-share="21 Days of Fasting" aria-label="Share 21 Days of Fasting">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/></svg>
               </button>
               <div class="eyebrow" style="color:#FFD9C2">8 to 28 December</div>
-              <h3 style="margin-top:6px">21 Days of Prayer</h3>
+              <h3 style="margin-top:6px">21 Days of Fasting</h3>
               <p id="fastDay">Day 11 of 21 · 0 days prayed</p>
               <div class="foot">
                 <div class="bar" aria-hidden="true"><i id="fastBar" style="width:0%;background:#FFD9A8"></i></div>
@@ -1238,7 +1209,7 @@
               <button type="button" role="tab" class="on" aria-selected="true" data-i="0" aria-label="Morning prayers"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="1" aria-label="Family night"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="2" aria-label="Bible plan"><i></i></button>
-              <button type="button" role="tab" aria-selected="false" data-i="3" aria-label="21 Days of Prayer"><i></i></button>
+              <button type="button" role="tab" aria-selected="false" data-i="3" aria-label="21 Days of Fasting"><i></i></button>
               <button type="button" role="tab" aria-selected="false" data-i="4" aria-label="Did you know"><i></i></button>
             </div>
           </div>
@@ -1383,25 +1354,25 @@
         Merry Christmas, Sean
       </div>
 
-      <!-- Welcome sequence overlay -->
-      <div class="wc-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-label="Welcome to MyMavuno" hidden>
-        <div class="wc-top">
-          <span class="wc-brand">My<em>Mavuno</em></span>
-          <button class="wc-skip" id="wcSkip" type="button">Skip</button>
-        </div>
-        <div class="wc-body">
-          <span class="wc-emoji" id="wcEmoji" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4.5 20.5 11"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/></svg>
-          </span>
-          <span class="wc-kicker" id="wcKicker">Your home</span>
-          <h2 id="wcTitle">Welcome, Sean</h2>
-          <p id="wcText">Today's verse, your groups and what's on this week, all in one place.</p>
-          <div class="wc-where" id="wcWhere"><b>Where</b><span>Home</span></div>
-        </div>
-        <div class="wc-progress" aria-hidden="true"><i id="wcBar"></i></div>
-        <div class="wc-foot">
-          <div class="wc-dots" id="wcDots" aria-hidden="true"><i class="on"></i></div>
-          <button class="wc-next" id="wcNext" type="button">Next</button>
+      <!-- Getting started: anchored homepage tour -->
+      <div class="gs-overlay" id="welcomeOverlay" hidden>
+        <div class="gs-spot" id="gsSpot" aria-hidden="true"></div>
+        <div class="gs-tip below" id="gsTip" role="dialog" aria-modal="true" aria-label="Getting started tour" tabindex="-1">
+          <span class="gs-arrow" id="gsArrow" aria-hidden="true"></span>
+          <div class="gs-head">
+            <span class="gs-count" id="gsCount">Step 1 of 5</span>
+            <button class="gs-skip" id="gsSkip" type="button">Skip</button>
+          </div>
+          <h2 class="gs-title" id="gsTitle">Your campus &amp; alerts</h2>
+          <p class="gs-text" id="gsText">Your campus, notifications and the menu live up here.</p>
+          <div class="gs-foot">
+            <div class="gs-dots" id="gsDots" aria-hidden="true"></div>
+            <div class="gs-btns">
+              <button class="gs-back" id="gsBack" type="button" hidden>Back</button>
+              <button class="gs-next" id="gsNext" type="button">Next</button>
+            </div>
+          </div>
+          <p class="gs-live" id="gsLive" role="status" aria-live="polite"></p>
         </div>
       </div>
 
@@ -1420,17 +1391,17 @@
         </div>
       </div>
 
-      <!-- 21 Days of Prayer journey overlay (staging /journey parity) -->
-      <div class="journey" id="journey" role="dialog" aria-modal="true" aria-label="21 Days of Prayer" hidden>
+      <!-- 21 Days of Fasting journey overlay (staging /journey parity) -->
+      <div class="journey" id="journey" role="dialog" aria-modal="true" aria-label="21 Days of Fasting" hidden>
         <div class="jr-scroll" id="jrScroll">
           <div class="jr-top">
-            <button class="jr-close" id="jrClose" type="button" aria-label="Close 21 Days of Prayer">×</button>
-            <span class="jr-top-title">21 Days of Prayer</span>
+            <button class="jr-close" id="jrClose" type="button" aria-label="Close 21 Days of Fasting">×</button>
+            <span class="jr-top-title">21 Days of Fasting</span>
           </div>
 
           <section class="jr-hero">
             <span class="jr-k">8 to 28 December 2026</span>
-            <h2>21 Days of Prayer</h2>
+            <h2>21 Days of Fasting</h2>
             <p class="jr-hero-meta">Three weeks of praying together as one church: seek God, stand for those around us, and be sent.</p>
             <div class="jr-bar" aria-hidden="true"><span id="jrBar"></span></div>
             <div class="jr-hero-meta jr-split"><span>Day 11 of 21</span><span id="jrMeta">0 days prayed</span></div>
@@ -1623,59 +1594,39 @@
 
   const SESSIONS_RESUME = new Date(2027, 0, 1, 0, 0, 0); // sessions return next season 2027
 
-  /* ===== welcome sequence: guided tour ===== */
-  const wcOverlay = $('#welcomeOverlay');
-  const WC_DUR = 4600;
-  const ICONS = {
-    home: '<path d="M3.5 11 12 4.5 20.5 11"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/>',
-    people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.2 4.5 2 4.5 4.8"/>',
-    check: '<path d="M4 20V6.5A1.5 1.5 0 0 1 5.5 5H13"/><path d="M4 20h8"/><circle cx="17.2" cy="7.6" r="4"/><path d="m15.4 7.6 1.4 1.4 2.4-2.6"/>',
-    qr: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.6v2.6H14zM17.9 17.9h2.6v2.6h-2.6zM14 20.5h1.2M20.5 14v1.2"/>',
-    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>'
-  };
-  const wcSteps = [
-    { kicker: 'Your home', icon: 'home', title: 'Welcome, Sean',
-      text: "Today's verse, your groups and what's on this week, all in one place.",
-      where: 'Home' },
-    { kicker: 'Step 1 · Connect', icon: 'people', title: 'Start with your people',
-      text: 'Tap Connect to see your Discipleship Group or find one. Search your campus DGs by name and the DG leader confirms you. Not sure which? Tell us where you live and your campus pastor will place you.',
-      where: 'Connect · Your Mavuno community' },
-    { kicker: 'Step 2 · Lead a DG', icon: 'check', title: 'Approve new members',
-      text: 'If you lead a DG, open Leader then New members. Two lists wait for you: people who chose your group (your approval completes their membership) and existing members asking to join.',
-      where: 'Menu → Leader → New members' },
-    { kicker: 'Step 3 · Your group', icon: 'qr', title: 'Invite and manage',
-      text: 'Inside your group, Manage group holds your invite link and QR code, your apprentices and your member list.',
-      where: 'Group → Manage group' },
-    { kicker: 'Step 4 · Get around', icon: 'grid', title: 'Everything else is a tap away',
-      text: 'Home, Services, Give, Inbox and Prayer sit in the bar below. The menu keeps Connect, Reflection, Events and your serving rota.',
-      where: 'Menu ☰' }
+  /* ===== getting started: anchored homepage tour ===== */
+  const gsOverlay = $('#welcomeOverlay');
+  const gsSpot = $('#gsSpot');
+  const gsTip = $('#gsTip');
+  const gsArrow = $('#gsArrow');
+  const gsScreen = $('#screen');
+  const heroEl = $('.hero');
+  const bnavEl = $('.bnav');
+  const gsSteps = [
+    { target: '.hero-row', title: 'Your campus & alerts',
+      text: 'Menu, alerts and campus live here.' },
+    { target: '.deckshell', title: "Today's cards",
+      text: 'Swipe for services, your Bible plan and 21 Days of Fasting.' },
+    { target: '.votd', title: 'Verse of the day',
+      text: "Tap Read for today's verse, or open the Devotional." },
+    { target: '.qpills .q1', title: 'Connect to your people',
+      text: 'Tap Connect to find or confirm your Discipleship Group.' },
+    { target: '.bnav', title: 'Always one tap away',
+      text: 'Home, Services, Give, Inbox and Prayer stay in this bar.' }
   ];
-  // build dots to match the number of steps
-  const wcDotsWrap = $('#wcDots');
-  wcDotsWrap.innerHTML = wcSteps.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('');
-  const wcDots = $$('#wcDots i');
-  let wcIndex = 0;
-  let wcTimer = null;
-  const wcBody = $('.wc-body');
-  function renderWelcome() {
-    const s = wcSteps[wcIndex];
-    $('#wcKicker').textContent = s.kicker;
-    $('#wcTitle').textContent = s.title;
-    $('#wcText').textContent = s.text;
-    $('#wcWhere').querySelector('span').textContent = s.where;
-    $('#wcEmoji').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.icon]}</svg>`;
-    wcDots.forEach((d, k) => d.classList.toggle('on', k === wcIndex));
-    $('#wcNext').textContent = wcIndex === wcSteps.length - 1 ? 'Get started' : 'Next';
-    wcBody.classList.remove('swap'); void wcBody.offsetWidth; wcBody.classList.add('swap');
-    const wcBar = $('#wcBar');
-    if (wcBar) { wcBar.style.animation = 'none'; void wcBar.offsetWidth; wcBar.style.animation = `wcGrow ${WC_DUR}ms linear forwards`; }
-    clearTimeout(wcTimer);
-    wcTimer = setTimeout(() => {
-      if (wcOverlay.hidden) return;
-      if (wcIndex < wcSteps.length - 1) { wcIndex += 1; renderWelcome(); }
-      else closeWelcome();
-    }, WC_DUR);
-  }
+  const gsDotsWrap = $('#gsDots');
+  gsDotsWrap.innerHTML = gsSteps.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('');
+  const gsDots = $$('#gsDots i');
+  let gsIndex = 0;
+  let gsOpen = false;
+  let gsRaf = 0;
+  let gsPrevFocus = null;
+  let gsStartScroll = 0;
+  const gsReduce = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const gsClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const gsVisibleButtons = () => [$('#gsSkip'), $('#gsBack'), $('#gsNext')]
+    .filter(b => b && !b.hidden && b.offsetParent !== null);
+
   function revealApp() {
     const sc = $('#screen');
     sc.classList.remove('enter'); void sc.offsetWidth; sc.classList.add('enter');
@@ -1701,48 +1652,175 @@
     }, { root: s, rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     requestAnimationFrame(() => items.forEach(el => { if (!el.classList.contains('in')) io.observe(el); }));
   }
-  function closeWelcome() {
-    clearTimeout(wcTimer);
+
+  function gsScrollTo(el) {
+    if (!gsScreen.contains(el) || el === gsScreen) return;
+    const sr = gsScreen.getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (r.top >= sr.top + 8 && r.bottom <= sr.bottom - 8) return;
+    // sit the target slightly above centre so the tip has room underneath
+    const delta = (r.top - sr.top) - (sr.height - r.height) * 0.38;
+    gsScreen.scrollTo({ top: Math.max(0, gsScreen.scrollTop + delta), behavior: gsReduce() ? 'auto' : 'smooth' });
+  }
+
+  function gsPlace() {
+    const el = $(gsSteps[gsIndex].target);
+    if (!el) return;
+    const p = phoneEl.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const rel = { top: r.top - p.top, left: r.left - p.left, width: r.width, height: r.height };
+    const pad = 5;
+    // keep the lit frame fully inside the phone (bottom-bar step sits on the edge)
+    const sW = Math.min(p.width, rel.width + pad * 2);
+    const sH = Math.min(p.height, rel.height + pad * 2);
+    const sLeft = gsClamp(rel.left - pad, 0, p.width - sW);
+    const sTop = gsClamp(rel.top - pad, 0, p.height - sH);
+    gsSpot.style.top = sTop + 'px';
+    gsSpot.style.left = sLeft + 'px';
+    gsSpot.style.width = sW + 'px';
+    gsSpot.style.height = sH + 'px';
+
+    const tipW = gsTip.offsetWidth || 244;
+    const tipH = gsTip.offsetHeight || 128;
+    const gap = 16;
+    const below = sTop + sH + gap + tipH <= p.height - 8;
+    const top = gsClamp(below ? sTop + sH + gap : sTop - gap - tipH, 8, p.height - tipH - 10);
+    const left = gsClamp(rel.left + rel.width / 2 - tipW / 2, 10, p.width - tipW - 10);
+    gsTip.classList.toggle('below', below);
+    gsTip.classList.toggle('above', !below);
+    gsTip.style.top = top + 'px';
+    gsTip.style.left = left + 'px';
+    // arrow points from the tip edge straight at the highlighted area
+    const centre = rel.left + rel.width / 2;
+    gsArrow.style.left = gsClamp(centre - left - 6.5, 16, tipW - 30) + 'px';
+  }
+
+  // re-measure until the smooth scroll settles (bounded, so a stalled scroll can't hang the tour)
+  function gsSettle() {
+    cancelAnimationFrame(gsRaf);
+    const el = $(gsSteps[gsIndex].target);
+    if (!el) return;
+    let last = '', same = 0;
+    const t0 = performance.now();
+    const tick = () => {
+      const r = el.getBoundingClientRect();
+      const key = [r.top, r.left, r.width, r.height].map(n => Math.round(n)).join(',');
+      if (key === last) same++; else { same = 0; last = key; }
+      if (same >= 2 || performance.now() - t0 > 700) { gsPlace(); return; }
+      gsRaf = requestAnimationFrame(tick);
+    };
+    gsRaf = requestAnimationFrame(tick);
+  }
+
+  function gsRender(scroll) {
+    const s = gsSteps[gsIndex];
+    $('#gsCount').textContent = `Step ${gsIndex + 1} of ${gsSteps.length}`;
+    $('#gsTitle').textContent = s.title;
+    $('#gsText').textContent = s.text;
+    $('#gsLive').textContent = `Step ${gsIndex + 1} of ${gsSteps.length}. ${s.title}. ${s.text}`;
+    gsDots.forEach((d, k) => d.classList.toggle('on', k === gsIndex));
+    const backBtn = $('#gsBack');
+    const wasBackFocused = document.activeElement === backBtn;
+    backBtn.hidden = gsIndex === 0;
+    if (wasBackFocused && backBtn.hidden) $('#gsNext').focus({ preventScroll: true });
+    $('#gsSkip').hidden = gsIndex === gsSteps.length - 1;
+    $('#gsNext').textContent = gsIndex === gsSteps.length - 1 ? 'Done' : 'Next';
+    gsTip.classList.remove('pop'); void gsTip.offsetWidth; gsTip.classList.add('pop');
+    const el = $(s.target);
+    if (el && scroll) gsScrollTo(el);
+    gsPlace();
+    gsSettle();
+  }
+
+  function gsSetPageInert(on) {
+    [gsScreen, heroEl, bnavEl].forEach(el => {
+      if (!el) return;
+      if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
+  }
+
+  function openTour() {
+    if (gsOpen) return;
+    gsOpen = true;
+    gsIndex = 0;
+    gsPrevFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+    gsStartScroll = gsScreen.scrollTop;
+    // first-run opens before the star helpers are initialised: clear the hint directly
+    const starBtn = document.querySelector('#brandStar');
+    if (starBtn) starBtn.classList.remove('hint');
+    gsSetPageInert(true);
+    gsOverlay.hidden = false;
+    gsRender(true);
+    gsTip.focus({ preventScroll: true });
+  }
+
+  function closeTour() {
+    if (!gsOpen) return;
+    gsOpen = false;
+    cancelAnimationFrame(gsRaf);
+    gsSetPageInert(false);
+    gsOverlay.hidden = true;
     try { localStorage.setItem('mavuno-welcomed', '1'); } catch (e) {}
-    wcOverlay.hidden = true;
+    gsScreen.scrollTo({ top: gsStartScroll });
     revealApp();
+    const back = (gsPrevFocus && document.contains(gsPrevFocus)) ? gsPrevFocus : $('#gettingStarted');
+    if (back) back.focus({ preventScroll: true });
     // star sequence is manual only: just prompt the user toward the star
     setTimeout(() => { if (typeof showStarHint === 'function') showStarHint(); }, 500);
   }
-  $('#wcNext').addEventListener('click', () => {
-    if (wcIndex < wcSteps.length - 1) { wcIndex += 1; renderWelcome(); }
-    else closeWelcome();
-  });
-  $('#wcSkip').addEventListener('click', closeWelcome);
-  function openWelcome() {
-    clearTimeout(wcTimer);
-    wcIndex = 0;
-    if (typeof hideStarHint === 'function') hideStarHint();
-    wcOverlay.hidden = false;
-    renderWelcome();
+
+  function gsNext() {
+    if (gsIndex < gsSteps.length - 1) { gsIndex += 1; gsRender(true); }
+    else closeTour();
   }
+  function gsPrev() {
+    if (gsIndex > 0) { gsIndex -= 1; gsRender(true); }
+  }
+
+  $('#gsNext').addEventListener('click', gsNext);
+  $('#gsBack').addEventListener('click', gsPrev);
+  $('#gsSkip').addEventListener('click', closeTour);
+  gsOverlay.addEventListener('wheel', e => e.preventDefault(), { passive: false });
   const gettingStarted = $('#gettingStarted');
-  if (gettingStarted) {
-    gettingStarted.addEventListener('click', () => {
-      if (typeof openXmasCard === 'function') { /* no-op: welcome first */ }
-      openWelcome();
-    });
-  }
+  if (gettingStarted) gettingStarted.addEventListener('click', openTour);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !wcOverlay.hidden) closeWelcome();
+    if (!gsOpen) return;
+    if (e.key === 'Escape') { closeTour(); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); gsNext(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); gsPrev(); return; }
+    if (e.key === 'Tab') {
+      const btns = gsVisibleButtons();
+      if (!btns.length) return;
+      e.preventDefault();
+      const i = btns.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i <= 0 ? btns.length - 1 : i - 1) : (i === -1 || i === btns.length - 1 ? 0 : i + 1);
+      btns[next].focus({ preventScroll: true });
+    }
   });
+  window.addEventListener('resize', () => { if (gsOpen) gsPlace(); });
+  window.addEventListener('load', () => { if (gsOpen) gsRender(true); });
+
+  // first-run tour waits for the page loader to clear so the tip isn't shown under it
+  function gsWhenLoaderDone(cb) {
+    const loader = document.getElementById('pageLoader');
+    if (!loader || loader.hidden) { cb(); return; }
+    let ticks = 0;
+    const t = setInterval(() => {
+      ticks += 1;
+      if (loader.hidden || ticks > 40) { clearInterval(t); cb(); }
+    }, 100);
+  }
+
   let welcomedBefore = false;
   try { welcomedBefore = localStorage.getItem('mavuno-welcomed') === '1'; } catch (e) {}
   if (new URLSearchParams(location.search).get('nw') === '1') welcomedBefore = true;
   if (welcomedBefore) {
-    wcOverlay.hidden = true;
+    gsOverlay.hidden = true;
     phoneEl.classList.add('returning');
     document.documentElement.classList.add('returning');
     revealApp();
     setTimeout(() => { if (typeof showStarHint === 'function') showStarHint(); }, 3000);
   } else {
-    renderWelcome();
-    wcOverlay.hidden = false;
+    gsWhenLoaderDone(openTour);
   }
 
   /* ===== Star of Bethlehem verse card ===== */
@@ -2065,7 +2143,7 @@
     e.stopPropagation();
     phoneToast('Opening Bible Reading 2026');
   });
-  /* ===== 21 Days of Prayer journey (staging /journey parity) ===== */
+  /* ===== 21 Days of Fasting journey (staging /journey parity) ===== */
   const journey = $('#journey');
   const JR_TODAY = 11, JR_TOTAL = 21, JR_BADGE_MIN = 18;
   const JR_KEY = 'mavuno-journey';
