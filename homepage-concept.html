@@ -3739,8 +3739,7 @@
       shield: '<path d="M12 3.5 19 6v5.2c0 4.4-2.9 7.6-7 9.3-4.1-1.7-7-4.9-7-9.3V6l7-2.5Z"/>'
     };
     const topItems = [
-      { label: 'Me', icon: 'user', act: 'profile' },
-      { label: "Today's verse and devotion", icon: 'book', toast: "Opening today's verse and devotion" },
+      { label: "Today's Canonical Reading", icon: 'book', toast: "Opening Today's Canonical Reading" },
       { label: 'Event Tickets', icon: 'ticket', toast: 'Opening Event Tickets' },
       { label: 'Notifications', icon: 'bell', toast: 'Opening Notifications' }
     ];
@@ -3773,6 +3772,7 @@
     let mhtml = topItems.map(itemHtml).join('');
     mhtml += '<button class="menu-item" type="button" id="menuDark" aria-pressed="false">' + ic(ICONS.moon) +
       '<span>Dark mode</span><span class="menu-switch" id="menuDarkSw" aria-hidden="true"></span></button>';
+    mhtml += itemHtml({ label: 'My Profile', icon: 'user', act: 'profile' });
     sections.forEach(sec => {
       if (sec.flat || sec.items.length === 1) {
         mhtml += '<div class="menu-sec-h is-flat"><span>' + sec.title + '</span></div>' +
