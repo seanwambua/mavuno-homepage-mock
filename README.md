@@ -4,6 +4,8 @@ A static, self-contained HTML/CSS/JS mock of the **MyMavuno** member home screen
 
 - **Live (single link):** https://seanwambua.github.io/mavuno-homepage-mock/
 - **Comparison page:** https://seanwambua.github.io/mavuno-homepage-mock/homepage-compare.html
+- **Single view (one version, no compare chrome):** `homepage-concept.html?layout=1|2|3&nw=1` — also linked from the comparison page's top bar
+- **Privacy & DPA notice:** https://seanwambua.github.io/mavuno-homepage-mock/privacy.html
 - **Repo:** https://github.com/seanwambua/mavuno-homepage-mock
 
 ## Pages
@@ -12,6 +14,8 @@ A static, self-contained HTML/CSS/JS mock of the **MyMavuno** member home screen
 | --- | --- |
 | `homepage-compare.html` | Versions 1, 2 and 3 side by side. Each version is an iframe of `homepage-concept.html` with `?layout=`, framed in a 372 × 760 phone outline. |
 | `homepage-concept.html` | The full phone mock (372 × 760) with all interactions, overlays, themes and states. Default = Version 1. |
+| `privacy.html` | Published privacy & DPA notice for the demo site (demo data only, no collection, no transmission, `localStorage` list, third parties). Linked from the comparison page top bar and footer. |
+| `index.html` | Redirects the root URL to `homepage-compare.html`; fallback links to comparison, single view and privacy notice. |
 
 ### Layout versions
 

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy &amp; DPA notice · MyMavuno homepage concepts</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #E7E5E4; color: #1B1614;
+    font-family: "Poppins", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    transition: background-color .35s ease, color .35s ease; }
+  body { min-height: 100vh; padding: 26px 16px 48px; }
+  html.dark, html.dark body { background: #0B0A09; color: #F5EFEA; }
+  .page { max-width: 720px; margin: 0 auto; }
+  a { color: #F04E23; font-weight: 700; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  html.dark a { color: #FF8A64; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+  .brand em { font-style: normal; color: #F04E23; }
+  html.dark .brand em { color: #FF8A64; }
+  .back { font-size: 12px; font-weight: 600; }
+  .card { background: #fff; border: 1px solid rgba(27,22,20,.1); border-radius: 18px; padding: 22px 22px 24px;
+    box-shadow: 0 2px 10px -6px rgba(27,22,20,.25); }
+  html.dark .card { background: #1B1816; border-color: rgba(255,255,255,.1); box-shadow: none; }
+  .eyebrow { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #F04E23; margin-bottom: 6px; }
+  html.dark .eyebrow { color: #FF8A64; }
+  h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
+  .lede { margin: 0 0 18px; font-size: 12.5px; line-height: 1.6; opacity: .82; }
+  h2 { margin: 20px 0 6px; font-size: 14px; font-weight: 700; }
+  h2:first-of-type { margin-top: 0; }
+  p, li { font-size: 12.5px; line-height: 1.65; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  code { font-size: 11.5px; background: rgba(27,22,20,.07); padding: 1px 5px; border-radius: 5px; }
+  html.dark code { background: rgba(255,255,255,.1); }
+  .badge { display: inline-flex; align-items: center; gap: 7px; margin: 14px 0 0; padding: 8px 12px; border-radius: 12px;
+    background: #E9F5EE; color: #14532D; font-size: 11px; font-weight: 700; }
+  html.dark .badge { background: #16301F; color: #8AD3A8; }
+  .foot { margin: 16px 2px 0; font-size: 10.5px; opacity: .65; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <span class="brand">My<em>Mavuno</em> homepage concepts</span>
+      <a class="back" href="homepage-compare.html">← Back to the layout comparison</a>
+    </div>
+
+    <article class="card">
+      <span class="eyebrow">Privacy notice</span>
+      <h1>Demo data, no collection, no transmission</h1>
+      <p class="lede">This site is a static UI/UX prototype of the MyMavuno member home screen. It is not connected to the Mavuno member database and is built to follow the data-minimisation principle of the Kenya Data Protection Act, 2019 (DPA).</p>
+
+      <h2>What data is on the pages</h2>
+      <p>Only placeholder demo content: a generic member name and role labels, a demo campus, sample group names, sample giving rows and sample counts and verses. No real member names, email addresses, phone numbers, giving records, IDs, tokens or pastoral detail are published here, and no records were copied from the production member portal.</p>
+
+      <h2>What is collected</h2>
+      <p>Nothing. There are no analytics scripts, no advertising pixels, no cookies and no server-side application behind this site (it is hosted as static files on GitHub Pages).</p>
+
+      <h2>What is stored on your device</h2>
+      <p>UI state is kept in your own browser's <code>localStorage</code> and never leaves the device:</p>
+      <ul>
+        <li><code>mymavuno-theme</code> — light or dark theme</li>
+        <li><code>mavuno-welcomed</code>, <code>mavuno-tour-connect</code>, <code>mavuno-tour-give</code> — tours you have already seen</li>
+        <li><code>mavuno-journey</code> — the demo "prayed today" day you marked in the 21-day overlay</li>
+      </ul>
+      <p>Clear these at any time by clearing site data for this domain in your browser settings.</p>
+
+      <h2>Third-party requests</h2>
+      <ul>
+        <li><strong>Google Fonts</strong> — loads the Poppins typeface (an HTTP request that, like any web request, exposes your IP address to Google).</li>
+        <li><strong>YouTube</strong> — only when you open the video resource or Family night player: the embed and thumbnail come from youtube.com and are subject to Google's privacy policy. No video is loaded until you tap it.</li>
+        <li><strong>GitHub Pages</strong> — hosts the static files and may keep standard server access logs under GitHub's privacy statement.</li>
+      </ul>
+
+      <h2>DPA 2019 principles in this prototype</h2>
+      <ul>
+        <li><strong>Purpose limitation &amp; minimisation</strong> — mock screens carry only the fields needed to demonstrate the interface, and demo values stand in for real ones.</li>
+        <li><strong>Storage limitation</strong> — nothing is kept on a server; the little state that exists lives only on the visitor's browser.</li>
+        <li><strong>Integrity &amp; confidentiality</strong> — no credentials, session cookies or API tokens are embedded in the pages.</li>
+        <li><strong>Accountability</strong> — the repository's README records the design, and this notice records the data handling in plain language.</li>
+      </ul>
+
+      <h2>If this design goes to production</h2>
+      <p>Replace demo content with real data only through an authenticated, consent-aware API; give members a way to access, correct and delete their data; never log sensitive giving or pastoral details; and keep real member content out of public previews. Data-subject requests under the DPA (access, correction, deletion, objection) would be handled through Mavuno Church's official data protection contact, not this prototype.</p>
+
+      <p class="badge">No analytics · No cookies · No server · Demo data only</p>
+      <p class="foot">Static prototype hosted on GitHub Pages. This notice describes the demo site only and is not a substitute for Mavuno Church's official privacy policy.</p>
+    </article>
+  </main>
+  <script>
+    (function () {
+      try { if (localStorage.getItem('mymavuno-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'mymavuno-theme') document.documentElement.classList.toggle('dark', e.newValue === 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>

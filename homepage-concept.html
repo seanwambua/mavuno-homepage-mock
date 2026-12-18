@@ -19,7 +19,8 @@
   :root { --star-beat: 3.8s; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  html { background: #FAF7F4; transition: background .4s ease; }
+  /* page backdrop: neutral-200 (warm stone-200) so the paper-coloured phone frame stands out */
+  html { background: #E7E5E4; transition: background .4s ease; }
   html.dark-page { background: #0B0A09; }
   html.dark-page body {
     background: radial-gradient(900px 520px at 50% -8%, #1E1712 0%, #0B0A09 62%);
@@ -1566,7 +1567,7 @@
       <div class="snow" id="snow" aria-hidden="true" hidden></div>
       <div class="xmas-banner" id="xmasBanner" role="status" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 15 9l7 .6-5.3 4.6L18.3 21 12 17.4 5.7 21l1.6-6.8L2 9.6 9 9l3-6.5Z"/></svg>
-        Merry Christmas, Sean
+        Merry Christmas, Alex
       </div>
 
       <!-- Getting started: anchored homepage tour -->
@@ -1976,7 +1977,7 @@
         <aside class="menu-drawer">
           <div class="menu-head">
             <span class="menu-avatar" aria-hidden="true">SW</span>
-            <div class="menu-who"><b>Sean Wambua</b><span>Ngong Road campus</span></div>
+            <div class="menu-who"><b>Alex Mwangi</b><span>Ngong Road campus</span></div>
             <button class="ov-close" type="button" data-ov-close aria-label="Close menu">×</button>
           </div>
           <nav class="menu-list" id="menuList" aria-label="Portal menu"></nav>
@@ -1997,7 +1998,7 @@
             </div>
             <button class="pf-cam-txt" type="button" data-toast="Profile photo options">Add a profile picture</button>
             <div class="pf-eyebrow">Me · My profile</div>
-            <h2 class="pf-name">Sean Wambua</h2>
+            <h2 class="pf-name">Alex Mwangi</h2>
             <p class="pf-line">Member since 2021 · Ngong Road · New Genesis</p>
           </section>
 
@@ -2151,7 +2152,7 @@
       if (hp) h = parseInt(hp.value, 10);
     } catch (e) {}
     const part = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-    g.textContent = part + ' Sean';
+    g.textContent = part + ' Alex';
     g.setAttribute('data-tz', TZ);
   })();
 
@@ -2573,7 +2574,7 @@
         snowEl.appendChild(s);
       }
     }
-    if (on && !silent) phoneToast('Merry Christmas, Sean!');
+    if (on && !silent) phoneToast('Merry Christmas, Alex!');
   }
   (function initXmas() {
     const d = new Date();
