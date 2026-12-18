@@ -71,7 +71,7 @@
       <h2>Third-party requests</h2>
       <ul>
         <li><strong>Google Fonts</strong> — loads the Poppins typeface (an HTTP request that, like any web request, exposes your IP address to Google).</li>
-        <li><strong>YouTube</strong> — only when you open the video resource or Family night player: the embed and thumbnail come from youtube.com and are subject to Google's privacy policy. No video is loaded until you tap it.</li>
+        <li><strong>YouTube</strong> — the Resources card thumbnail is loaded from <code>i.ytimg.com</code> when the page opens (an image request that exposes your IP address to Google). The video embed from <code>youtube.com</code> is only requested when you open the video resource or Family night player, and no video is loaded until you tap it. YouTube content is subject to Google's privacy policy.</li>
         <li><strong>GitHub Pages</strong> — hosts the static files and may keep standard server access logs under GitHub's privacy statement.</li>
       </ul>
 

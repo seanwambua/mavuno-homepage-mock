@@ -88,7 +88,7 @@ This is a **static design prototype**; it is not connected to any backend.
 
 - **Minimisation:** the mock ships only placeholder demo content — a generic member name and role labels, a demo campus, sample group names, sample gift rows and sample counts. No real member names, emails, phone numbers, giving records or IDs are included.
 - **No collection:** the prototype sets no analytics, cookies or tracking; there is no server. The only data written is UI state in the visitor's own browser `localStorage` (`mymavuno-theme`, `mavuno-welcomed`, `mavuno-journey`, `mavuno-tour-*`), which never leaves the device.
-- **No transmission:** nothing is sent anywhere. Third-party requests are limited to Google Fonts (Poppins) and YouTube embeds/thumbnails when a video card is opened.
+- **No transmission:** no data is sent anywhere. Third-party requests are limited to Google Fonts (Poppins), the Resources card YouTube thumbnail (`i.ytimg.com`, loaded with the page), and the YouTube video embed when a player is opened.
 - **Public repo hygiene:** documentation describes behaviour and structure only; it does not quote staging member records or real personal data.
 - **If you adapt this for production:** replace demo content with live data only through an authenticated, consent-aware API; give members a way to view, correct and delete their data; do not log sensitive giving or pastoral detail; and keep any real content out of public previews and repos.
 
