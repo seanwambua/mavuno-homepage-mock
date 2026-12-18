@@ -2241,7 +2241,9 @@
   const gsReduce = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // first-run auto-advance: dwell per step before the tour moves on by itself
-  const GS_DWELL_MS = 5000;
+  const GS_DWELL_MS = 5000;            // max dwell per step
+  const GS_AUTO_TOTAL_MS = 14000;      // whole first-run tour (incl. load delay) finishes within 15 s
+  let gsDwellMs = GS_DWELL_MS;         // per-step dwell for the current tour (total / steps)
   const gsTimerFill = $('#gsTimerFill');
   let gsAuto = false;          // true only while a first-run tour is auto-advancing
   let gsAutoTimer = 0;         // pending setTimeout id
@@ -2271,7 +2273,7 @@
     if (!gsAuto || !gsOpen) return;
     if (gsReduce()) { gsAutoCancel(); return; }
     gsTip.classList.add('auto');
-    if (fresh || gsAutoLeft <= 0) gsAutoLeft = GS_DWELL_MS;
+    if (fresh || gsAutoLeft <= 0) gsAutoLeft = gsDwellMs;
     if (fresh && gsTimerFill) {
       gsTimerFill.style.animationDuration = gsAutoLeft + 'ms';
       gsTimerFill.classList.remove('run', 'paused');
@@ -2434,6 +2436,8 @@
     gsTip.classList.remove('auto');
     if (gsTimerFill) gsTimerFill.classList.remove('run', 'paused');
     gsSteps = steps;
+    gsDwellMs = Math.min(GS_DWELL_MS, Math.max(500, Math.floor(GS_AUTO_TOTAL_MS / Math.max(1, steps.length))));
+    gsAutoLeft = gsDwellMs;
     gsBuildDots();
     gsOpen = true;
     gsIndex = 0;
