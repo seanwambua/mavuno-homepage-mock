@@ -66,13 +66,16 @@
         <li><code>mavuno-welcomed</code>, <code>mavuno-tour-connect</code>, <code>mavuno-tour-give</code> — tours you have already seen</li>
         <li><code>mavuno-journey</code> — the demo "prayed today" day you marked in the 21-day overlay</li>
         <li><code>mavuno-notif-read</code> — notifications you have marked as read</li>
+        <li><code>mavuno-yvp-key</code> — a YouVersion App Key can optionally be pre-set in this browser's <code>localStorage</code>; the page only reads it and never writes it</li>
       </ul>
+      <p>Two more settings last only for the open browser tab (<code>sessionStorage</code>) and clear when the tab closes: <code>mavuno-bible-version</code> (the Bible version you picked) and <code>mavuno-offline-bibles</code> (versions you chose to keep offline).</p>
       <p>Clear these at any time by clearing site data for this domain in your browser settings.</p>
 
       <h2>Third-party requests</h2>
       <ul>
         <li><strong>Google Fonts</strong> — loads the Poppins typeface (an HTTP request that, like any web request, exposes your IP address to Google).</li>
         <li><strong>YouTube</strong> — the Resources card thumbnail is loaded from <code>i.ytimg.com</code> when the page opens (an image request that exposes your IP address to Google). The video embed from <code>youtube.com</code> is only requested when you open the video resource or Family night player, and no video is loaded until you tap it. YouTube content is subject to Google's privacy policy.</li>
+        <li><strong>Bible text services</strong> — when you open a passage that is not one of the bundled NIV samples, the in-app reader fetches the text from <code>bible-api.com</code> (World English Bible), or from <code>api.youversion.com</code> if a YouVersion App Key has been added; like any web request, that exposes your IP address to that service.</li>
         <li><strong>GitHub Pages</strong> — hosts the static files and may keep standard server access logs under GitHub's privacy statement.</li>
       </ul>
 

@@ -277,6 +277,9 @@
     transition: transform 160ms cubic-bezier(.23,1,.32,1);
   }
   .bnav .btab svg { display: block; flex: none; width: 20px; height: 20px; }
+  .btab-badge { position: absolute; top: 11px; left: 50%; margin-left: 0; width: 18px; height: 18px; padding: 0; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: #F04E23; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; letter-spacing: -.02em; text-align: center; border: 1.5px solid #fff; pointer-events: none; }
+  .btab-badge[hidden] { display: none; }
+  .phone.dark .btab-badge { border-color: #1F1F1F; }
   .bnav .btab:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; border-radius: 8px; }
   .bnav .btab:active { transform: scale(.95); }
   .bnav .btab.on { color: #C83A13; }
@@ -716,7 +719,7 @@
   .phone-toast {
     position: absolute; left: 50%; bottom: 94px; transform: translateX(-50%) translateY(4px); z-index: 62;
     background: rgba(20,16,14,.94); color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: .01em; line-height: 1.2;
-    padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); white-space: nowrap; opacity: 0; pointer-events: none;
+    padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); white-space: normal; text-align: center; opacity: 0; pointer-events: none;
     box-shadow: 0 12px 26px -12px rgba(0,0,0,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     transition: .2s ease; max-width: 90%;
   }
@@ -839,18 +842,7 @@
     50% { transform: scale(1.14) rotate(10deg); filter: drop-shadow(0 0 7px rgba(255,215,106,.95)); }
   }
   .phone.xmas .brand-star { background: rgba(255,215,106,.28); box-shadow: 0 0 0 1px rgba(255,215,106,.65), 0 0 12px rgba(255,215,106,.5); }
-  /* subtle stars across the header */
-  .hero-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-  .hero > *:not(.hero-stars) { position: relative; z-index: 1; }
-  .hero-stars i {
-    position: absolute; border-radius: 50%; background: #FFE9A8; opacity: .3;
-    box-shadow: 0 0 5px rgba(255,215,106,.75); animation: heroTwinkle 4.5s ease-in-out infinite;
-  }
-  @keyframes heroTwinkle {
-    0%, 100% { transform: scale(.7); opacity: .12; }
-    50% { transform: scale(1.2); opacity: .55; }
-  }
-  .phone.xmas .hero-stars i { background: #FFD76A; box-shadow: 0 0 8px rgba(255,215,106,.95); }
+  .hero > * { position: relative; z-index: 1; }
   /* personalised greeting then tagline */
   .hero-tag {
     text-align: center; font-size: 10.5px; font-weight: 500; letter-spacing: .01em;
@@ -862,7 +854,6 @@
   /* returning visits: quieter version of the same motion */
   html.returning { --star-beat: 7s; }
   .phone.returning .brand-star { opacity: .85; }
-  .phone.returning .hero-stars i { animation-duration: 10s !important; opacity: .24; }
   .phone.returning .welcome { animation: greetIn .55s ease both, welcomeGlow 7s ease-in-out .6s infinite; }
   .phone.returning .hero-tag { animation-duration: .55s; animation-delay: .18s; }
   /* subtle christmas accents (only when .xmas is on) */
@@ -1042,11 +1033,10 @@
   @media (prefers-reduced-motion: reduce) {
     .segs i.live b { animation: none; width: 100%; }
     #screen.enter *, .sb-body.swap *, .gs-overlay, .gs-spot, .gs-spot::after, .gs-tip, .gs-tip.pop, .storyboard, .yt-sheet, .bnav .btab.on::after,
-    #morningCount.tick, #familyCount.tick, .snow i, .brand em, .welcome, .hero-tag, .brand-star, .brand-star.hint::after, .xc-star, .xc-star::after, .xc-field i, .hero-stars i,
+    #morningCount.tick, #familyCount.tick, .snow i, .brand em, .welcome, .hero-tag, .brand-star, .brand-star.hint::after, .xc-star, .xc-star::after, .xc-field i,
     .dark-stars i { animation: none !important; }
     .gs-spot, .gs-tip { transition: none !important; }
     .gs-timer { display: none !important; }
-    .hero-stars i { opacity: .3 !important; }
     .brand em { -webkit-text-fill-color: #fff; color: #fff; background: none; }
     .snow { display: none !important; }
     .dcard .tap-hint::after { animation: none !important; transform: translateY(1px) !important; }
@@ -1328,74 +1318,147 @@
   /* ---------- Inbox (chats) — styled after the Reflection / Prayer pages ---------- */
   .ov.ib-ov { border-radius: 0; background: var(--paper); box-shadow: inset 0 1px 0 rgba(27,22,20,.1); }
   .phone.dark .ov.ib-ov { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
-  .ib-ov .ov-top { padding: 8px 14px 4px; }
   .ib-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .ib-pane .ov-scroll { padding: 6px 14px 84px; gap: 10px; }
-  .rfl-kind.ib-kind { margin: 0; }
-  .ib-kind button small { display: inline-block; min-width: 16px; padding: 1px 4px; border-radius: 999px; background: rgba(27,22,20,.07); font-size: 8.5px; font-weight: 700; color: var(--muted); }
-  .phone.dark .ib-kind button small { background: rgba(255,255,255,.1); }
-  .ib-kind button.on small { background: rgba(240,78,35,.14); color: var(--orange); }
-  .ib-sec-h { display: flex; align-items: center; gap: 6px; margin: 2px 2px -2px; font-size: 8.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-  .ib-sec-h::before { content: ""; width: 3px; height: 10px; border-radius: 2px; background: var(--orange); flex: none; }
+  .ib-pane .ov-scroll { padding: 12px 14px 104px; gap: 10px; }
+  /* new-message FAB (Inbox list only) */
+  .ib-fab { position: absolute; right: 14px; bottom: 14px; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; box-shadow: 0 12px 22px -12px rgba(27,22,20,.55); z-index: 3; }
+  .phone.dark .ib-fab { background: #2E2A27; color: #F5EFEA; box-shadow: 0 12px 22px -12px rgba(0,0,0,.7); }
+  .ib-fab[hidden] { display: none; }
+  .ib-fab svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ib-fab:active { transform: scale(.95); }
+  /* new-message picker sheet */
+  .ib-sheet { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-end; }
+  .ib-sheet[hidden] { display: none; }
+  .ib-sheet-scrim { position: absolute; inset: 0; background: rgba(27,22,20,.5); }
+  .ib-sheet-panel { position: relative; width: 100%; background: #fff; color: #1B1816; border-radius: 20px 20px 0 0; padding: 12px 14px 18px; max-height: 82%; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -18px 40px -22px rgba(27,22,20,.5); }
+  .phone.dark .ib-sheet-panel { background: #1B1816; color: var(--ink); }
+  .ib-sheet-head { flex: none; display: flex; align-items: center; gap: 10px; }
+  .ib-sheet-head .ov-title { flex: 1; min-width: 0; font-size: 16px; }
+  .ib-sheet-x { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: rgba(27,22,20,.06); color: inherit; font-size: 18px; line-height: 1; display: grid; place-items: center; padding: 0; }
+  .phone.dark .ib-sheet-x { background: rgba(255,255,255,.09); }
+  .ib-sheet-search { flex: none; }
+  .ib-sheet-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; gap: 2px; }
+  .ib-sheet-list::-webkit-scrollbar { display: none; }
+  .ib-sheet-list .ib-sec-h { margin: 6px 2px 2px; }
+  .ib-sheet-list .ib-sec-h[hidden] { display: none; }
+  .ib-sheet-none { margin: 16px 4px; text-align: center; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
+  .ib-picks { display: flex; flex-direction: column; gap: 2px; }
+  .ib-pick { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: left; padding: 7px 6px; border-radius: 12px; }
+  .ib-pick:hover { background: rgba(240,78,35,.06); }
+  .phone.dark .ib-pick:hover { background: rgba(255,255,255,.05); }
+  .ib-pick .ib-av { grid-column: auto; grid-row: auto; width: 36px; height: 36px; font-size: 10.5px; border-radius: 50%; }
+  .ib-pick .ib-av.grp { border-radius: 12px; }
+  .ib-pick-tx { min-width: 0; flex: 1; display: block; }
+  .ib-pick-tx b { display: block; font-size: 11.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-pick-tx small { display: block; font-size: 9.5px; line-height: 1.35; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-empty { margin: auto; max-width: 230px; text-align: center; padding: 18px 8px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+  .ib-empty b { color: var(--ink); font-weight: 700; white-space: nowrap; }
+  /* message actions sheet, inline edit, scheduled cards */
+  .ib-bub-act { cursor: pointer; }
+  .ib-bub-act:active { opacity: .9; }
+  .ib-bub-act:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .ib-fwd { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .78; margin-bottom: 2px; }
+  .ib-edit { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .ib-edit-in { width: 100%; min-height: 64px; resize: none; border-radius: 14px; font-size: 11px; line-height: 1.5; background: #fff; }
+  .phone.dark .ib-edit-in { background: #1B1816; }
+  .ib-edit-acts { display: flex; gap: 6px; }
+  .ib-edit-save { border: 0; border-radius: 999px; background: var(--orange); color: #fff; font-family: inherit; font-size: 10px; font-weight: 700; padding: 7px 14px; }
+  .ib-edit-save:disabled { opacity: .45; }
+  .ib-edit-cancel { border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10px; font-weight: 700; padding: 7px 12px; }
+  .ib-act-ctx { margin: -4px 2px 0; font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-act-list { display: flex; flex-direction: column; gap: 2px; }
+  .ib-act-row { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; text-align: left; padding: 12px 8px; border-radius: 12px; }
+  .ib-act-row:hover { background: rgba(27,22,20,.05); }
+  .phone.dark .ib-act-row:hover { background: rgba(255,255,255,.06); }
+  .ib-act-row svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ib-act-del { color: #C62828; }
+  .phone.dark .ib-act-del { color: #FF8A80; }
+  .ib-act-row[disabled] { color: var(--muted); opacity: .5; cursor: default; }
+  .ib-act-row[disabled]:hover, .phone.dark .ib-act-row[disabled]:hover { background: transparent; }
+  .ib-act-hint { margin: 2px 8px 0; font-size: 9px; line-height: 1.35; color: var(--muted); }
+  .ib-act-hint[hidden] { display: none; }
+  .ib-act-q { margin: 4px 2px 0; font-size: 11.5px; font-weight: 700; }
+  .ib-act-prev { margin: 8px 0 0; padding: 9px 11px; border-radius: 12px; background: rgba(27,22,20,.045); font-size: 10.5px; line-height: 1.45; color: var(--ink); word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .phone.dark .ib-act-prev { background: rgba(255,255,255,.06); }
+  .ib-act-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .ib-btn-ghost { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 9px 12px; border-radius: 999px; }
+  .ib-btn-danger { border: 0; background: #C62828; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 9px 14px; border-radius: 999px; }
+  .phone.dark .ib-btn-danger { background: #FF8A80; color: #1B1816; }
+  .ib-sched { flex: none; margin: 4px 0 0; padding: 10px 12px; border-radius: 14px; background: rgba(27,22,20,.045); }
+  .phone.dark .ib-sched { background: rgba(255,255,255,.06); }
+  .ib-sched-top { display: flex; align-items: center; gap: 6px; font-size: 8.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .ib-sched-top svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .ib-sched-text { margin: 5px 0 0; font-size: 11px; line-height: 1.45; color: var(--ink); word-break: break-word; }
+  .ib-sched-acts { display: flex; gap: 12px; margin-top: 8px; }
+  .ib-sched-a { border: 0; background: transparent; font-family: inherit; font-size: 10px; font-weight: 700; color: var(--orange); padding: 2px 0; }
+  .ib-sched-a + .ib-sched-a { color: var(--muted); }
+  .ib-sched-prev { border-radius: 14px; background: rgba(27,22,20,.045); padding: 9px 11px; font-size: 10.5px; line-height: 1.45; color: var(--ink); word-break: break-word; }
+  .phone.dark .ib-sched-prev { background: rgba(255,255,255,.06); }
+  .ib-sched-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ib-chip { border: 0; border-radius: 999px; background: rgba(27,22,20,.06); color: var(--ink); font-family: inherit; font-size: 10px; font-weight: 600; padding: 8px 11px; }
+  .phone.dark .ib-chip { background: rgba(255,255,255,.09); }
+  .ib-chip.on { background: rgba(240,78,35,.14); color: var(--orange); }
+  .ib-sched-lbl { font-size: 9.5px; color: var(--muted); margin: 2px 2px -4px; }
+  .ib-btn-primary { border: 0; border-radius: 999px; background: var(--orange); color: #fff; font-family: inherit; font-size: 11px; font-weight: 700; padding: 11px 16px; }
+  .ib-btn-primary:disabled { opacity: .45; }
+  .ib-sec-h { display: flex; align-items: center; gap: 6px; margin: 4px 2px -2px; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .ib-sec-h span { margin-left: auto; font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 9px; }
-  .ib-rows { display: flex; flex-direction: column; gap: 8px; }
-  .ib-chat { display: flex; align-items: stretch; width: 100%; background: #fff; border: 0; border-radius: 16px; color: var(--ink); overflow: hidden; transition: background .16s ease; }
-  .phone.dark .ib-chat { background: #1B1816; }
-  .ib-chat:hover { background: #FFF6F2; }
-  .phone.dark .ib-chat:hover { background: #221D1A; }
-  .ib-chat.is-unread { background: #FFF3ED; }
-  .phone.dark .ib-chat.is-unread { background: #2B1D17; }
+  .ib-rows { display: flex; flex-direction: column; gap: 0; }
+  .ib-rows .ib-sec-h { margin-bottom: 6px; }
+  .ib-chat { position: relative; display: flex; align-items: stretch; width: 100%; background: transparent; border: 0; border-radius: 0; color: var(--ink); overflow: hidden; transition: background .16s ease; }
+  .ib-chat + .ib-chat { border-top: 1px solid var(--line); }
+  .ib-chat:hover .ib-open { background: rgba(27,22,20,.04); }
+  .phone.dark .ib-chat:hover .ib-open { background: rgba(255,255,255,.05); }
   .ib-chat.archived { opacity: .8; }
-  .ib-open { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; padding: 10px 2px 10px 12px; min-height: 64px; }
-  .ib-pinbtn { flex: none; width: 34px; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; opacity: .5; transition: opacity .16s ease, color .16s ease; }
-  .ib-pinbtn:hover { opacity: 1; color: var(--orange); }
-  .ib-pinbtn.on { opacity: 1; color: var(--orange); }
-  .ib-pinbtn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .ib-pinbtn.on svg { fill: currentColor; }
-  .ib-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #F1ECE7; color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: -.01em; box-shadow: inset 0 0 0 1px rgba(27,22,20,.06); }
-  .phone.dark .ib-av { background: #2A2725; color: #F2EFEC; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-  .ib-av.grp { border-radius: 13px; background: rgba(240,78,35,.12); color: var(--orange); box-shadow: inset 0 0 0 1px rgba(240,78,35,.18); }
-  .phone.dark .ib-av.grp { background: rgba(240,78,35,.2); color: #FFB79A; box-shadow: inset 0 0 0 1px rgba(240,78,35,.28); }
-  .ib-who { min-width: 0; flex: 1; }
-  .ib-who b { display: block; font-size: 12px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ib-who b em { font-style: normal; font-size: 7.5px; font-weight: 800; color: var(--orange); background: rgba(240,78,35,.12); border-radius: 999px; padding: 2px 6px; margin-left: 5px; vertical-align: 1px; text-transform: uppercase; letter-spacing: .06em; }
-  .ib-chat[data-kind="member"] .ib-who b em { color: var(--muted); background: rgba(27,22,20,.07); }
-  .phone.dark .ib-chat[data-kind="member"] .ib-who b em { background: rgba(255,255,255,.1); }
-  .ib-who small { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-open { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; grid-template-rows: 15px 18px; align-content: center; align-items: center; column-gap: 11px; row-gap: 3px; flex: 1; min-width: 0; border: 0; border-radius: 10px; background: transparent; color: inherit; font-family: inherit; text-align: left; padding: 11px 12px; min-height: 64px; transition: background .16s ease; }
+  .ib-av { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #F1ECE7; color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+  .phone.dark .ib-av { background: #2A2725; color: #F2EFEC; }
+  .ib-av.grp { border-radius: 14px; background: rgba(240,78,35,.12); color: var(--orange); }
+  .phone.dark .ib-av.grp { background: rgba(240,78,35,.2); color: #FFB79A; }
+  .ib-who, .ib-side { display: contents; }
+  .ib-who b { grid-column: 2; grid-row: 1; min-width: 0; display: flex; align-items: center; font-size: 12px; font-weight: 700; line-height: 1.25; overflow: hidden; }
+  .ib-who b .ib-name-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ib-who b em, .ib-gtype { flex: none; font-style: normal; font-size: 7.5px; font-weight: 800; color: var(--muted); background: rgba(27,22,20,.07); border-radius: 999px; padding: 2px 6px; margin-left: 5px; vertical-align: 1px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+  .phone.dark .ib-who b em, .phone.dark .ib-gtype { background: rgba(255,255,255,.1); }
+  .ib-who small { grid-column: 2; grid-row: 2; min-width: 0; display: block; font-size: 10px; line-height: 1.2; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ib-chat.is-unread .ib-who small { color: var(--ink); font-weight: 600; }
-  .ib-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: 2px; }
-  .ib-side time { font-size: 8.5px; color: var(--muted); }
-  .ib-unread { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: linear-gradient(180deg, #ED5D1E, #D54116); color: #fff; font-size: 9px; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 4px 8px -3px rgba(213,65,22,.6); }
-  .ib-thread { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 66px; }
-  .ib-th-head { flex: none; display: flex; align-items: center; gap: 8px; margin: 8px 12px 2px; padding: 8px 12px 8px 6px; }
-  .ib-th-head .ov-close { margin: 0; flex: none; }
-  .ib-th-head .ib-av { width: 34px; height: 34px; font-size: 10.5px; }
+  .ib-side time { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; font-size: 8.5px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+  .ib-unread { grid-column: 3; grid-row: 2; justify-self: end; align-self: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--orange); color: #fff; font-size: 9px; font-weight: 800; line-height: 18px; text-align: center; }
+  .ib-thread { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 20px; }
   .ib-th-who { min-width: 0; flex: 1; }
-  .ib-th-who b { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.2; }
-  .ib-th-who small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 1px; }
-  .ib-th-tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); background: rgba(240,78,35,.12); border-radius: 999px; padding: 3px 7px; flex: none; }
+  .ib-th-who .ov-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-th-who small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-th-tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: rgba(27,22,20,.07); border-radius: 999px; padding: 3px 7px; flex: none; }
+  .phone.dark .ib-th-tag { background: rgba(255,255,255,.1); }
   .ib-th-actions { display: flex; align-items: center; gap: 1px; flex: none; }
-  .ib-act { width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; }
+  .ib-act { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; }
   .ib-act:hover { background: rgba(27,22,20,.06); color: var(--ink); }
   .phone.dark .ib-act:hover { background: rgba(255,255,255,.08); }
   .ib-act.on { color: var(--orange); background: rgba(240,78,35,.1); }
   .ib-act svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .ib-act.on .ib-pin-svg { fill: currentColor; }
-  .ib-msgs { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+  .ib-msgs { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 2px; }
   .ib-msgs::-webkit-scrollbar { display: none; }
-  .ib-msg { max-width: 83%; align-self: flex-start; }
-  .ib-msg b { display: block; font-size: 8.5px; font-weight: 700; color: var(--muted); margin: 0 0 3px 8px; }
-  .ib-bub { background: #fff; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 9px 11px; font-size: 11px; line-height: 1.5; box-shadow: 0 8px 16px -14px rgba(27,22,20,.4); }
+  .ib-day { display: flex; align-items: center; gap: 8px; margin: 2px 0 1px; font-size: 8.5px; font-weight: 600; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .ib-day::before, .ib-day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .ib-msg { max-width: 83%; align-self: flex-start; display: flex; flex-direction: column; align-items: flex-start; }
+  .ib-msg.run-start { margin-top: 6px; }
+  .ib-msg .ib-sender { display: block; font-size: 8.5px; font-weight: 700; line-height: 1.15; color: var(--muted); margin: 0 0 2px 8px; }
+  .ib-bub { background: #fff; border: 0; border-radius: 16px 16px 16px 4px; padding: 7px 11px; font-size: 11px; line-height: 1.5; }
   .phone.dark .ib-bub { background: #1B1816; }
-  .ib-msg.me { align-self: flex-end; }
-  .ib-msg.me b { text-align: right; margin: 0 8px 3px 0; }
-  .ib-msg.me .ib-bub { background: var(--orange); border-color: transparent; color: #fff; border-radius: 16px 16px 4px 16px; box-shadow: 0 8px 16px -10px rgba(216,54,15,.55); }
-  .ib-compose { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 12px 10px; padding: 7px 7px 7px 13px; background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 22px -16px rgba(27,22,20,.6); }
+  .ib-msg.is-me { align-self: flex-end; align-items: flex-end; }
+  .ib-msg.is-me .ib-bub { background: var(--orange); border-color: transparent; color: #fff; border-radius: 16px 16px 4px 16px; }
+  .ib-msg .ib-time { display: block; font-size: 8.5px; line-height: 1.2; color: var(--muted); margin: 2px 4px 0 6px; }
+  .ib-msg.is-me .ib-time { text-align: right; margin: 2px 6px 0 4px; }
+  .ib-msg.is-me .ib-bub-del, .ib-msg.ib-msg-del .ib-bub { background: rgba(27,22,20,.05); color: var(--muted); font-style: italic; }
+  .phone.dark .ib-msg.is-me .ib-bub-del, .phone.dark .ib-msg.ib-msg-del .ib-bub { background: rgba(255,255,255,.07); }
+  .ib-compose { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 12px 10px; padding: 7px 7px 7px 13px; background: #fff; border: 1px solid var(--line); border-radius: 999px; transition: border-color .16s ease, box-shadow .16s ease; }
   .phone.dark .ib-compose { background: #1B1816; }
-  .ib-compose:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(240,78,35,.16); }
+  .ib-compose:focus-within { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(240,78,35,.14); }
   .ib-compose .ib-input { flex: 1; border: 0; background: transparent; min-height: 36px; padding: 6px 4px; font-size: 11.5px; box-shadow: none; }
   .ib-compose .ib-input:focus-visible { outline: none; }
-  .ib-send { width: 38px; height: 38px; border-radius: 50%; border: 0; background: linear-gradient(160deg, #F7764B, #D8360F); color: #fff; display: grid; place-items: center; flex: none; padding: 0; box-shadow: 0 6px 12px -5px rgba(216,54,15,.65); }
+  .phone.dark .ib-compose .ib-input { background: transparent; }
+  .ib-send { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--orange); color: #fff; display: grid; place-items: center; flex: none; padding: 0; }
   .ib-send svg { width: 16px; height: 16px; }
   .ib-send:active { transform: scale(.94); }
   .ib-typing-b, .grp-typing-b { display: inline-flex; align-items: center; gap: 4px; padding: 10px 12px; }
@@ -1440,10 +1503,12 @@
   .grp-msg-body b { display: block; font-size: 8.5px; font-weight: 700; color: var(--muted); margin: 0 0 2px 6px; }
   .grp-bub { background: #fff; border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 8px 10px; font-size: 11px; line-height: 1.45; }
   .phone.dark .grp-bub { background: #1B1816; }
-  .grp-msg.me { align-self: flex-end; flex-direction: row-reverse; }
-  .grp-msg.me .grp-msg-body b { text-align: right; margin: 0 6px 2px 0; }
-  .grp-msg.me .grp-bub { background: var(--orange); border-color: var(--orange); color: #fff; border-radius: 14px 14px 4px 14px; }
-  .grp-msg.me .grp-msg-av { display: none; }
+  .grp-msg.is-me { align-self: flex-end; flex-direction: row-reverse; }
+  .grp-msg.is-me .grp-msg-body b { text-align: right; margin: 0 6px 2px 0; }
+  .grp-msg.is-me .grp-bub { background: var(--orange); border-color: var(--orange); color: #fff; border-radius: 14px 14px 4px 14px; }
+  .grp-msg.is-me .grp-msg-av { display: none; }
+  .grp-msg.grp-msg-del .grp-bub { background: rgba(27,22,20,.05); border-color: transparent; color: var(--muted); font-style: italic; }
+  .phone.dark .grp-msg.grp-msg-del .grp-bub { background: rgba(255,255,255,.07); }
   .grp-compose { position: sticky; bottom: 66px; display: flex; align-items: center; gap: 8px; margin: 4px -14px -110px; padding: 9px 14px 12px; background: linear-gradient(180deg, rgba(250,247,244,0), var(--paper) 26%); border-top: 1px solid var(--line); }
   .phone.dark .grp-compose { background: linear-gradient(180deg, rgba(18,16,15,0), var(--paper) 26%); }
   .grp-compose .ov-input { flex: 1; border-radius: 999px; min-height: 38px; padding: 8px 13px; background: #fff; }
@@ -1498,7 +1563,7 @@
   .grp-qchip:hover { background: rgba(240,78,35,.1); }
   .grp-qchip.on { background: var(--orange); border-color: var(--orange); color: #fff; }
   .grp-reacts { display: flex; align-items: center; gap: 5px; margin: 5px 0 0 2px; flex-wrap: wrap; }
-  .grp-msg.me .grp-reacts { justify-content: flex-end; margin-right: 2px; }
+  .grp-msg.is-me .grp-reacts { justify-content: flex-end; margin-right: 2px; }
   .grp-reacts button { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 4px 7px; line-height: 1; }
   .grp-reacts button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .grp-reacts button.on { border-color: var(--orange); color: var(--orange); background: rgba(240,78,35,.08); }
@@ -1595,10 +1660,9 @@
   .ov.yv-ov { z-index: 64; border-radius: 34px; background: #FCFAF8; box-shadow: 0 24px 60px -30px rgba(0,0,0,.7); }
   .phone.dark .ov.yv-ov { background: #14120F; }
   .yv-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #17141A; color: #fff; }
-  .yv-back, .yv-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; display: grid; place-items: center; padding: 0; flex: none; }
-  .yv-back:hover, .yv-close:hover { background: rgba(255,255,255,.22); }
+  .yv-back { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; display: grid; place-items: center; padding: 0; flex: none; }
+  .yv-back:hover { background: rgba(255,255,255,.22); }
   .yv-back svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .yv-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
   .yv-brand { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
   .yv-logo { width: 24px; height: 24px; flex: none; }
   .yv-brand b { display: block; font-size: 12px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
@@ -1622,6 +1686,37 @@
   .yv-act.on { color: var(--orange); }
   .yv-act.on svg { fill: currentColor; }
   .yv-act-yv { color: var(--orange); }
+  /* New devotional sheet + saved devotions list (scripture ↔ devotional ↔ prayer ↔ group) */
+  .yv-sheet-scrim { position: absolute; inset: 0; z-index: 65; background: rgba(10,8,7,.55); border-radius: 34px; }
+  .yv-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 66; background: #fff; color: var(--ink); border-radius: 22px 22px 0 0; padding: 14px 16px 16px; box-shadow: 0 -18px 40px -20px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 9px; max-height: 82%; overflow-y: auto; }
+  .phone.dark .yv-sheet { background: #1C1917; }
+  .yv-sheet[hidden], .yv-sheet-scrim[hidden] { display: none; }
+  .yv-sheet-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .yv-sheet-title { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+  .yv-sheet-ref { margin: 2px 0 0; font-size: 9.5px; font-weight: 800; color: var(--orange); }
+  .yv-sheet-x { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(27,22,20,.06); color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1; flex: none; }
+  .phone.dark .yv-sheet-x { background: rgba(255,255,255,.1); }
+  .yv-sheet-verse { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 11.5px; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .yv-sheet-ta { min-height: 74px; font-size: 11px; padding: 10px 11px; resize: none; }
+  .yv-sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .yv-btn-ghost { background: rgba(27,22,20,.06); color: var(--ink); }
+  .phone.dark .yv-btn-ghost { background: rgba(255,255,255,.1); }
+  .yv-sheet-share { display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
+  .yv-sheet-lbl { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .yv-sheet-share-row { display: flex; align-items: center; gap: 8px; }
+  .yv-sheet-share-row .ov-select { flex: 1; min-height: 38px; font-size: 10.5px; }
+  .yv-sheet-share-row .ov-link { flex: none; font-size: 10px; font-weight: 800; color: var(--orange); border: 0; background: transparent; font-family: inherit; padding: 8px 6px; min-height: 38px; }
+  .yv-devo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .yv-devo-group { width: auto; max-width: 52%; min-height: 32px; padding: 5px 22px 5px 8px; font-size: 9px; font-weight: 700; background-position: right 6px center; background-size: 11px; }
+  .yv-devo-list { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+  .yv-devo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .yv-devo:first-child { border-top: 0; }
+  .yv-devo:hover .yv-devo-meta b { text-decoration: underline; }
+  .yv-devo-meta { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .yv-devo-meta b { font-size: 11px; font-weight: 800; color: var(--orange); line-height: 1.25; }
+  .yv-devo-meta small { font-size: 8.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yv-devo-actions { display: flex; gap: 4px; flex: none; }
+  .yv-devo-actions button { border: 0; background: rgba(240,78,35,.09); border-radius: 999px; padding: 6px 9px; font-family: inherit; font-size: 8.5px; font-weight: 800; color: var(--orange); white-space: nowrap; }
   .yv-note { margin: 12px 0 0; font-size: 9.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
   .yv-loading { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
   .yv-loading i { display: block; height: 12px; border-radius: 6px; background: rgba(27,22,20,.08); animation: yvPulse 1.1s ease-in-out infinite; }
@@ -1637,7 +1732,29 @@
   .rfl-sec-h { display: flex; align-items: center; gap: 6px; margin: 2px 2px -2px; font-size: 8.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
   .rfl-sec-h::before { content: ""; width: 3px; height: 10px; border-radius: 2px; background: var(--orange); flex: none; }
   .yv-open-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .yv-open-tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); background: rgba(240,78,35,.12); border-radius: 999px; padding: 3px 7px; flex: none; }
+  .yv-open-ver-wrap { position: relative; flex: none; }
+  .yv-open-tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); background: rgba(240,78,35,.12); border: 0; border-radius: 999px; padding: 6px 9px; flex: none; font-family: inherit; cursor: pointer; line-height: 1; }
+  .yv-open-tag:hover, .yv-open-tag:focus-visible { background: rgba(240,78,35,.2); }
+  .yv-open-tag::after { content: " ▾"; font-size: 6.5px; }
+  .yv-open-ver-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 4; width: 228px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.55); padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+  .phone.dark .yv-open-ver-menu { background: #1C1917; }
+  .yv-open-ver-menu[hidden] { display: none; }
+  .yv-open-ver-opt { display: flex; align-items: flex-start; gap: 4px; border-radius: 10px; padding: 6px 6px 6px 9px; }
+  .yv-open-ver-opt:hover, .yv-open-ver-opt:focus-within { background: rgba(240,78,35,.08); }
+  .yv-open-ver-opt.on { background: rgba(240,78,35,.12); }
+  .yv-open-ver-pick { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; border: 0; background: transparent; padding: 2px 0; text-align: left; font-family: inherit; color: var(--ink); }
+  .yv-open-ver-pick b { font-size: 10.5px; font-weight: 800; }
+  .yv-open-ver-pick small { font-size: 8px; color: var(--muted); line-height: 1.3; }
+  .yv-open-ver-dl { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); padding: 0; }
+  .yv-open-ver-dl:hover { background: rgba(27,22,20,.07); color: var(--ink); }
+  .phone.dark .yv-open-ver-dl:hover { background: rgba(255,255,255,.1); color: var(--ink); }
+  .yv-open-ver-dl svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .yv-open-ver-dl.is-on { color: var(--orange); }
+  .yv-open-ver-dl.is-busy { opacity: .6; }
+  .yv-open-ver-dl.is-busy svg { animation: yvDlPulse .6s ease-in-out infinite alternate; }
+  .yv-open-ver-dl:disabled { cursor: default; }
+  @keyframes yvDlPulse { from { transform: translateY(-1.5px); opacity: .45; } to { transform: translateY(1.5px); opacity: 1; } }
+  .yv-ver-opt.is-offline b::after { content: ' · offline'; font-size: 7.5px; font-weight: 800; color: #1D7A4C; letter-spacing: .02em; }
   .yv-open-form { display: flex; gap: 6px; margin-top: 10px; }
   .yv-open-form .ov-input { flex: 1; min-width: 0; min-height: 40px; font-size: 11px; }
   .yv-open-form .ov-btn { width: auto; padding: 10px 14px; min-height: 40px; font-size: 11px; flex: none; }
@@ -1665,6 +1782,9 @@
   .yv-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.86); color: var(--ink); display: grid; place-items: center; padding: 0; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); z-index: 2; opacity: .9; }
   .phone.dark .yv-nav { background: rgba(38,35,33,.92); color: #F2EFEC; }
   .yv-nav:hover { opacity: 1; color: var(--orange); }
+  .yv-nav[hidden] { display: none; }
+  .yv-part + .yv-part { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .yv-part-ref { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; color: var(--orange); }
   .yv-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .yv-prev { left: 4px; }
   .yv-next { right: 4px; }
@@ -1675,8 +1795,8 @@
   .yv-browse-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(27,22,20,.05); }
   .phone.dark .yv-browse-tabs { background: rgba(255,255,255,.06); }
   .yv-browse-tabs button { min-height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10px; font-weight: 700; }
-  .yv-browse-tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-  .phone.dark .yv-browse-tabs button.on { background: #2A2A2A; }
+  .yv-browse-tabs button.on { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--orange); }
+  .phone.dark .yv-browse-tabs button.on { background: #2A2A2A; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--orange); }
   .yv-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; max-height: 212px; overflow-y: auto; scrollbar-width: none; padding-right: 2px; }
   .yv-books::-webkit-scrollbar { display: none; }
   .yv-book { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 34px; border: 0; border-radius: 10px; background: rgba(27,22,20,.045); color: var(--ink); font-family: inherit; font-size: 10px; font-weight: 700; padding: 6px 9px; text-align: left; }
@@ -1713,57 +1833,49 @@
   .rfl-card-h { padding: 12px 12px 0; margin: 0; }
   .rfl-pad { padding: 4px 12px 0; }
   .rfl-form { display: flex; flex-direction: column; gap: 9px; padding: 10px 12px 12px; }
-  .rfl-hint { margin: 0; font-size: 9.5px; color: var(--muted); line-height: 1.45; }
   .rfl-field { display: flex; flex-direction: column; gap: 4px; font-size: 9.5px; font-weight: 600; color: var(--muted); }
   .rfl-ta-wrap { position: relative; }
-  .rfl-ta { display: block; width: 100%; min-height: 92px; resize: vertical; border: 1px solid rgba(27,22,20,.18); border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-size: 11.5px; line-height: 1.5; padding: 10px 11px 22px; }
+  .rfl-ta { display: block; width: 100%; min-height: 92px; resize: none; border: 1px solid rgba(27,22,20,.18); border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-size: 11.5px; line-height: 1.5; padding: 10px 11px 22px; }
   .phone.dark .rfl-ta { border-color: rgba(255,255,255,.2); }
   .rfl-ta::placeholder { color: var(--muted); opacity: .9; }
   .rfl-ta-count { position: absolute; right: 10px; bottom: 7px; font-size: 8.5px; color: var(--muted); }
   .rfl-count { font-size: 8.5px; color: var(--muted); text-align: right; margin-top: -4px; }
   .rfl-fs { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .rfl-legend { padding: 0; margin: 2px 0 6px; font-size: 11px; font-weight: 800; }
-  .rfl-group-sel { margin-top: 8px; font-size: 9.5px; font-weight: 600; color: var(--muted); }
-  .rfl-group-sel select { margin-top: 4px; }
   .rfl-route { display: flex; align-items: center; gap: 7px; padding: 9px 10px; border-radius: 12px; background: rgba(27,22,20,.05); color: var(--muted); font-size: 9.5px; line-height: 1.4; }
   .phone.dark .rfl-route { background: rgba(255,255,255,.06); }
   .rfl-route svg { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--orange); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .rfl-route b { color: var(--ink); font-weight: 700; }
   .rfl-form-actions { display: flex; justify-content: flex-end; }
   .rfl-form-actions .ov-btn.is-ts { background: #7C3AED; }
-  .rfl-form-actions .ov-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .rfl-form-actions .ov-btn:disabled { opacity: .55; cursor: not-allowed; }
+  .phone.dark .rfl-form-actions .ov-btn:disabled { opacity: .62; }
   .rfl-form-actions + .rfl-route { margin-top: 0; }
+  .rfl-vis-row, .rfl-group-sel { display: flex; align-items: center; gap: 8px; }
+  .rfl-group-sel { margin-top: 6px; }
+  .rfl-group-sel[hidden] { display: none; }
+  .rfl-vis-lbl { flex: none; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .rfl-vis-row .ov-select, .rfl-group-sel .ov-select { flex: 1; min-width: 0; width: auto; min-height: 40px; padding: 8px 24px 8px 9px; font-size: 10.5px; background-position: right 8px center; }
   .rfl-sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .rfl-kind { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 10px 12px 0; border-radius: 12px; background: rgba(27,22,20,.05); }
+  .rfl-kind { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 10px 12px 0; border-radius: 12px; background: rgba(27,22,20,.05); border: 1px solid var(--line); }
   .phone.dark .rfl-kind { background: rgba(255,255,255,.06); }
   .rfl-kind button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 700; }
   .rfl-kind button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .rfl-kind button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-  .phone.dark .rfl-kind button.on { background: #2A2A2A; }
-  .rfl-kind button.is-tg.on svg { color: #D0386A; }
+  .phone.dark .rfl-kind button.on { background: #2A2A2A; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
   .rfl-kind button[data-prkind="request"].on svg { color: var(--orange); }
   .rfl-kind button.is-ts.on svg { color: #7C3AED; }
-  .rfl-htabs { display: flex; gap: 16px; padding: 6px 12px 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-  .rfl-htabs::-webkit-scrollbar { display: none; }
-  .rfl-htabs button { border: 0; background: none; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 7px 0 8px; font-family: inherit; font-weight: 700; font-size: 10.5px; color: var(--muted); white-space: nowrap; min-height: 40px; }
-  .rfl-htabs button.on { color: var(--ink); border-bottom-color: var(--orange); }
-  .rfl-n { display: inline-block; min-width: 16px; padding: 1px 4px; margin-left: 4px; border-radius: 999px; background: rgba(27,22,20,.07); color: var(--muted); font-size: 8.5px; text-align: center; }
-  .phone.dark .rfl-n { background: rgba(255,255,255,.1); }
   .rfl-empty { text-align: center; padding: 22px 14px; color: var(--muted); font-size: 10px; line-height: 1.5; }
   .rfl-empty p { margin: 6px 0 0; }
   .rfl-qi { width: 38px; height: 38px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; background: rgba(240,78,35,.1); color: var(--orange); }
   .rfl-qi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .rfl-item { padding: 10px 12px; display: grid; gap: 5px; border-top: 1px solid var(--line); }
-  .rfl-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-size: 8.5px; color: var(--muted); }
-  .rfl-item-k { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); font-size: 9.5px; }
-  .rfl-item-k svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; color: var(--orange); }
-  .rfl-item-k.is-ts svg { color: #7C3AED; }
-  .rfl-item-body { font-size: 10.5px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
-  .rfl-chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 7px; font-size: 7.5px; font-weight: 700; white-space: nowrap; }
-  .rfl-chip.is-wait { background: #FFF1DC; color: #8F4600; }
-  .phone.dark .rfl-chip.is-wait { background: #3A2A12; color: #F6C27A; }
-  .rfl-chip.is-ok { background: #E6F4EA; color: #14532D; }
-  .rfl-chip.is-me { background: rgba(240,78,35,.12); color: var(--orange); }
+  /* Prayer panel: compact spacing, full-width send, tighter empty state (scoped) */
+  [data-rflpanel="prayer"] .rfl-form { gap: 8px; padding: 8px 12px 12px; }
+  [data-rflpanel="prayer"] .rfl-ta { min-height: 86px; }
+  [data-rflpanel="prayer"] .rfl-form-actions { justify-content: stretch; }
+  [data-rflpanel="prayer"] .rfl-form-actions .rfl-inline-btn { width: 100%; }
+  [data-rflpanel="prayer"] .rfl-empty { padding: 16px 12px; }
+  [data-rflpanel="prayer"] .rfl-qi { width: 32px; height: 32px; }
+  [data-rflpanel="prayer"] .rfl-qi svg { width: 16px; height: 16px; }
   .rfl-jentry { padding: 10px 2px; border-bottom: 1px solid var(--line); }
   .rfl-jentry:last-child { border-bottom: 0; }
   .rfl-jentry small { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
@@ -1819,7 +1931,6 @@
       <div class="readbar" id="readbar" aria-hidden="true"></div>
       <div class="dark-stars" id="darkStars" aria-hidden="true"></div>
       <div class="hero">
-        <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
         <div class="hero-row">
           <button class="hero-menu" type="button" aria-label="Open menu, 2 new members waiting for approval">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -2087,6 +2198,7 @@
         <button type="button" class="btab">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
           <span>Inbox</span>
+          <span class="btab-badge" id="bnavInboxBadge" aria-hidden="true" hidden></span>
         </button>
         <button type="button" class="btab">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg>
@@ -2535,26 +2647,17 @@
         <div class="ov-top" id="ibListTop">
           <button class="ov-close rfl-back" type="button" data-ov-close aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <div class="ov-title" id="ibTitle">Inbox</div>
-          <button class="ov-link ov-top-link" type="button" id="inboxNewBtn">＋ New message</button>
         </div>
         <div class="ib-pane" id="inboxListPane">
           <div class="ov-scroll" id="inboxList">
-            <h2 class="rfl-h1">Messages</h2>
-            <p class="rfl-sub">Conversations with your groups, leaders and campus.</p>
-            <div class="rfl-kind ib-kind" role="tablist" aria-label="Chat filters">
-              <button type="button" role="tab" aria-selected="true" class="on" data-ifilter="all"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>All <small id="ibCountAll"></small></button>
-              <button type="button" role="tab" aria-selected="false" data-ifilter="groups"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.1"/><path d="M2.9 19.6a6.1 6.1 0 0 1 12.2 0"/><path d="M16 5.1a3.1 3.1 0 0 1 0 5.8M20.6 19.6a5.6 5.6 0 0 0-3.4-5.1"/></svg>Groups <small id="ibCountGroups"></small></button>
-              <button type="button" role="tab" aria-selected="false" data-ifilter="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>Members <small id="ibCountMembers"></small></button>
-            </div>
             <div class="ib-rows" id="inboxRows"></div>
           </div>
         </div>
         <div class="ib-thread" id="inboxThread" hidden>
-          <div class="ov-card ib-th-head">
+          <div class="ov-top ib-th-head">
             <button class="ov-close rfl-back" type="button" id="inboxBack" aria-label="Back to chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-            <span class="ib-av" id="inboxThAv" aria-hidden="true"></span>
-            <div class="ib-th-who"><b id="inboxThName"></b><small id="inboxThMeta"></small></div>
-            <span class="ib-th-tag" id="ibThTag">Group</span>
+            <div class="ib-th-who"><div class="ov-title" id="inboxThName"></div><small id="inboxThMeta"></small></div>
+            <span class="ib-th-tag" id="ibThTag" hidden>Archived</span>
             <div class="ib-th-actions">
               <button class="ib-act" type="button" id="inboxPinBtn" aria-label="Pin chat" aria-pressed="false" title="Pin chat"><svg class="ib-pin-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l2 2.7H7l2-2.7Z"/></svg></button>
               <button class="ib-act" type="button" id="inboxArchiveBtn" aria-label="Archive chat" title="Archive chat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg></button>
@@ -2565,6 +2668,72 @@
             <input class="ov-input ib-input" id="inboxInput" type="text" placeholder="Message…" aria-label="Message">
             <button class="ib-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12 19.5 5l-4.3 14-3.6-5.4L4.5 12Z"/><path d="m11.6 13.6 7.9-8.6"/></svg></button>
           </form>
+        </div>
+        <button class="ib-fab" id="inboxFab" type="button" aria-label="New message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="ib-sheet" id="inboxNewSheet" hidden>
+          <div class="ib-sheet-scrim" data-sheet-close></div>
+          <div class="ib-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="ibNewTitle">
+            <div class="ib-sheet-head">
+              <div class="ov-title" id="ibNewTitle">New message</div>
+              <button class="ib-sheet-x" type="button" data-sheet-close aria-label="Close new message">×</button>
+            </div>
+            <div class="yv-search ib-sheet-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+              <input class="ov-input" id="inboxNewSearch" type="text" placeholder="Search people or groups" aria-label="Search people or groups" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="ib-sheet-list" id="inboxNewList">
+              <div class="ib-sec-h" id="ibPickPeopleH">People</div>
+              <div class="ib-picks" id="inboxNewPeople"></div>
+              <div class="ib-sec-h" id="ibPickGroupsH">Groups</div>
+              <div class="ib-picks" id="inboxNewGroups"></div>
+              <p class="ib-sheet-none" id="inboxNewNone" hidden>No one matches — try another name.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ib-sheet" id="inboxActSheet" hidden>
+          <div class="ib-sheet-scrim" data-act-close></div>
+          <div class="ib-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="ibActTitle">
+            <div class="ib-sheet-head">
+              <div class="ov-title" id="ibActTitle">Message</div>
+              <button class="ib-sheet-x" type="button" data-act-close aria-label="Close message actions">×</button>
+            </div>
+            <p class="ib-act-ctx" id="ibActCtx"></p>
+            <div class="ib-act-list" id="inboxActList">
+              <button class="ib-act-row" type="button" data-act="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>Edit</button>
+              <button class="ib-act-row" type="button" data-act="forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13"/><path d="m12 6 6 6-6 6"/></svg>Forward</button>
+              <button class="ib-act-row ib-act-del" type="button" data-act="delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="m6.5 7 .9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/><path d="M10 11v6M14 11v6"/></svg>Delete</button>
+              <p class="ib-act-hint" id="ibActHint" hidden>Editable for 10 minutes after sending</p>
+            </div>
+            <div class="ib-act-confirm" id="inboxActConfirm" hidden>
+              <p class="ib-act-q">Delete this message?</p>
+              <p class="ib-act-prev" id="ibActPrev"></p>
+              <div class="ib-act-btns">
+                <button class="ib-btn-ghost" type="button" data-act="cancel">Cancel</button>
+                <button class="ib-btn-danger" type="button" data-act="confirm">Delete message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ib-sheet" id="inboxSchedSheet" hidden>
+          <div class="ib-sheet-scrim" data-sched-close></div>
+          <div class="ib-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="ibSchedTitle">
+            <div class="ib-sheet-head">
+              <div class="ov-title" id="ibSchedTitle">Schedule message</div>
+              <button class="ib-sheet-x" type="button" data-sched-close aria-label="Close schedule message">×</button>
+            </div>
+            <p class="ib-sheet-none" id="ibSchedHint" hidden>Type your message first</p>
+            <div class="ib-sched-prev" id="ibSchedPrev" hidden><span id="ibSchedText"></span></div>
+            <div class="ib-sched-chips" id="ibSchedChips">
+              <button type="button" class="ib-chip" data-sched-c="1">In 1 minute</button>
+              <button type="button" class="ib-chip" data-sched-c="60">In 1 hour</button>
+              <button type="button" class="ib-chip" data-sched-c="tonight">Tonight · 8:00 PM</button>
+              <button type="button" class="ib-chip" data-sched-c="tomorrow">Tomorrow · 8:00 AM</button>
+              <button type="button" class="ib-chip" data-sched-c="sunday">Next Sunday · 9:00 AM</button>
+            </div>
+            <label class="ib-sched-lbl" for="ibSchedInput">Or pick a date &amp; time</label>
+            <input class="ov-input" id="ibSchedInput" type="datetime-local" aria-label="Schedule date and time">
+            <button class="ib-btn-primary" id="ibSchedGo" type="button" disabled>Schedule</button>
+          </div>
         </div>
       </div>
 
@@ -2642,12 +2811,28 @@
               <section class="ov-card yv-open" aria-labelledby="yvOpenTitle">
                 <div class="yv-open-head">
                   <h2 id="yvOpenTitle" class="rfl-h3">Open Bible</h2>
-                  <span class="yv-open-tag">YouVersion</span>
+                  <div class="yv-open-ver-wrap">
+                    <button class="yv-open-tag" type="button" id="yvOpenVer" aria-haspopup="listbox" aria-expanded="false" aria-label="Bible version">NIV</button>
+                    <div class="yv-open-ver-menu" id="yvOpenVerMenu" role="listbox" aria-label="Choose a Bible version" hidden>
+                      <div class="yv-open-ver-opt" role="option" data-openver="NIV" aria-selected="false">
+                        <button class="yv-open-ver-pick" type="button" data-openver="NIV"><b>NIV</b><small>New International Version · bundled sample · 12 MB</small></button>
+                        <button class="yv-open-ver-dl" type="button" data-dlver="NIV" aria-label="Download NIV for offline use" aria-pressed="false" title="Download NIV for offline use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg></button>
+                      </div>
+                      <div class="yv-open-ver-opt" role="option" data-openver="BSB" aria-selected="false">
+                        <button class="yv-open-ver-pick" type="button" data-openver="BSB"><b>BSB</b><small>Berean Standard Bible · YouVersion API · 14 MB</small></button>
+                        <button class="yv-open-ver-dl" type="button" data-dlver="BSB" aria-label="Download BSB for offline use" aria-pressed="false" title="Download BSB for offline use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg></button>
+                      </div>
+                      <div class="yv-open-ver-opt" role="option" data-openver="WEB" aria-selected="false">
+                        <button class="yv-open-ver-pick" type="button" data-openver="WEB"><b>WEB</b><small>World English Bible · public domain · 9 MB</small></button>
+                        <button class="yv-open-ver-dl" type="button" data-dlver="WEB" aria-label="Download WEB for offline use" aria-pressed="false" title="Download WEB for offline use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <form class="yv-open-form" id="yvOpenForm" novalidate>
                   <div class="yv-search">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-                    <input class="ov-input" id="yvOpenRef" type="text" placeholder="John 3:16" aria-label="Bible reference" autocomplete="off" spellcheck="false">
+                    <input class="ov-input" id="yvOpenRef" type="text" placeholder="John 3:16; 1 John 3:10" aria-label="Bible reference (separate multiple with a semicolon)" autocomplete="off" spellcheck="false">
                   </div>
                   <button class="ov-btn rfl-inline-btn" type="submit" id="yvOpenGo">Open</button>
                 </form>
@@ -2660,6 +2845,13 @@
                   <div class="yv-books" id="yvBooks" role="group" aria-label="Books"></div>
                   <div class="yv-chaps" id="yvChaps" hidden></div>
                 </div>
+              </section>
+              <section class="ov-card" id="yvMyDevo" aria-labelledby="yvMyDevoTitle" hidden>
+                <div class="yv-devo-head">
+                  <h2 id="yvMyDevoTitle" class="rfl-h3">Recent devotions</h2>
+                  <select class="ov-select yv-devo-group" id="yvDevoGroup" aria-label="Group to share with"><option value="New Genesis">New Genesis</option><option value="MoroMoro">MoroMoro</option><option value="Chezacheza MC First Family">Chezacheza MC First Family</option></select>
+                </div>
+                <div class="yv-devo-list" id="yvMyDevoList"></div>
               </section>
               <h2 class="rfl-sec-h">Plans</h2>
               <section class="ov-card" aria-labelledby="bpToday">
@@ -2711,69 +2903,45 @@
           </div>
           <div class="rfl-panel" data-rflpanel="prayer" hidden>
             <h1 class="rfl-h1">Prayer and testimonies</h1>
-            <p class="rfl-sub">Share what is on your heart. Your leaders pray over every request that reaches them.</p>
             <div class="rfl-stack">
               <section class="ov-card" aria-labelledby="prShareTitle">
                 <h2 id="prShareTitle" class="rfl-h3 rfl-card-h">Share something</h2>
-                <div class="rfl-kind" role="tablist" aria-label="What are you sharing?">
-                  <button type="button" role="tab" aria-selected="true" class="on" data-prkind="request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.3-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>Prayer request</button>
-                  <button type="button" role="tab" aria-selected="false" class="is-ts" data-prkind="testimony"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Testimony</button>
+                <div class="rfl-kind" role="group" aria-label="What are you sharing?">
+                  <button type="button" aria-pressed="true" class="on" data-prkind="request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.3-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>Prayer request</button>
+                  <button type="button" aria-pressed="false" class="is-ts" data-prkind="testimony"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Testimony</button>
                 </div>
                 <form class="rfl-form" id="prForm" novalidate>
                   <label class="rfl-sronly" for="prBody" id="prBodyLabel">Your prayer request</label>
-                  <p class="rfl-hint" id="prHint">Share what you would like your leaders to pray with you about.</p>
                   <div class="rfl-ta-wrap">
                     <textarea class="rfl-ta" id="prBody" name="body" maxlength="2000" required placeholder="How can we pray with you?"></textarea>
                     <span class="rfl-ta-count" id="prCount" aria-hidden="true">0 / 2000</span>
                   </div>
-                  <fieldset class="rfl-fs">
-                    <legend class="rfl-legend">Who may see it?</legend>
-                    <select class="ov-select" id="prVisSel" aria-describedby="prVisHint">
-                      <option value="anonymous" selected>Anonymous (default)</option>
-                      <option value="shareable">With my name</option>
-                      <option value="pastoral_only">Only my pastors</option>
-                      <option value="personal">Personal</option>
-                      <option value="group">My group</option>
-                    </select>
-                    <p class="rfl-hint" id="prVisHint" style="margin-top:6px">The leader above you prays for it without seeing your name.</p>
-                    <div class="rfl-group-sel" id="prGroupWrap" hidden>
-                      <label for="prGroupSel">Which group?
-                        <select class="ov-select" id="prGroupSel"><option value="1089">MoroMoro</option><option value="3454">New Genesis</option></select>
-                      </label>
+                  <div class="rfl-fs">
+                    <div class="rfl-vis-row">
+                      <label class="rfl-vis-lbl" for="prVisSel">Who may see it?</label>
+                      <select class="ov-select" id="prVisSel">
+                        <option value="anonymous" selected>Anonymous</option>
+                        <option value="shareable">With my name</option>
+                        <option value="pastoral_only">Only my pastors</option>
+                        <option value="personal">Personal</option>
+                        <option value="group">My group</option>
+                      </select>
                     </div>
-                  </fieldset>
+                    <div class="rfl-group-sel" id="prGroupWrap" hidden>
+                      <label class="rfl-vis-lbl" for="prGroupSel">Which group?</label>
+                      <select class="ov-select" id="prGroupSel"><option value="1089">MoroMoro</option><option value="3454">New Genesis</option></select>
+                    </div>
+                  </div>
                   <div class="rfl-route" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span id="prRoute">Goes to <b>your MC leader</b>, without your name.</span></div>
                   <div class="rfl-form-actions"><button class="ov-btn rfl-inline-btn" type="submit" id="prSend" disabled>Send request</button></div>
                 </form>
               </section>
               <section class="ov-card" aria-labelledby="prLeadTitle">
                 <h2 id="prLeadTitle" class="rfl-h3 rfl-card-h">Pray for those you lead</h2>
-                <p class="rfl-sub rfl-pad">Requests that reached you. Names show only when the person chose to share them.</p>
+                <p class="rfl-sub rfl-pad">Requests from those you lead.</p>
                 <div class="rfl-empty">
                   <span class="rfl-qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg></span>
-                  <p>Nothing to pray for right now. New requests from those you lead appear here.</p>
-                </div>
-              </section>
-              <section class="ov-card" aria-labelledby="prMineTitle" style="display:none">
-                <h2 id="prMineTitle" class="rfl-h3 rfl-card-h">History</h2>
-                <p class="rfl-sub rfl-pad">Everything you have shared. Posts leave this list once your leaders have read them. You can change who sees a post at any time.</p>
-                <div class="rfl-htabs" role="tablist" aria-label="History">
-                  <button type="button" role="tab" aria-selected="true" class="on" data-prhtab="open">Shared<span class="rfl-n" id="prSharedN">0</span></button>
-                  <button type="button" role="tab" aria-selected="false" data-prhtab="journal">Personal journal<span class="rfl-n" id="prJournalN">0</span></button>
-                </div>
-                <div role="tabpanel" data-prhpanel="open">
-                  <div class="rfl-empty" id="prSharedEmpty">
-                    <span class="rfl-qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.3-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.1-7.2 9.4-7.2 9.4Z"/></svg></span>
-                    <p>Nothing here right now. Anything you share stays here until your leaders have read it.</p>
-                  </div>
-                  <div id="prSharedList"></div>
-                </div>
-                <div role="tabpanel" data-prhpanel="journal" hidden>
-                  <div class="rfl-empty" id="prJournalEmpty">
-                    <span class="rfl-qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
-                    <p>Your journal is empty. Choose “Personal” to keep a prayer only you can see.</p>
-                  </div>
-                  <div id="prJournalList"></div>
+                  <p>Nothing to pray for right now.</p>
                 </div>
               </section>
             </div>
@@ -2837,7 +3005,6 @@
             <b id="yvBarTitle">Bible</b>
           </div>
           <button class="yv-ver" type="button" id="yvVer" aria-haspopup="listbox" aria-expanded="false" aria-label="Bible version">NIV</button>
-          <button class="yv-close" type="button" data-ov-close aria-label="Close YouVersion reader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="yv-ver-menu" id="yvVerMenu" role="listbox" aria-label="Choose a version" hidden>
           <button type="button" class="yv-ver-opt" role="option" data-yvver="NIV"><b>NIV</b><small>New International Version · bundled sample</small></button>
@@ -2854,10 +3021,36 @@
           <p class="yv-src" id="yvSrc">New International Version (NIV) · Copyright © Biblica, Inc.® Used by permission. All rights reserved worldwide.</p>
         </div>
         <div class="yv-foot" role="toolbar" aria-label="Passage actions">
+          <button class="yv-act" type="button" id="yvDevotional" aria-label="Make a devotional from this passage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Devotional</span></button>
           <button class="yv-act" type="button" id="yvBookmark" aria-pressed="false" aria-label="Save passage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4Z"/></svg><span>Save</span></button>
           <button class="yv-act" type="button" id="yvShare" aria-label="Share passage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span>Share</span></button>
           <button class="yv-act" type="button" id="yvListen" aria-label="Listen to passage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l4 3.5v-13L7 9H5a1 1 0 0 0-1 1Z"/><path d="M15 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><span>Listen</span></button>
           <a class="yv-act yv-act-yv" id="yvOpenApp" href="https://www.bible.com/" target="_blank" rel="noopener noreferrer" aria-label="Open in the YouVersion Bible app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Open app</span></a>
+        </div>
+      </div>
+
+      <!-- New devotional sheet: highlighted scripture → devotional, shared with a group or sent to Prayer -->
+      <div class="yv-sheet-scrim" id="yvDevScrim" hidden></div>
+      <div class="yv-sheet" id="yvDevSheet" role="dialog" aria-modal="true" aria-labelledby="yvDevTitle" hidden>
+        <div class="yv-sheet-top">
+          <div>
+            <h2 class="yv-sheet-title" id="yvDevTitle">New devotional</h2>
+            <p class="yv-sheet-ref" id="yvDevRef"></p>
+          </div>
+          <button class="yv-sheet-x" type="button" id="yvDevClose" aria-label="Close devotional">×</button>
+        </div>
+        <p class="yv-sheet-verse" id="yvDevVerse"></p>
+        <textarea class="rfl-ta yv-sheet-ta" id="yvDevText" maxlength="600" placeholder="What is God saying to you?" aria-label="Your reflection"></textarea>
+        <div class="yv-sheet-actions">
+          <button class="ov-btn rfl-inline-btn" type="button" id="yvDevSave">Save as devotional</button>
+          <button class="ov-btn rfl-inline-btn yv-btn-ghost" type="button" id="yvDevPray">Use to pray</button>
+        </div>
+        <div class="yv-sheet-share">
+          <label class="yv-sheet-lbl" for="yvDevGroup">Share with group</label>
+          <div class="yv-sheet-share-row">
+            <select class="ov-select" id="yvDevGroup"><option value="New Genesis">New Genesis</option><option value="MoroMoro">MoroMoro</option><option value="Chezacheza MC First Family">Chezacheza MC First Family</option></select>
+            <button class="ov-link" type="button" id="yvDevShare">Share</button>
+          </div>
         </div>
       </div>
 
@@ -3432,22 +3625,6 @@
   /* ===== Star of Bethlehem verse card ===== */
   const xmasCard = $('#xmasCard');
   const brandStar = $('#brandStar');
-  (function buildHeroStars() {
-    const field = $('#heroStars');
-    if (!field) return;
-    for (let i = 0; i < 18; i++) {
-      const s = document.createElement('i');
-      const size = (1.4 + Math.random() * 2).toFixed(1);
-      s.style.width = size + 'px';
-      s.style.height = size + 'px';
-      s.style.left = (3 + Math.random() * 94).toFixed(1) + '%';
-      s.style.top = (6 + Math.random() * 86).toFixed(1) + '%';
-      s.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's';
-      s.style.animationDuration = (3.2 + Math.random() * 3.6).toFixed(2) + 's';
-      field.appendChild(s);
-    }
-  })();
-
   (function buildDarkStars() {
     const field = $('#darkStars');
     if (!field) return;
@@ -4397,9 +4574,51 @@
   let giveSetPledgeView = () => {};
   let notifSetTab = () => {};
   let inboxReset = () => {};
+  let closeInboxSheet = () => false;
+  let groupStore = null;      // GROUPS from the group-page block, shared with the Inbox group chats
+  let grpToInbox = () => {};  // group wall → Inbox chat sync (time/preview/unread + visible thread)
+  /* own-message metadata shared by the group wall and the Inbox: edit window, seeded sentAt, read receipts */
+  const MSG_EDIT_WINDOW = 600000;   // a message is editable for 10 minutes after it was sent
+  const READ_RECEIPT_DELAY = 1500;  // simulated delivery → Read
+  function seedSentAt(t) {
+    const now = new Date();
+    const s = String(t || '');
+    const hm = s.match(/(\d{1,2}):(\d{2})/);
+    const hh = hm ? +hm[1] : 12, mm = hm ? +hm[2] : 0;
+    let back = 0;
+    if (/^Yesterday\b/i.test(s)) back = 1;
+    else {
+      const wd = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i);
+      if (wd) {
+        const want = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(wd[1].toLowerCase());
+        back = (now.getDay() - want + 7) % 7 || 7;
+      }
+    }
+    let d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, hh, mm, 0, 0);
+    if (back === 0 && d.getTime() > now.getTime()) d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, hh, mm, 0, 0);
+    return d.getTime();
+  }
+  function scheduleReadFlip(m, rerender) {
+    clearTimeout(m._readTimer);
+    if (m.read !== false) return;
+    m._readTimer = setTimeout(() => {
+      m._readTimer = null;
+      if (m.deleted || m.read !== false) return;
+      m.read = true;
+      if (typeof rerender === 'function') rerender();
+    }, READ_RECEIPT_DELAY);
+  }
+  function stampSeededOwn(list, mine) {
+    list.forEach(m => {
+      if (!mine(m)) return;
+      if (typeof m.sentAt !== 'number') m.sentAt = seedSentAt(m.time);
+      if (typeof m.read !== 'boolean') m.read = true;
+    });
+  }
   let openGroup = () => {};
   let reflectionReset = () => {};
   let reflectionSetTab = () => {};
+  let shareDevotionalWithGroup = null;
   let readerReset = () => {};
   const tourIsOpen = () => !!(gsOverlay && !gsOverlay.hidden);
   function closeOv() {
@@ -4476,6 +4695,7 @@
   }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && ovOpen && !tourIsOpen()) {
+      if (ovOpen === 'inbox' && closeInboxSheet()) { e.preventDefault(); return; }
       if (ovOpen === 'group') openOv('connect'); else closeOv();
     }
   });
@@ -4485,7 +4705,7 @@
     const root = ovs[ovOpen];
     if (!root) return;
     const els = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', root)
-      .filter(el => !el.hidden && el.offsetParent !== null && !el.disabled);
+      .filter(el => !el.hidden && el.offsetParent !== null && !el.disabled && !el.closest('[inert]'));
     if (!els.length) return;
     const i = els.indexOf(document.activeElement);
     if (i === -1) { e.preventDefault(); els[0].focus(); return; }
@@ -4770,6 +4990,7 @@
       if (item.dataset.act === 'notifications') { openOv('notifications'); return; }
       if (item.dataset.act === 'inbox') { openOv('inbox'); return; }
       if (item.dataset.act === 'prayer') { openOv('reflection'); reflectionSetTab('prayer'); return; }
+      if (item.dataset.act === 'bible') { openOv('reflection'); reflectionSetTab('bible'); return; }
       if (item.dataset.act === 'devotion') { openOv('reflection'); reflectionSetTab('bible'); return; }
       if (item.dataset.act === 'plan') { openOv('reflection'); reflectionSetTab('bible'); return; }
       if (item.dataset.act === 'reader') { openOv('reader'); return; }
@@ -4810,6 +5031,7 @@
           { who: 'Peter Kamau', initials: 'PK', color: 0, text: 'Who is bringing the chairs on Sunday?', time: 'Yesterday 17:10' },
           { me: true, text: 'I can bring four.', time: 'Yesterday 17:22' },
           { who: 'Mary Atieno', initials: 'MA', color: 1, text: 'I will bring the flasks and cups.', time: 'Yesterday 17:30' },
+          { who: 'Peter Kamau', initials: 'PK', color: 0, text: 'Perfect, thank you!', time: 'Yesterday 17:30' },
           { who: 'Peter Kamau', initials: 'PK', color: 0, text: 'Perfect. See everyone Thursday at 7.', time: 'Yesterday 17:45' }
         ],
         memberHead: { h: 'Group members', text: '29 members in MoroMoro. Leaders and apprentices are shown first.', by: 'Tap Encourage to send a kind word.' },
@@ -4849,7 +5071,9 @@
           { who: 'Grace Njoroge', initials: 'GN', color: 1, text: 'Good morning! Reminder that we meet at 8 PM tomorrow.', time: 'Mon 08:15' },
           { who: 'David Otieno', initials: 'DO', color: 3, text: 'I will bring the study notes for week 3.', time: 'Mon 08:31' },
           { me: true, text: 'Thank you both. See you at 8.', time: 'Mon 09:02' },
-          { who: 'Mercy Wambui', initials: 'MW', color: 4, text: 'Please pray for my interview on Thursday.', time: '09:42' }
+          { who: 'Grace Njoroge', initials: 'GN', color: 1, text: 'Please pray for Mercy — she has an interview on Thursday.', time: '09:40' },
+          { who: 'Mercy Wambui', initials: 'MW', color: 4, text: 'Please pray for my interview on Thursday.', time: '09:42' },
+          { who: 'Mercy Wambui', initials: 'MW', color: 4, text: 'Thank you. God is faithful.', time: '09:42' }
         ],
         memberHead: { h: 'Group members', text: '12 members in New Genesis. You lead this group.', by: 'Tap Encourage to send a kind word.' },
         members: [
@@ -4914,6 +5138,10 @@
       }
     };
     let currentGroup = null;
+    groupStore = GROUPS;
+    const grpMine = m => m.me === true || m.from === 'me';
+    /* seeded own messages are delivered + read, and sit well outside the 10-minute edit window */
+    Object.keys(GROUPS).forEach(n => stampSeededOwn(GROUPS[n].messages, grpMine));
     const noticeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8a1.5 1.5 0 0 1 1.5 1.5V20l-5.5-3.2L6.5 20V5.5A1.5 1.5 0 0 1 8 4Z"/></svg>';
     const renderGroupNotice = () => {
       const h = $('#grpMembersHead', gv);
@@ -4921,21 +5149,24 @@
       h.innerHTML = '<div class="grp-notice-h">' + noticeIcon + esc(currentGroup.memberHead.h) + '</div><p>' + esc(currentGroup.memberHead.text) + '</p><small>' + esc(currentGroup.memberHead.by) + '</small>';
     };
     const reactBar = (m, i) => {
-      if (!m.reactions) m.reactions = m.me ? { love: 0, amen: 0, mine: '' } : { love: (i * 2) % 4, amen: i % 3, mine: '' };
+      const mine = grpMine(m);
+      if (!m.reactions) m.reactions = mine ? { love: 0, amen: 0, mine: '' } : { love: (i * 2) % 4, amen: i % 3, mine: '' };
       const r = m.reactions;
       return '<div class="grp-reacts">' +
         '<button type="button" data-react="love" data-mi="' + i + '" class="' + (r.mine === 'love' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'love') + '" aria-label="Love"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.3-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>' + r.love + '</button>' +
         '<button type="button" data-react="amen" data-mi="' + i + '" class="' + (r.mine === 'amen' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'amen') + '" aria-label="Amen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.7 9l6 .5-4.6 4 1.4 5.9L12 16.5l-5.5 3 1.4-5.9-4.6-4 6-.5L12 3.5Z"/></svg>' + r.amen + '</button>' +
-        (m.me ? '' : '<button type="button" class="reply" data-reply="' + esc(m.who) + '">Reply</button>') +
+        (mine ? '' : '<button type="button" class="reply" data-reply="' + esc(m.who) + '">Reply</button>') +
         '</div>';
     };
     const renderGroupFeed = () => {
       const feed = $('#grpFeed', gv);
       if (!currentGroup) return;
       feed.innerHTML = currentGroup.messages.map((m, i) => {
-        if (m.me) return '<div class="grp-msg me"><div class="grp-msg-body"><b>You · ' + esc(m.time) + '</b><div class="grp-bub">' + esc(m.text) + '</div>' + reactBar(m, i) + '</div></div>';
-        return '<div class="grp-msg"><span class="grp-msg-av" style="background:' + M_COLORS[m.color % M_COLORS.length] + '" aria-hidden="true">' + esc(m.initials) + '</span>' +
-          '<div class="grp-msg-body"><b>' + esc(m.who) + ' · ' + esc(m.time) + '</b><div class="grp-bub">' + esc(m.text) + '</div>' + reactBar(m, i) + '</div></div>';
+        if (m.deleted) return '<div class="grp-msg grp-msg-del' + (grpMine(m) ? ' is-me' : '') + '"><div class="grp-msg-body"><div class="grp-bub">Message deleted</div></div></div>';
+        const fwd = m.forwarded ? '<span class="ib-fwd">Forwarded</span>' : '';
+        if (grpMine(m)) return '<div class="grp-msg is-me"><div class="grp-msg-body"><b>You · ' + esc(m.time) + (m.read === true ? ' · Read' : m.read === false ? ' · Sent' : '') + '</b><div class="grp-bub">' + fwd + esc(m.text) + '</div>' + reactBar(m, i) + '</div></div>';
+        return '<div class="grp-msg"><span class="grp-msg-av" style="background:' + M_COLORS[(m.color || 0) % M_COLORS.length] + '" aria-hidden="true">' + esc(m.initials || '') + '</span>' +
+          '<div class="grp-msg-body"><b>' + esc(m.who) + ' · ' + esc(m.time) + '</b><div class="grp-bub">' + fwd + esc(m.text) + '</div>' + reactBar(m, i) + '</div></div>';
       }).join('');
       const typingWho = currentGroup.typing;
       if (typingWho) feed.insertAdjacentHTML('beforeend', '<div class="grp-msg grp-typing"><span class="grp-msg-av" style="background:' + M_COLORS[typingWho.color % M_COLORS.length] + '" aria-hidden="true">' + esc(typingWho.initials) + '</span><div class="grp-msg-body"><b>' + esc(typingWho.name) + ' is typing</b><div class="grp-bub grp-typing-b"><i></i><i></i><i></i></div></div></div>');
@@ -5059,7 +5290,10 @@
         if (opts.length < 2) { fail('Add at least two options'); const el = gb.querySelector('[data-gb-opt]'); if (el) el.focus(); return; }
         const kind = gbKind;
         ensurePolls(currentGroup).push({ id: 'p' + Date.now(), kind, by: 'Alex Mwangi', mine: true, open: true, q, options: opts.map(label => ({ label, votes: 0 })), voted: null, picks: [], submitted: false });
-        currentGroup.messages.push({ me: true, text: (kind === 'survey' ? 'Survey' : 'Poll') + ': ' + q, time: 'Now' });
+        const gm = { me: true, text: (kind === 'survey' ? 'Survey' : 'Poll') + ': ' + q, time: 'Now', sentAt: Date.now(), read: false };
+        currentGroup.messages.push(gm);
+        scheduleReadFlip(gm, () => { if (currentGroup && currentGroup.messages.indexOf(gm) !== -1) renderGroupFeed(); });
+        grpToInbox(currentGroup.name, true);
         gbOpen = false; gbQ = ''; gbOpts = ['', '']; gbKind = 'poll';
         renderBuilder(); renderGroupPoll(); renderGroupFeed();
         const sc = $('#grpScroll', gv);
@@ -5093,6 +5327,14 @@
         '<div class="grp-prayer"><p>' + esc(p.text) + '</p><div class="grp-prayer-foot"><small>' + esc(p.by) + ' · <span data-pray-count="' + i + '">' + p.count + '</span> prayed</small>' +
         '<button class="grp-pray-btn' + (p.prayed ? ' on' : '') + '" type="button" data-pray="' + i + '" aria-pressed="' + p.prayed + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>' + (p.prayed ? 'You prayed' : 'I prayed') + '</button></div></div>'
       ).join('');
+    };
+    // Devotional sharing hook: Bibles reader / saved devotions share into a group's prayer wall
+    shareDevotionalWithGroup = (name, text) => {
+      const g = GROUPS[name];
+      if (!g || !Array.isArray(g.prayers)) return false;
+      g.prayers.unshift({ text, by: 'Alex Mwangi', count: 1, prayed: true });
+      if (currentGroup === g) renderGroupPrayers();
+      return true;
     };
     const renderGroupCalendar = () => {
       const nx = $('#grpNext', gv), ag = $('#grpAgenda', gv);
@@ -5128,6 +5370,7 @@
         setTimeout(() => {
           g.typing = null;
           g.messages.push({ who: who.name, initials: who.initials, color: who.color, text: GRP_REPLIES[(turn + idx) % GRP_REPLIES.length], time: 'Now' });
+          grpToInbox(g.name, false);
           if (currentGroup === g) {
             renderGroupFeed();
             if (gtab === 'messages') {
@@ -5183,7 +5426,10 @@
       const input = $('#grpInput', gv);
       const text = input.value.trim();
       if (!text) { input.focus(); return; }
-      currentGroup.messages.push({ me: true, text, time: 'Now' });
+      const gm = { me: true, text, time: 'Now', sentAt: Date.now(), read: false };
+      currentGroup.messages.push(gm);
+      scheduleReadFlip(gm, () => { if (currentGroup && currentGroup.messages.indexOf(gm) !== -1) renderGroupFeed(); });
+      grpToInbox(currentGroup.name, true);
       input.value = '';
       renderGroupFeed();
       const sc = $('#grpScroll', gv);
@@ -5233,7 +5479,10 @@
         const q = g.question;
         if (q.answered) return;
         q.answered = chip.dataset.answer;
-        g.messages.push({ me: true, text: q.answered, time: 'Now' });
+        const gm = { me: true, text: q.answered, time: 'Now', sentAt: Date.now(), read: false };
+        g.messages.push(gm);
+        scheduleReadFlip(gm, () => { if (currentGroup === g) renderGroupFeed(); });
+        grpToInbox(g.name, true);
         renderGroupFeed();
         renderGroupEngage();
         const sc = $('#grpScroll', gv);
@@ -5376,19 +5625,10 @@
   /* ----- Prayer tab data (staging /prayer) ----- */
   if (ovs.reflection) {
     const rv = ovs.reflection;
-    const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const PR_STATE = { kind: 'request', vis: 'anonymous', shared: [], journal: [] };
+    const PR_STATE = { kind: 'request', vis: 'anonymous' };
     const prBody = $('#prBody', rv), prCount = $('#prCount', rv), prSend = $('#prSend', rv),
-      prHint = $('#prHint', rv), prRoute = $('#prRoute', rv), prGroupWrap = $('#prGroupWrap', rv),
-      prBodyLabel = $('#prBodyLabel', rv), prGroupSel = $('#prGroupSel', rv),
-      prVisSel = $('#prVisSel', rv), prVisHint = $('#prVisHint', rv);
-    const PR_VIS_DESC = {
-      anonymous: 'The leader above you prays for it without seeing your name.',
-      shareable: 'The leader above you sees your name.',
-      pastoral_only: 'Skips group leaders and goes to your pastor.',
-      personal: 'A private prayer journal. Only you can see it.',
-      group: 'Only members of the group you pick see it.'
-    };
+      prRoute = $('#prRoute', rv), prGroupWrap = $('#prGroupWrap', rv),
+      prBodyLabel = $('#prBodyLabel', rv), prVisSel = $('#prVisSel', rv);
     const PR_ROUTE = {
       anonymous: 'Goes to <b>your MC leader</b>, without your name.',
       shareable: 'Goes to <b>your MC leader</b>, with your name.',
@@ -5396,16 +5636,11 @@
       personal: '<b>Stays with you.</b> Saved to your personal journal.',
       group: "Goes to <b>your group's prayer wall</b>, only for its members."
     };
-    const VIS_LABEL = { anonymous: 'Anonymous', shareable: 'With my name', pastoral_only: 'Only my pastors', personal: 'Personal', group: 'My group' };
     const syncPrForm = () => {
-      if (prHint) prHint.textContent = PR_STATE.kind === 'request'
-        ? 'Share what you would like your leaders to pray with you about.'
-        : 'Tell your story of what God has done in your life. Testimonies encourage the whole family.';
       if (prBody) prBody.placeholder = PR_STATE.kind === 'request' ? 'How can we pray with you?' : 'What has God done for you?';
       if (prBodyLabel) prBodyLabel.textContent = PR_STATE.kind === 'request' ? 'Your prayer request' : 'Your testimony';
       if (prRoute) prRoute.innerHTML = PR_ROUTE[PR_STATE.vis];
       if (prVisSel) prVisSel.value = PR_STATE.vis;
-      if (prVisHint) prVisHint.textContent = PR_VIS_DESC[PR_STATE.vis];
       if (prGroupWrap) prGroupWrap.hidden = PR_STATE.vis !== 'group';
       if (prSend) {
         prSend.disabled = !prBody || !prBody.value.trim();
@@ -5416,7 +5651,7 @@
     syncPrForm();
     $$('[data-prkind]', rv).forEach(b => b.addEventListener('click', () => {
       PR_STATE.kind = b.dataset.prkind;
-      $$('[data-prkind]', rv).forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+      $$('[data-prkind]', rv).forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
       syncPrForm();
     }));
     if (prVisSel) prVisSel.addEventListener('change', () => {
@@ -5427,50 +5662,19 @@
       if (prCount) prCount.textContent = prBody.value.length + ' / 2000';
       syncPrForm();
     });
-    const setHtab = name => {
-      $$('[data-prhtab]', rv).forEach(b => { const on = b.dataset.prhtab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
-      $$('[data-prhpanel]', rv).forEach(p => { p.hidden = p.dataset.prhpanel !== name; });
-    };
-    $$('[data-prhtab]', rv).forEach(b => b.addEventListener('click', () => setHtab(b.dataset.prhtab)));
-    const renderPrLists = () => {
-      const sharedEl = $('#prSharedList', rv), jEl = $('#prJournalList', rv);
-      const sN = $('#prSharedN', rv), jN = $('#prJournalN', rv);
-      const sEmpty = $('#prSharedEmpty', rv), jEmpty = $('#prJournalEmpty', rv);
-      if (sN) sN.textContent = String(PR_STATE.shared.length);
-      if (jN) jN.textContent = String(PR_STATE.journal.length);
-      if (sEmpty) sEmpty.hidden = PR_STATE.shared.length > 0;
-      if (jEmpty) jEmpty.hidden = PR_STATE.journal.length > 0;
-      if (sharedEl) sharedEl.innerHTML = PR_STATE.shared.map(it =>
-        '<div class="rfl-item"><div class="rfl-item-meta"><span class="rfl-item-k' + (it.kind === 'testimony' ? ' is-ts' : '') + '">' + (it.kind === 'testimony' ? 'Testimony' : 'Prayer request') + '</span><span class="rfl-chip is-me">' + escH(it.visLabel) + '</span><span class="rfl-chip is-wait">Waiting</span></div><div class="rfl-item-body">' + escH(it.body) + '</div></div>'
-      ).join('');
-      if (jEl) jEl.innerHTML = PR_STATE.journal.map(it =>
-        '<div class="rfl-item"><div class="rfl-item-meta"><span class="rfl-item-k' + (it.kind === 'testimony' ? ' is-ts' : '') + '">' + (it.kind === 'testimony' ? 'Testimony' : 'Prayer request') + '</span><span class="rfl-chip is-me">Personal</span></div><div class="rfl-item-body">' + escH(it.body) + '</div></div>'
-      ).join('');
-    };
-    renderPrLists();
     const prForm = $('#prForm', rv);
     if (prForm) prForm.addEventListener('submit', e => {
       e.preventDefault();
       const body = prBody.value.trim();
       if (!body) { phoneToast(PR_STATE.kind === 'request' ? 'Write your prayer request first' : 'Your testimony first'); prBody.focus(); return; }
-      const vis = PR_STATE.vis;
-      const visLabel = vis === 'group' && prGroupSel ? 'My group · ' + prGroupSel.options[prGroupSel.selectedIndex].text : VIS_LABEL[vis];
-      const rec = { kind: PR_STATE.kind, vis, visLabel, body };
-      if (vis === 'personal') {
-        PR_STATE.journal.unshift(rec);
-        phoneToast('Saved to your personal journal');
-      } else {
-        PR_STATE.shared.unshift(rec);
-        phoneToast(PR_STATE.kind === 'testimony' ? 'Testimony shared' : 'Prayer request sent');
-      }
+      if (PR_STATE.vis === 'personal') phoneToast('Saved to your personal journal');
+      else phoneToast(PR_STATE.kind === 'testimony' ? 'Testimony shared' : 'Prayer request sent');
       prBody.value = '';
       if (prCount) prCount.textContent = '0 / 2000';
       PR_STATE.kind = 'request'; PR_STATE.vis = 'anonymous';
-      $$('[data-prkind]', rv).forEach(x => { const on = x.dataset.prkind === 'request'; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+      $$('[data-prkind]', rv).forEach(x => { const on = x.dataset.prkind === 'request'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
       if (prVisSel) prVisSel.value = 'anonymous';
       syncPrForm();
-      renderPrLists();
-      setHtab(vis === 'personal' ? 'journal' : 'open');
       prBody.focus({ preventScroll: true });
     });
   }
@@ -5596,47 +5800,48 @@
     const iv = ovs.inbox;
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const CHATS = [
-      { id: 'new-genesis', kind: 'group', name: 'New Genesis', meta: 'Discipleship Group · 12 members', initials: 'NG', color: 0, unread: 2, time: '09:42', messages: [
-        { from: 'them', who: 'Grace Njoroge', text: 'Good morning! Reminder that we meet at 8 PM tomorrow.', time: 'Mon 08:15' },
-        { from: 'them', who: 'David Otieno', text: 'I will bring the study notes for week 3.', time: 'Mon 08:31' },
-        { from: 'me', text: 'Thank you both. See you at 8.', time: 'Mon 09:02' },
-        { from: 'them', who: 'Grace Njoroge', text: 'Please pray for Mercy — she has an interview on Thursday.', time: '09:40' },
-        { from: 'them', who: 'Mercy Wambui', text: 'Thank you. God is faithful.', time: '09:42' }
-      ] },
-      { id: 'moromoro', kind: 'group', name: 'MoroMoro', meta: 'Discipleship Group · 29 members', initials: 'MM', color: 1, unread: 0, time: 'Yesterday', messages: [
-        { from: 'them', who: 'Peter Kamau', text: 'Who is bringing the chairs on Sunday?', time: 'Yesterday 17:10' },
-        { from: 'me', text: 'I can bring four.', time: 'Yesterday 17:22' },
-        { from: 'them', who: 'Peter Kamau', text: 'Perfect, thank you!', time: 'Yesterday 17:30' }
-      ] },
-      { id: 'chezacheza', kind: 'group', name: 'Chezacheza MC First Family', meta: 'First Family group · 5 members', initials: 'CF', color: 2, unread: 0, time: 'Tue', messages: [
-        { from: 'them', who: 'Esther Achieng', text: 'Family night is at our house this week.', time: 'Tue 14:02' },
-        { from: 'them', who: 'John Mutua', text: 'We will bring dessert.', time: 'Tue 14:20' },
-        { from: 'me', text: 'See you then!', time: 'Tue 14:41' }
-      ] },
-      { id: 'downtown', kind: 'group', name: 'Downtown Campus', meta: 'Campus announcements · 640 members', initials: 'DT', color: 3, unread: 1, time: 'Mon', messages: [
-        { from: 'them', who: 'Downtown Campus', text: 'Sunday service starts at 9:00 AM. Doors open 8:30 AM.', time: 'Mon 09:00' },
-        { from: 'them', who: 'Downtown Campus', text: '21 Days of Fasting: Day 11 is ready in the app.', time: 'Mon 09:05' }
-      ] },
+      { id: 'new-genesis', kind: 'group', gtype: 'Discipleship Group', name: 'New Genesis', meta: 'Discipleship Group · 12 members', initials: 'NG', color: 0, unread: 2, time: '09:42', messages: [] }, // shared with GROUPS['New Genesis'].messages (linked below)
       { id: 'grace', kind: 'member', name: 'Grace Njoroge', meta: 'DG leader · New Genesis', initials: 'GN', color: 1, unread: 1, time: '08:10', messages: [
         { from: 'them', text: 'Hi Alex, can we meet before the group tomorrow?', time: '08:05' },
         { from: 'them', text: 'It is about welcoming the new member.', time: '08:10' },
         { from: 'me', text: 'Sure, 7:30 at the usual place.', time: '08:12' }
       ] },
+      { id: 'moromoro', kind: 'group', gtype: 'Discipleship Group', name: 'MoroMoro', meta: 'Discipleship Group · 29 members', initials: 'MM', color: 1, unread: 0, time: 'Yesterday', messages: [] }, // shared with GROUPS['MoroMoro'].messages (linked below)
       { id: 'david', kind: 'member', name: 'David Otieno', meta: 'Member · New Genesis', initials: 'DO', color: 4, unread: 0, time: 'Yesterday', messages: [
         { from: 'them', text: 'I shared the study notes in the group.', time: 'Yesterday 20:10' },
         { from: 'me', text: 'Received. Thank you.', time: 'Yesterday 20:15' }
       ] },
+      { id: 'chezacheza', kind: 'group', gtype: 'First Family Group', pinned: true, name: 'Chezacheza MC First Family', meta: 'First Family group · 5 members', initials: 'CF', color: 2, unread: 0, time: 'Tue', messages: [] }, // shared with GROUPS['Chezacheza MC First Family'].messages (linked below)
       { id: 'mercy', kind: 'member', name: 'Mercy Wambui', meta: 'Member · MoroMoro', initials: 'MW', color: 5, unread: 0, time: 'Tue', messages: [
         { from: 'them', text: 'Thank you for praying for my interview.', time: 'Tue 18:40' },
         { from: 'me', text: 'All the best. Let us know how it goes.', time: 'Tue 18:52' }
+      ] },
+      { id: 'downtown', kind: 'group', name: 'Downtown Campus', meta: 'Campus announcements · 640 members', initials: 'DT', color: 3, unread: 1, time: 'Mon', messages: [
+        { from: 'them', who: 'Downtown Campus', text: 'Sunday service starts at 9:00 AM. Doors open 8:30 AM.', time: 'Mon 09:00' },
+        { from: 'them', who: 'Downtown Campus', text: '21 Days of Fasting: Day 11 is ready in the app.', time: 'Mon 09:05' }
       ] },
       { id: 'samuel', kind: 'member', name: 'Pst. Samuel Kariuki', meta: 'Campus Pastor · Downtown', initials: 'SK', color: 0, unread: 0, time: 'Mon', messages: [
         { from: 'them', text: 'Well done leading your group this season.', time: 'Mon 11:00' },
         { from: 'me', text: 'Thank you Pastor.', time: 'Mon 11:14' }
       ] }
     ];
-    let ifilter = 'all';
+    /* group chats share ONE message array with their immersive group page (GROUPS[name].messages) */
+    const IB_GRP_CHAT = { 'New Genesis': 'new-genesis', 'MoroMoro': 'moromoro', 'Chezacheza MC First Family': 'chezacheza' };
+    if (groupStore) {
+      Object.keys(IB_GRP_CHAT).forEach(name => {
+        const g = groupStore[name], chat = CHATS.find(x => x.id === IB_GRP_CHAT[name]);
+        if (g && chat && Array.isArray(g.messages)) chat.messages = g.messages;
+      });
+    }
+    const isMine = m => m.me === true || m.from === 'me';
+    /* seeded own messages arrive already read and sit well outside the 10-minute edit window */
+    CHATS.forEach(c => stampSeededOwn(c.messages, isMine));
+    const canEdit = m => !!m && isMine(m) && !m.deleted && typeof m.sentAt === 'number' && (Date.now() - m.sentAt) <= MSG_EDIT_WINDOW;
     let currentChat = null;
+    let editing = null;      // { idx, orig } while a message is open in inline edit mode
+    let actMsg = null;       // { chat, idx, msg } behind the message-actions sheet
+    let pickerMode = 'new';  // 'new' | 'forward'
+    let activeSheet = null;  // the .ib-sheet element currently open inside #inboxOv
     const GROUP_RESPONDERS = {
       'new-genesis': [ { name: 'Grace Njoroge', initials: 'GN', color: 1 }, { name: 'David Otieno', initials: 'DO', color: 4 }, { name: 'Mercy Wambui', initials: 'MW', color: 5 } ],
       'moromoro': [ { name: 'Peter Kamau', initials: 'PK', color: 3 }, { name: 'Mary Atieno', initials: 'MA', color: 1 }, { name: 'John Mutua', initials: 'JM', color: 5 } ],
@@ -5664,7 +5869,7 @@
         if (currentChat === chat) renderThread();
         setTimeout(() => {
           chat.typing = null;
-          chat.messages.push({ from: 'them', who: who.name, text: IB_REPLIES[(turn + idx) % IB_REPLIES.length], time: 'Now' });
+          chat.messages.push({ from: 'them', who: who.name, initials: who.initials, color: who.color, text: IB_REPLIES[(turn + idx) % IB_REPLIES.length], time: 'Now' });
           chat.time = 'Now';
           if (currentChat === chat) renderThread();
           setTimeout(() => step(idx + 1), 350);
@@ -5675,71 +5880,139 @@
     const listPane = $('#inboxListPane', iv);
     const threadPane = $('#inboxThread', iv);
     const lastPreview = c => {
-      const m = c.messages[c.messages.length - 1];
-      if (!m) return 'No messages yet';
-      return (m.from === 'me' ? 'You: ' : '') + m.text;
+      if (!c.messages.length) return 'No messages yet';
+      for (let i = c.messages.length - 1; i >= 0; i--) {
+        const m = c.messages[i];
+        if (m.deleted) continue;
+        return (isMine(m) ? 'You: ' : '') + m.text;
+      }
+      return 'Message deleted';
+    };
+    const listTimeShort = t => {
+      const s = String(t || '');
+      if (dayOf(s) === 'Today') return clockOf(s);
+      if (/^Yesterday\b/i.test(s)) return 'Yesterday';
+      const m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i);
+      return m ? m[1] : clockOf(s);
     };
     const avatarHtml = (c, id) => '<span class="ib-av' + (c.kind === 'group' ? ' grp' : '') + '"' + (id ? ' id="' + id + '"' : '') + ' aria-hidden="true">' + esc(c.initials) + '</span>';
-    const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l2 2.7H7l2-2.7Z"/></svg>';
     const ARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg>';
     const RESTORE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg>';
     function ibRowHtml(c) {
-      const kindLabel = c.kind === 'group' ? 'Group' : 'Member';
+      const kindLabel = c.kind === 'group' ? 'group' : 'member';
+      const chips = (c.gtype ? '<span class="ib-gtype">' + esc(c.gtype) + '</span>' : '') + (c.archived ? '<em>Archived</em>' : '');
       return '<div class="ib-chat' + (c.unread ? ' is-unread' : '') + (c.pinned ? ' pinned' : '') + (c.archived ? ' archived' : '') + '" data-cid="' + c.id + '" data-kind="' + c.kind + '">' +
-        '<button class="ib-open" type="button" aria-label="' + esc(c.name) + ', ' + kindLabel.toLowerCase() + (c.unread ? ', ' + c.unread + ' unread' : '') + (c.archived ? ', archived' : '') + '">' +
+        '<button class="ib-open" type="button" aria-label="' + esc(c.name) + (c.gtype ? ', ' + esc(c.gtype) : '') + ', ' + kindLabel + (c.unread ? ', ' + c.unread + ' unread' : '') + (c.archived ? ', archived' : '') + '">' +
           avatarHtml(c) +
-          '<span class="ib-who"><b>' + esc(c.name) + '<em>' + (c.archived ? 'Archived' : kindLabel) + '</em></b><small>' + esc(lastPreview(c)) + '</small></span>' +
+          '<span class="ib-who"><b title="' + esc(c.name) + '"><span class="ib-name-t">' + esc(c.name) + '</span>' + chips + '</b><small>' + esc(lastPreview(c)) + '</small></span>' +
           '<span class="ib-side"><time>' + esc(c.time) + '</time>' + (c.unread ? '<span class="ib-unread" aria-hidden="true">' + c.unread + '</span>' : '') + '</span>' +
         '</button>' +
-        '<button class="ib-pinbtn' + (c.pinned ? ' on' : '') + '" type="button" data-pin="' + c.id + '" aria-label="' + (c.pinned ? 'Unpin ' : 'Pin ') + esc(c.name) + '" aria-pressed="' + String(!!c.pinned) + '" title="' + (c.pinned ? 'Unpin chat' : 'Pin chat') + '">' + PIN_SVG + '</button>' +
       '</div>';
     }
     function renderInbox() {
       const list = $('#inboxRows', iv);
       const active = CHATS.filter(c => !c.archived);
-      const items = active.filter(c => ifilter === 'all' || (ifilter === 'groups' ? c.kind === 'group' : c.kind === 'member'));
-      const pinned = items.filter(c => c.pinned), rest = items.filter(c => !c.pinned);
-      const archived = ifilter === 'all' ? CHATS.filter(c => c.archived) : [];
-      const cAll = $('#ibCountAll', iv), cG = $('#ibCountGroups', iv), cM = $('#ibCountMembers', iv);
-      if (cAll) cAll.textContent = String(active.length);
-      if (cG) cG.textContent = String(active.filter(c => c.kind === 'group').length);
-      if (cM) cM.textContent = String(active.filter(c => c.kind === 'member').length);
+      const pinned = active.filter(c => c.pinned), rest = active.filter(c => !c.pinned);
+      const archived = CHATS.filter(c => c.archived);
       let html = '';
       if (pinned.length) html += '<div class="ib-sec-h">Pinned<span>' + pinned.length + '</span></div>' + pinned.map(ibRowHtml).join('');
       if (rest.length) html += (pinned.length ? '<div class="ib-sec-h">Conversations<span>' + rest.length + '</span></div>' : '') + rest.map(ibRowHtml).join('');
       if (archived.length) html += '<div class="ib-sec-h">Archived<span>' + archived.length + '</span></div>' + archived.map(ibRowHtml).join('');
       list.innerHTML = html || '<div class="nt-empty"><b>No chats here yet</b>Start a conversation from Connect.</div>';
+      syncInboxBadge();
     }
-    const setFilter = name => {
-      ifilter = name;
-      $$('[data-ifilter]', iv).forEach(b => { const on = b.dataset.ifilter === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
-      renderInbox();
+    /* bottom-nav Inbox unread counter: sum of CHATS unread (simulated replies never add unread) */
+    const syncInboxBadge = () => {
+      const badge = $('#bnavInboxBadge');
+      const tab = badge ? badge.closest('.btab') : null;
+      const total = CHATS.reduce((n, c) => n + (c.unread || 0), 0);
+      if (badge) {
+        badge.hidden = total === 0;
+        badge.textContent = total > 9 ? '9+' : String(total);
+      }
+      if (tab) tab.setAttribute('aria-label', total ? 'Inbox, ' + total + ' unread' : 'Inbox');
     };
-    $$('[data-ifilter]', iv).forEach(b => b.addEventListener('click', () => setFilter(b.dataset.ifilter)));
+    const IB_DAYS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+    const dayOf = t => {
+      const s = String(t || '');
+      if (s === 'Now' || /^\d{1,2}:\d{2}$/.test(s)) return 'Today';
+      if (/^Yesterday\b/i.test(s)) return 'Yesterday';
+      const m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i);
+      return m ? IB_DAYS[m[1].toLowerCase()] : '';
+    };
+    const clockOf = t => {
+      const s = String(t || '');
+      if (s === 'Now') { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+      const m = s.match(/(\d{1,2}:\d{2})/);
+      return m ? m[1] : s;
+    };
     function renderThread() {
       const c = currentChat;
       if (!c) return;
-      const av = $('#inboxThAv', iv);
-      av.textContent = c.initials;
-      av.className = 'ib-av' + (c.kind === 'group' ? ' grp' : '');
       updateThreadActions();
       $('#inboxThName', iv).textContent = c.name;
       $('#inboxThMeta', iv).textContent = c.meta;
       const msgs = $('#inboxMsgs', iv);
-      msgs.innerHTML = c.messages.map(m => {
-        const mine = m.from === 'me';
-        const label = mine ? 'You · ' + esc(m.time) : (c.kind === 'group' ? esc(m.who || c.name) + ' · ' + esc(m.time) : esc(m.time));
-        return '<div class="ib-msg' + (mine ? ' me' : '') + '"><b>' + label + '</b><div class="ib-bub">' + esc(m.text) + '</div></div>';
-      }).join('') + (c.typing ? '<div class="ib-msg ib-typing"><b>' + esc(c.typing) + ' is typing</b><div class="ib-bub ib-typing-b"><i></i><i></i><i></i></div></div>' : '');
+      const liveCount = c.messages.reduce((n, m) => n + (m.deleted ? 0 : 1), 0);
+      const typed = !liveCount && !c.typing && !editing;
+      let sched = '';
+      (c.scheduled || []).forEach(s => {
+        sched += '<div class="ib-sched" data-sid="' + esc(s.id) + '">' +
+          '<div class="ib-sched-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg><span>Scheduled · ' + esc(s.label) + '</span></div>' +
+          '<p class="ib-sched-text">' + esc(s.text) + '</p>' +
+          '<div class="ib-sched-acts"><button type="button" class="ib-sched-a" data-sched-now="' + esc(s.id) + '">Send now</button><button type="button" class="ib-sched-a" data-sched-cancel="' + esc(s.id) + '">Cancel</button></div>' +
+        '</div>';
+      });
+      const senderOf = m => (isMine(m) ? 'me' : (m.who || c.name));
+      /* tombstones ("Message deleted") are neutral rows: skipped by day headers and sender-run grouping */
+      const livePrev = i => { for (let k = i - 1; k >= 0; k--) if (!c.messages[k].deleted) return c.messages[k]; return null; };
+      const liveNext = i => { for (let k = i + 1; k < c.messages.length; k++) if (!c.messages[k].deleted) return c.messages[k]; return null; };
+      let html = '';
+      if (typed) html += '<div class="ib-empty">No messages yet. Say hello to <b>' + esc(c.name) + '</b>.</div>';
+      let prevDay = null;
+      c.messages.forEach((m, i) => {
+        if (m.deleted) {
+          html += '<div class="ib-msg ib-msg-del' + (isMine(m) ? ' is-me' : '') + '"><div class="ib-bub ib-bub-del" role="note" aria-label="Message deleted">Message deleted</div></div>';
+          return;
+        }
+        const day = dayOf(m.time);
+        if (day && day !== prevDay) { html += '<div class="ib-day">' + esc(day) + '</div>'; prevDay = day; }
+        const mine = isMine(m);
+        const prev = livePrev(i), next = liveNext(i);
+        const runStart = !prev || senderOf(prev) !== senderOf(m) || dayOf(prev.time) !== day;
+        const runEnd = !next || senderOf(next) !== senderOf(m) || dayOf(next.time) !== day;
+        if (editing && editing.idx === i) {
+          html += '<div class="ib-msg' + (mine ? ' is-me' : '') + ' run-start"><div class="ib-edit">' +
+            '<textarea class="ov-input ib-edit-in" id="inboxEditInput" rows="2" aria-label="Edit message">' + esc(m.text) + '</textarea>' +
+            '<div class="ib-edit-acts"><button class="ib-edit-cancel" type="button" data-edit-cancel>Cancel</button><button class="ib-edit-save" type="button" data-edit-save disabled>Save</button></div>' +
+          '</div></div>';
+          return;
+        }
+        const label = (mine ? 'Your message' : 'Message from ' + (m.who || c.name)) + ': ' + m.text;
+        const receipt = mine && typeof m.read === 'boolean' ? ' · ' + (m.read ? 'Read' : 'Sent') : '';
+        const showMeta = runEnd || m.edited || !!receipt;
+        html += '<div class="ib-msg' + (mine ? ' is-me' : '') + (runStart ? ' run-start' : '') + '">' +
+          (runStart && !mine && c.kind === 'group' && m.who && m.who !== c.name ? '<b class="ib-sender">' + esc(m.who) + '</b>' : '') +
+          '<div class="ib-bub ib-bub-act" role="button" tabindex="0" data-mi="' + i + '" aria-label="' + esc(label) + '">' +
+            (m.forwarded ? '<span class="ib-fwd">Forwarded</span>' : '') + esc(m.text) +
+          '</div>' +
+          (showMeta ? '<time class="ib-time">' + esc(clockOf(m.time)) + receipt + (m.edited ? ' · Edited' : '') + '</time>' : '') +
+        '</div>';
+      });
+      if (c.typing) html += '<div class="ib-msg ib-typing run-start"><b class="ib-sender">' + esc(c.typing) + ' is typing</b><div class="ib-bub ib-typing-b"><i></i><i></i><i></i></div></div>';
+      msgs.innerHTML = html + sched;
       msgs.scrollTop = msgs.scrollHeight;
     }
+    const toggleListChrome = show => {
+      ['#ibListTop', '#inboxFab'].forEach(sel => { const el = $(sel, iv); if (el) el.hidden = !show; });
+    };
     function openChat(id) {
       const c = CHATS.find(x => x.id === id);
       if (!c) return;
+      editing = null;
       currentChat = c;
       if (c.unread) { c.unread = 0; renderInbox(); }
-      const ltop = $('#ibListTop', iv);
-      if (ltop) ltop.hidden = true;
+      toggleListChrome(false);
       listPane.hidden = true;
       threadPane.hidden = false;
       renderThread();
@@ -5762,7 +6035,7 @@
         arch.title = c.archived ? 'Restore chat' : 'Archive chat';
         arch.innerHTML = c.archived ? RESTORE_SVG : ARCH_SVG;
       }
-      if (tag) tag.textContent = c.archived ? 'Archived' : (c.kind === 'group' ? 'Group' : 'Member');
+      if (tag) { tag.hidden = !c.archived; tag.textContent = 'Archived'; }
     }
     function togglePin(id) {
       const c = CHATS.find(x => x.id === id);
@@ -5779,17 +6052,453 @@
       showInboxList();
     }
     function showInboxList() {
+      editing = null; actMsg = null;
+      if (activeSheet) closeSheetChrome(activeSheet);
       currentChat = null;
       threadPane.hidden = true;
-      const ltop = $('#ibListTop', iv);
-      if (ltop) ltop.hidden = false;
+      toggleListChrome(true);
       listPane.hidden = false;
       renderInbox();
     }
-    inboxReset = () => { setFilter('all'); showInboxList(); };
+    const IB_CONTACTS = [
+      { name: 'Peter Kamau', meta: 'Member · MoroMoro', initials: 'PK' },
+      { name: 'Mary Atieno', meta: 'Member · MoroMoro', initials: 'MA' },
+      { name: 'Esther Achieng', meta: 'First Family group', initials: 'EA' },
+      { name: 'John Mutua', meta: 'First Family group', initials: 'JM' }
+    ];
+    const fab = $('#inboxFab', iv);
+    const newSheet = $('#inboxNewSheet', iv);
+    const newSearch = $('#inboxNewSearch', iv);
+    const newPeople = $('#inboxNewPeople', iv);
+    const newGroups = $('#inboxNewGroups', iv);
+    const peopleH = $('#ibPickPeopleH', iv);
+    const groupsH = $('#ibPickGroupsH', iv);
+    const newNone = $('#inboxNewNone', iv);
+    const SHEET_INERT = ['#ibListTop', '#inboxListPane', '#inboxThread', '#inboxFab'];
+    const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const pickRowHtml = p =>
+      '<button class="ib-pick" type="button" data-pick-id="' + esc(p.id) + '" data-pick-name="' + esc(p.name) + '" data-pick-meta="' + esc(p.meta) + '" data-pick-ini="' + esc(p.initials) + '"' + (p.isNew ? ' data-pick-new="1"' : '') + ' aria-label="Message ' + esc(p.name) + '">' +
+        '<span class="ib-av' + (p.grp ? ' grp' : '') + '" aria-hidden="true">' + esc(p.initials) + '</span>' +
+        '<span class="ib-pick-tx"><b>' + esc(p.name) + '</b><small>' + esc(p.meta) + '</small></span>' +
+      '</button>';
+    function buildPicker() {
+      if (!newSheet) return;
+      /* archived chats stay out of the picker: they would receive a message in a thread hidden under Archived */
+      const memberChats = CHATS.filter(c => c.kind === 'member' && !c.archived);
+      const have = memberChats.map(c => c.name);
+      const people = memberChats.map(c => ({ id: c.id, name: c.name, meta: c.meta, initials: c.initials }))
+        .concat(IB_CONTACTS.filter(p => have.indexOf(p.name) === -1).map(p => ({ id: slugify(p.name), name: p.name, meta: p.meta, initials: p.initials, isNew: true })));
+      newPeople.innerHTML = people.map(pickRowHtml).join('');
+      newGroups.innerHTML = CHATS.filter(c => c.kind === 'group' && !c.archived).map(g => ({ id: g.id, name: g.name, meta: g.meta, initials: g.initials, grp: true })).map(pickRowHtml).join('');
+    }
+    function filterPicker() {
+      if (!newSheet) return;
+      const q = (newSearch.value || '').trim().toLowerCase();
+      let pShown = 0, gShown = 0;
+      $$('.ib-pick', newPeople).forEach(r => { const hit = !q || (r.dataset.pickName + ' ' + r.dataset.pickMeta).toLowerCase().indexOf(q) !== -1; r.hidden = !hit; if (hit) pShown++; });
+      $$('.ib-pick', newGroups).forEach(r => { const hit = !q || (r.dataset.pickName + ' ' + r.dataset.pickMeta).toLowerCase().indexOf(q) !== -1; r.hidden = !hit; if (hit) gShown++; });
+      peopleH.hidden = pShown === 0;
+      groupsH.hidden = gShown === 0;
+      newNone.hidden = pShown + gShown > 0;
+    }
+    /* ---- shared sheet plumbing: #inboxNewSheet (picker / forward), #inboxActSheet (message actions), #inboxSchedSheet (schedule) ---- */
+    const actSheet = $('#inboxActSheet', iv);
+    const actTitle = $('#ibActTitle', iv);
+    const actCtx = $('#ibActCtx', iv);
+    const actList = $('#inboxActList', iv);
+    const actHint = $('#ibActHint', iv);
+    const actConfirm = $('#inboxActConfirm', iv);
+    const actPrev = $('#ibActPrev', iv);
+    const schedSheet = $('#inboxSchedSheet', iv);
+    const schedTextEl = $('#ibSchedText', iv);
+    const schedHint = $('#ibSchedHint', iv);
+    const schedPrevBox = $('#ibSchedPrev', iv);
+    const schedInput = $('#ibSchedInput', iv);
+    const schedBtn = $('#ibSchedGo', iv);
+    const msgsBox = $('#inboxMsgs', iv);
+    const sendBtn = $('#inboxCompose .ib-send', iv);
+    function openSheetChrome(el) {
+      if (!el) return;
+      activeSheet = el;
+      el.hidden = false;
+      SHEET_INERT.forEach(sel => { const n = $(sel, iv); if (n) n.setAttribute('inert', ''); });
+      if (fab) fab.hidden = true;
+    }
+    function closeSheetChrome(el) {
+      if (el) el.hidden = true;
+      if (activeSheet === el) activeSheet = null;
+      if (!activeSheet) SHEET_INERT.forEach(sel => { const n = $(sel, iv); if (n) n.removeAttribute('inert'); });
+      if (fab) fab.hidden = !threadPane.hidden;
+    }
+    function openNewSheet() {
+      if (!newSheet || !newSheet.hidden) return;
+      pickerMode = 'new';
+      const t = $('#ibNewTitle', iv);
+      if (t) t.textContent = 'New message';
+      buildPicker();
+      newSearch.value = '';
+      filterPicker();
+      openSheetChrome(newSheet);
+      const sheetList = $('#inboxNewList', iv);
+      if (sheetList) sheetList.scrollTop = 0;
+      setTimeout(() => { if (newSheet && !newSheet.hidden) newSearch.focus({ preventScroll: true }); }, 40);
+    }
+    function openForwardPicker() {
+      if (!newSheet) return;
+      pickerMode = 'forward';
+      const t = $('#ibNewTitle', iv);
+      if (t) t.textContent = 'Forward to…';
+      buildPicker();
+      newSearch.value = '';
+      filterPicker();
+      openSheetChrome(newSheet);
+      const sheetList = $('#inboxNewList', iv);
+      if (sheetList) sheetList.scrollTop = 0;
+      setTimeout(() => { if (newSheet && !newSheet.hidden) newSearch.focus({ preventScroll: true }); }, 40);
+    }
+    function closeNewSheet(restoreFocus) {
+      if (!newSheet || newSheet.hidden) return;
+      closeSheetChrome(newSheet);
+      newSearch.value = '';
+      filterPicker();
+      pickerMode = 'new';
+      const t = $('#ibNewTitle', iv);
+      if (t) t.textContent = 'New message';
+      if (restoreFocus !== false) {
+        if (!threadPane.hidden) { const inp = $('#inboxInput', iv); if (inp) inp.focus({ preventScroll: true }); }
+        else if (fab && !fab.hidden) fab.focus({ preventScroll: true });
+      }
+    }
+    /* ---- message actions: tap a bubble → Edit / Forward / Delete ---- */
+    let lastActIdx = -1;
+    let forwardSrc = '';
+    function focusBubble(idx) {
+      if (idx === null || idx === undefined || idx < 0) return false;
+      const b = $('#inboxMsgs .ib-bub-act[data-mi="' + idx + '"]', iv);
+      if (b) { b.focus({ preventScroll: true }); return true; }
+      return false;
+    }
+    function showActList() {
+      if (!actSheet) return;
+      if (actList) actList.hidden = false;
+      if (actConfirm) actConfirm.hidden = true;
+      if (actPrev) actPrev.textContent = '';
+    }
+    function openActSheet(idx) {
+      const c = currentChat;
+      const m = c && c.messages[idx];
+      if (!m || !actSheet) return;
+      editing = null;
+      actMsg = { chat: c, idx, msg: m };
+      lastActIdx = idx;
+      const mine = isMine(m);
+      if (actTitle) actTitle.textContent = 'Message';
+      if (actCtx) actCtx.textContent = (mine ? 'You' : (m.who || c.name)) + ' · ' + clockOf(m.time) + (m.edited ? ' · Edited' : '');
+      const e = $('[data-act="edit"]', actSheet), d = $('[data-act="delete"]', actSheet), f = $('[data-act="forward"]', actSheet);
+      const editable = mine && canEdit(m);
+      if (e) {
+        e.hidden = !mine;
+        e.disabled = !editable;
+        e.setAttribute('aria-disabled', String(!editable));
+        e.title = editable ? '' : 'Editable for 10 minutes after sending';
+      }
+      if (actHint) actHint.hidden = !(mine && !editable);
+      if (d) d.hidden = !mine;
+      if (f) f.hidden = false;
+      showActList();
+      openSheetChrome(actSheet);
+      setTimeout(() => { const b = $('.ib-act-row:not([hidden]):not([disabled])', actSheet); if (b && !actSheet.hidden) b.focus({ preventScroll: true }); }, 40);
+    }
+    function closeActSheet(restoreFocus) {
+      if (!actSheet || actSheet.hidden) return;
+      closeSheetChrome(actSheet);
+      actMsg = null;
+      if (actSheet.querySelector('#inboxActConfirm')) { actConfirm.hidden = true; actList.hidden = false; }
+      if (restoreFocus !== false && !focusBubble(lastActIdx)) { const inp = $('#inboxInput', iv); if (inp) inp.focus({ preventScroll: true }); }
+    }
+    function showDeleteConfirm() {
+      if (!actMsg || !actSheet) return;
+      actList.hidden = true;
+      actConfirm.hidden = false;
+      actPrev.textContent = actMsg.msg.text;
+      setTimeout(() => { const b = $('[data-act="cancel"]', actSheet); if (b && !actConfirm.hidden) b.focus({ preventScroll: true }); }, 30);
+    }
+    function deleteActMsg() {
+      const a = actMsg;
+      if (!a) return;
+      if (a.chat.messages[a.idx] !== a.msg) { closeActSheet(false); return; }
+      /* keep the slot as a tombstone so the thread renders a 'Message deleted' placeholder */
+      const m = a.msg, list = a.chat.messages;
+      const wasLatest = a.idx === list.length - 1;
+      clearTimeout(m._readTimer);
+      m._readTimer = null;
+      m.deleted = true;
+      m.text = '';
+      m.edited = false;
+      m.forwarded = false;
+      lastActIdx = Math.min(a.idx, list.length - 1);
+      if (wasLatest) {
+        let prev = null;
+        for (let k = a.idx - 1; k >= 0; k--) { if (!list[k].deleted) { prev = list[k]; break; } }
+        if (prev) a.chat.time = listTimeShort(prev.time);
+      }
+      closeSheetChrome(actSheet);
+      actMsg = null;
+      if (currentChat === a.chat) renderThread();
+      renderInbox();
+      phoneToast('Message deleted');
+      if (!focusBubble(lastActIdx)) { const inp = $('#inboxInput', iv); if (inp) inp.focus({ preventScroll: true }); }
+    }
+    /* ---- inline edit ---- */
+    function focusEditField() {
+      const ta = $('#inboxEditInput', iv);
+      if (!ta) return;
+      ta.focus({ preventScroll: true });
+      try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+      if (ta.scrollIntoView) ta.scrollIntoView({ block: 'nearest' });
+    }
+    function startEdit(idx) {
+      const c = currentChat;
+      const m = c && c.messages[idx];
+      if (!m || !isMine(m)) return;
+      if (!canEdit(m)) { phoneToast('Editable for 10 minutes after sending'); return; }
+      editing = { idx, orig: m.text };
+      renderThread();
+      setTimeout(focusEditField, 30);
+    }
+    function updateEditSave() {
+      const ta = $('#inboxEditInput', iv), sb = $('#inboxMsgs [data-edit-save]', iv);
+      if (!ta || !sb || !editing) return;
+      const v = ta.value.trim();
+      sb.disabled = !v || v === editing.orig.trim();
+    }
+    function saveEdit() {
+      const c = currentChat, ta = $('#inboxEditInput', iv);
+      if (!editing || !c || !ta) return;
+      const m = c.messages[editing.idx];
+      const v = ta.value.trim();
+      if (!v) { phoneToast('Message cannot be empty'); ta.focus({ preventScroll: true }); return; }
+      const idx = editing.idx;
+      if (m && !m.deleted && v !== editing.orig.trim()) {
+        if (!canEdit(m)) { phoneToast('Editable for 10 minutes after sending'); editing = null; renderThread(); focusBubble(idx); return; }
+        const wasRead = m.read === true;
+        m.text = v;
+        m.edited = true;
+        if (wasRead) {
+          /* editing something the recipient already read re-surfaces it as a new, unread message */
+          m.read = false;
+          phoneToast(c.kind === 'group' ? 'Edit sent — group members were notified as a new message' : 'Edit sent — ' + c.name + ' was notified as a new message');
+          scheduleReadFlip(m, () => { if (currentChat === c) renderThread(); if (!listPane.hidden) renderInbox(); });
+        } else {
+          phoneToast('Message updated');
+        }
+      }
+      editing = null;
+      renderThread();
+      renderInbox();
+      focusBubble(idx);
+    }
+    function cancelEdit() {
+      if (!editing) return false;
+      const idx = editing.idx;
+      editing = null;
+      renderThread();
+      focusBubble(idx);
+      return true;
+    }
+    /* ---- posting / forwarding ---- */
+    const nowHHMM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    function postMessage(chat, text, extra) {
+      const m = Object.assign({ me: true, from: 'me', text, time: nowHHMM(), sentAt: Date.now(), read: false }, extra || {});
+      chat.messages.push(m);
+      chat.time = 'Now';
+      scheduleReadFlip(m, () => { if (currentChat === chat) renderThread(); if (!listPane.hidden) renderInbox(); });
+      return m;
+    }
+    function forwardTo(id) {
+      const c = CHATS.find(x => x.id === id);
+      if (!c) return;
+      postMessage(c, forwardSrc, { forwarded: true });
+      forwardSrc = '';
+      if (currentChat === c) renderThread();
+      renderInbox();
+      phoneToast('Forwarded to ' + c.name);
+    }
+    /* ---- schedule a message (long-press / right-click the send button) ---- */
+    let schedAt = null, schedLabel = '', schedDraft = '';
+    const pad2 = n => String(n).padStart(2, '0');
+    const toLocalInput = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    const formatSched = d => d.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    function updateSchedGo() {
+      if (schedBtn) schedBtn.disabled = !schedDraft || !schedAt;
+      if (schedHint) schedHint.hidden = !!schedDraft;
+      if (schedPrevBox) schedPrevBox.hidden = !schedDraft;
+    }
+    function openSchedSheet() {
+      if (!schedSheet || !currentChat) return;
+      editing = null;
+      const input = $('#inboxInput', iv);
+      schedDraft = input ? input.value.trim() : '';
+      schedAt = null; schedLabel = '';
+      if (schedTextEl) schedTextEl.textContent = schedDraft;
+      $$('.ib-chip', schedSheet).forEach(c => c.classList.remove('on'));
+      if (schedInput) { schedInput.value = ''; schedInput.min = toLocalInput(new Date(Date.now() + 60000)); }
+      updateSchedGo();
+      openSheetChrome(schedSheet);
+      setTimeout(() => { const ch = $('.ib-chip', schedSheet); if (ch && !schedSheet.hidden) ch.focus({ preventScroll: true }); }, 40);
+    }
+    function closeSchedSheet(restoreFocus) {
+      if (!schedSheet || schedSheet.hidden) return;
+      closeSheetChrome(schedSheet);
+      if (restoreFocus !== false && sendBtn) sendBtn.focus({ preventScroll: true });
+    }
+    function pickSchedChip(chip) {
+      const k = chip.dataset.schedC, now = new Date();
+      let at = null;
+      if (k === '1') at = new Date(now.getTime() + 60000);
+      else if (k === '60') at = new Date(now.getTime() + 3600000);
+      else if (k === 'tonight') { at = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 0, 0, 0); if (at <= now) at.setDate(at.getDate() + 1); }
+      else if (k === 'tomorrow') at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 8, 0, 0, 0);
+      else if (k === 'sunday') { at = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9, 0, 0, 0); at.setDate(at.getDate() + ((7 - now.getDay()) % 7 || 7)); }
+      if (!at) return;
+      $$('.ib-chip', schedSheet).forEach(c => c.classList.toggle('on', c === chip));
+      if (schedInput) schedInput.value = '';
+      schedAt = at;
+      schedLabel = chip.textContent.trim();
+      updateSchedGo();
+    }
+    function fireSchedule(chat, item) {
+      clearTimeout(item._timer);
+      item._timer = setTimeout(() => sendScheduled(chat, item, true), Math.max(0, item.at.getTime() - Date.now()));
+    }
+    function sendScheduled(chat, item, auto) {
+      const list = chat.scheduled || [];
+      const i = list.indexOf(item);
+      if (i === -1) return;
+      list.splice(i, 1);
+      clearTimeout(item._timer);
+      postMessage(chat, item.text);
+      if (currentChat === chat) renderThread();
+      renderInbox();
+      phoneToast(auto ? 'Scheduled message sent' : 'Message sent');
+    }
+    function cancelScheduled(chat, item) {
+      const list = chat.scheduled || [];
+      const i = list.indexOf(item);
+      if (i === -1) return;
+      list.splice(i, 1);
+      clearTimeout(item._timer);
+      if (currentChat === chat) renderThread();
+      phoneToast('Schedule cancelled');
+    }
+    function confirmSchedule() {
+      const c = currentChat;
+      if (!c) return;
+      if (!schedDraft) { phoneToast('Type your message first'); return; }
+      if (!schedAt) return;
+      if (schedAt.getTime() <= Date.now()) { phoneToast('Pick a time in the future'); return; }
+      const item = { id: 'sch' + Date.now() + Math.random().toString(36).slice(2, 6), text: schedDraft, at: schedAt, label: schedLabel || formatSched(schedAt) };
+      c.scheduled = c.scheduled || [];
+      c.scheduled.push(item);
+      const input = $('#inboxInput', iv);
+      if (input) input.value = '';
+      closeSchedSheet(false);
+      fireSchedule(c, item);
+      renderThread();
+      phoneToast('Message scheduled for ' + item.label);
+    }
+    closeInboxSheet = () => {
+      if (editing) { cancelEdit(); return true; }
+      if (actSheet && !actSheet.hidden) { closeActSheet(true); return true; }
+      if (schedSheet && !schedSheet.hidden) { closeSchedSheet(true); return true; }
+      if (newSheet && !newSheet.hidden) { closeNewSheet(true); return true; }
+      return false;
+    };
+    inboxReset = () => {
+      editing = null; actMsg = null; forwardSrc = '';
+      if (actSheet && !actSheet.hidden) closeSheetChrome(actSheet);
+      if (schedSheet && !schedSheet.hidden) closeSheetChrome(schedSheet);
+      if (newSheet && !newSheet.hidden) { closeSheetChrome(newSheet); newSearch.value = ''; filterPicker(); pickerMode = 'new'; const t = $('#ibNewTitle', iv); if (t) t.textContent = 'New message'; }
+      showInboxList();
+    };
+    grpToInbox = (name, mine) => {
+      const id = IB_GRP_CHAT[name];
+      const c = id && CHATS.find(x => x.id === id);
+      if (!c) return;
+      c.time = 'Now';
+      if (!mine && currentChat !== c) c.unread = (c.unread || 0) + 1;
+      if (currentChat === c) renderThread();
+      if (!listPane.hidden) renderInbox();
+    };
+    if (actSheet) actSheet.addEventListener('click', e => {
+      if (e.target.closest('[data-act-close]')) { closeActSheet(true); return; }
+      const row = e.target.closest('[data-act]');
+      if (!row) return;
+      const act = row.dataset.act;
+      if (act === 'edit') { if (row.disabled) return; const idx = actMsg ? actMsg.idx : -1; closeActSheet(false); if (idx >= 0) startEdit(idx); return; }
+      if (act === 'delete') { showDeleteConfirm(); return; }
+      if (act === 'cancel') { showActList(); const f = $('.ib-act-row:not([hidden])', actSheet); if (f) f.focus({ preventScroll: true }); return; }
+      if (act === 'confirm') { deleteActMsg(); return; }
+      if (act === 'forward') { forwardSrc = actMsg && actMsg.msg ? actMsg.msg.text : ''; closeActSheet(false); openForwardPicker(); }
+    });
+    if (schedSheet) schedSheet.addEventListener('click', e => {
+      if (e.target.closest('[data-sched-close]')) { closeSchedSheet(true); return; }
+      const chip = e.target.closest('.ib-chip');
+      if (chip) { pickSchedChip(chip); return; }
+      if (e.target.closest('#ibSchedGo')) confirmSchedule();
+    });
+    if (schedInput) schedInput.addEventListener('input', () => {
+      if (!schedInput.value) { schedAt = null; schedLabel = ''; }
+      else {
+        const d = new Date(schedInput.value);
+        schedAt = isNaN(d.getTime()) ? null : d;
+        schedLabel = schedAt ? formatSched(schedAt) : '';
+      }
+      $$('.ib-chip', schedSheet).forEach(c => c.classList.remove('on'));
+      updateSchedGo();
+    });
+    if (msgsBox) {
+      msgsBox.addEventListener('click', e => {
+        const sn = e.target.closest('[data-sched-now]');
+        if (sn && currentChat) { const it = (currentChat.scheduled || []).find(s => s.id === sn.dataset.schedNow); if (it) sendScheduled(currentChat, it, false); return; }
+        const sc = e.target.closest('[data-sched-cancel]');
+        if (sc && currentChat) { const it = (currentChat.scheduled || []).find(s => s.id === sc.dataset.schedCancel); if (it) cancelScheduled(currentChat, it); return; }
+        if (e.target.closest('[data-edit-save]')) { saveEdit(); return; }
+        if (e.target.closest('[data-edit-cancel]')) { cancelEdit(); return; }
+        const b = e.target.closest('.ib-bub-act');
+        if (b) openActSheet(Number(b.dataset.mi));
+      });
+      msgsBox.addEventListener('keydown', e => {
+        if (e.target && e.target.id === 'inboxEditInput') {
+          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveEdit(); }
+          else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancelEdit(); }
+          return;
+        }
+        const b = e.target.closest ? e.target.closest('.ib-bub-act') : null;
+        if (b && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) { e.preventDefault(); openActSheet(Number(b.dataset.mi)); }
+      });
+      msgsBox.addEventListener('input', e => { if (e.target && e.target.id === 'inboxEditInput') updateEditSave(); });
+    }
+    /* long-press (and right-click for desktop) on the send button opens the schedule sheet; a short tap still sends */
+    if (sendBtn) {
+      let lpTimer = null, lpFired = false;
+      sendBtn.title = 'Hold to schedule';
+      sendBtn.setAttribute('aria-description', 'Hold to schedule');
+      sendBtn.setAttribute('aria-haspopup', 'dialog');
+      const clearLp = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+      sendBtn.addEventListener('pointerdown', e => {
+        if (typeof e.button === 'number' && e.button !== 0) return;
+        lpFired = false;
+        clearLp();
+        lpTimer = setTimeout(() => { lpTimer = null; lpFired = true; openSchedSheet(); }, 480);
+      });
+      sendBtn.addEventListener('pointerup', clearLp);
+      sendBtn.addEventListener('pointercancel', clearLp);
+      sendBtn.addEventListener('pointerleave', clearLp);
+      sendBtn.addEventListener('contextmenu', e => { e.preventDefault(); clearLp(); lpFired = false; openSchedSheet(); });
+      sendBtn.addEventListener('click', e => { if (lpFired) { lpFired = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    }
     $('#inboxList', iv).addEventListener('click', e => {
-      const pin = e.target.closest('.ib-pinbtn');
-      if (pin) { togglePin(pin.dataset.pin); return; }
       const row = e.target.closest('.ib-chat');
       if (row) openChat(row.dataset.cid);
     });
@@ -5806,20 +6515,31 @@
       const input = $('#inboxInput', iv);
       const text = input.value.trim();
       if (!text) { input.focus(); return; }
-      const now = new Date();
-      const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      currentChat.messages.push({ from: 'me', text, time: hhmm });
-      currentChat.time = 'Now';
+      postMessage(currentChat, text);
       input.value = '';
       renderThread();
       scheduleChatReplies(currentChat);
       input.focus();
     });
-    const newBtn = $('#inboxNewBtn', iv);
-    if (newBtn) newBtn.addEventListener('click', () => {
-      if (!threadPane.hidden) showInboxList();
-      setFilter('members');
-      phoneToast('Pick a member to start a chat');
+    if (fab) fab.addEventListener('click', openNewSheet);
+    if (newSearch) newSearch.addEventListener('input', filterPicker);
+    if (newSheet) newSheet.addEventListener('click', e => {
+      if (e.target.closest('[data-sheet-close]')) { closeNewSheet(true); return; }
+      const btn = e.target.closest('.ib-pick');
+      if (!btn) return;
+      const id = btn.dataset.pickId;
+      if (btn.dataset.pickNew === '1') {
+        if (!CHATS.some(c => c.id === id)) CHATS.unshift({ id, kind: 'member', name: btn.dataset.pickName, meta: btn.dataset.pickMeta, initials: btn.dataset.pickIni, unread: 0, time: 'Now', messages: [] });
+      }
+      if (pickerMode === 'forward') {
+        closeNewSheet(false);
+        forwardTo(id);
+        const inp = $('#inboxInput', iv);
+        if (inp) inp.focus({ preventScroll: true });
+        return;
+      }
+      closeNewSheet(false);
+      openChat(id);
     });
     renderInbox();
   }
@@ -5832,6 +6552,7 @@
     const YV_SAVED = new Set();
     const YV_HL = new Set();
     let yvKey = null, yvShareText = '', yvLastRef = null, yvCtx = null;
+    let yvLastList = [];
     const YV_API = 'https://api.youversion.com/v1';
     const YV_VERSION_ID = 3034; // Berean Standard Bible (BSB) — free license, the docs' example version
     const YV_NIV_ATTR = 'New International Version (NIV) · Copyright © Biblica, Inc.® Used by permission. All rights reserved worldwide.';
@@ -5898,6 +6619,19 @@
       const range = v1 ? (v2 && v2 !== v1 ? ':' + v1 + '-' + v2 : ':' + v1) : '';
       return { label: b[0] + ' ' + ch + range, usfm: b[1] + '.' + ch + (v1 ? '.' + v1 + (v2 && v2 !== v1 ? '-' + v2 : '') : ''), book: b[0], chapter: ch };
     };
+    const parseScriptureRefs = raw => {
+      const parts = String(raw || '').split(/[;\n]+/).map(x => x.trim()).filter(Boolean);
+      if (!parts.length) return { error: 'Type a reference like John 3:16.' };
+      const list = [];
+      for (let i = 0; i < parts.length; i++) {
+        const p = parseScriptureRef(parts[i]);
+        if (p.error) return { error: (parts.length > 1 ? '“' + parts[i] + '”: ' : '') + p.error };
+        if (list.some(x => x.usfm === p.usfm)) continue;
+        list.push(p);
+      }
+      if (list.length > 6) return { error: 'Open up to 6 passages at a time.' };
+      return { list };
+    };
     const setYvMsg = text => { const el = $('#yvOpenMsg'); if (!el) return; el.textContent = text || ''; el.hidden = !text; };
     const syncYvBookmark = () => {
       const b = $('#yvBookmark', yv);
@@ -5911,6 +6645,24 @@
       const t = $('#yvBarTitle', yv); if (t) t.textContent = label || 'Bible';
       const r = $('#yvRef', yv); if (r) r.textContent = label || '';
     };
+    let yvPreferred = 'NIV';
+    // The chosen Bible version lasts for this browser session (sessionStorage, cleared when the tab closes)
+    try {
+      const savedVer = sessionStorage.getItem('mavuno-bible-version');
+      if (savedVer === 'NIV' || savedVer === 'BSB' || savedVer === 'WEB') yvPreferred = savedVer;
+    } catch (e) {}
+    const setPreferredVersion = v => {
+      yvPreferred = v;
+      try { sessionStorage.setItem('mavuno-bible-version', v); } catch (e) {}
+    };
+    const setYvTag = v => {
+      const b = $('#yvOpenVer'); if (b) { b.textContent = v; b.setAttribute('aria-label', 'Bible version: ' + v); }
+      const m = $('#yvOpenVerMenu'); if (m) $$('.yv-open-ver-opt', m).forEach(o => {
+        const on = o.dataset.openver === v;
+        o.classList.toggle('on', on);
+        o.setAttribute('aria-selected', String(on));
+      });
+    };
     const renderYvLoading = label => {
       setBars(label || 'Opening…');
       $('#yvText', yv).innerHTML = '<div class="yv-loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
@@ -5918,31 +6670,65 @@
       const hint = $('#yvHint', yv); if (hint) hint.hidden = true;
       const note = $('#yvNote', yv); if (note) { note.hidden = true; note.textContent = ''; }
       const src = $('#yvSrc', yv); if (src) src.textContent = 'Loading passage…';
+      yvShareText = '';
+      const multi = !!(yvLastList && yvLastList.length > 1);
+      const p = $('#yvPrev', yv), nx = $('#yvNext', yv);
+      if (p) { p.hidden = multi; p.disabled = multi; }
+      if (nx) { nx.hidden = multi; nx.disabled = multi; }
       const sc = $('#yvScroll', yv); if (sc) sc.scrollTop = 0;
     };
     const renderYvError = (label, message) => {
       setBars(label || 'Bible');
       $('#yvText', yv).innerHTML = '<div class="yv-err"><p>' + escY(message) + '</p><button class="ov-btn rfl-inline-btn" type="button" id="yvRetry">Try again</button></div>';
+      const ver = $('#yvVer', yv); if (ver) ver.textContent = '';
       const hint = $('#yvHint', yv); if (hint) hint.hidden = true;
       const note = $('#yvNote', yv); if (note) { note.hidden = true; note.textContent = ''; }
       const src = $('#yvSrc', yv); if (src) src.textContent = '';
+      yvShareText = '';
+      const multi = !!(yvLastList && yvLastList.length > 1);
+      const p = $('#yvPrev', yv), nx = $('#yvNext', yv);
+      if (p) { p.hidden = multi; p.disabled = multi; }
+      if (nx) { nx.hidden = multi; nx.disabled = multi; }
       const retry = $('#yvRetry', yv);
-      if (retry) retry.addEventListener('click', () => { if (yvLastRef) openPassage(yvLastRef); });
+      if (retry) retry.addEventListener('click', () => { if (yvLastList && yvLastList.length) openPassages(yvLastList); else if (yvLastRef) openPassage(yvLastRef); });
     };
-    const renderYvPassage = item => {
-      setBars(item.label);
-      $('#yvText', yv).innerHTML = item.verses.map(v => {
-        const n = v.n ? String(v.n) : '';
-        const hl = n && yvKey && YV_HL.has(yvKey + ':' + n);
-        return '<p class="yv-v' + (hl ? ' is-hl' : '') + '"' + (n ? ' data-v="' + escY(n) + '"' : '') + ' tabindex="0">' +
-          (n ? '<sup class="yv-n">' + escY(n) + '</sup>' : '') + escY(v.text) + '</p>';
+    const yvVerseRef = (parsed, n) => {
+      const lab = (parsed && (parsed.label || parsed.usfm)) || '';
+      return /:\d/.test(lab) ? lab : (lab + ':' + n);
+    };
+    const renderYvItems = entries => {
+      const multi = entries.length > 1;
+      const labels = entries.map(e => e.item.label);
+      setBars(labels.join('; '));
+      $('#yvText', yv).innerHTML = entries.map(({ parsed, item }) => {
+        const body = item.verses.map(v => {
+          const n = v.n ? String(v.n) : '';
+          const usfm = parsed.usfm || '';
+          const base = usfm.split('.').slice(0, 2).join('.');
+          const key = (n && base) ? base + '.' + n : '';
+          const hl = !!key && YV_HL.has(key);
+          const ref = n ? yvVerseRef(parsed, n) : (parsed.label || item.label);
+          return '<p class="yv-v' + (hl ? ' is-hl' : '') + '"' + (n ? ' data-v="' + escY(n) + '" data-usfm="' + escY(usfm) + '" data-key="' + escY(key) + '" data-ref="' + escY(ref) + '" tabindex="0"' : '') + '>' +
+            (n ? '<sup class="yv-n">' + escY(n) + '</sup>' : '') + escY(v.text) + '</p>';
+        }).join('');
+        return '<div class="yv-part" data-usfm="' + escY(parsed.usfm || '') + '">' + (multi ? '<h3 class="yv-part-ref">' + escY(item.label) + '</h3>' : '') + body + '</div>';
       }).join('');
       const hint = $('#yvHint', yv); if (hint) hint.hidden = false;
-      const ver = $('#yvVer', yv); if (ver) ver.textContent = item.version;
-      const src = $('#yvSrc', yv); if (src) src.textContent = item.attribution || '';
-      const noteEl = $('#yvNote', yv); if (noteEl) { noteEl.textContent = item.note || ''; noteEl.hidden = !item.note; }
-      const openApp = $('#yvOpenApp', yv); if (openApp) openApp.href = item.openUrl || ('https://www.bible.com/bible/111/' + (yvKey || 'JHN.3.16') + '.NIV');
-      yvShareText = item.label + ' (' + item.version + ') — ' + item.verses.map(v => v.text).join(' ');
+      const versions = [...new Set(entries.map(e => e.item.version))];
+      const verText = versions.join(' + ');
+      const ver = $('#yvVer', yv); if (ver) { ver.textContent = verText; ver.setAttribute('aria-label', 'Bible version: ' + verText); }
+      const src = $('#yvSrc', yv);
+      if (src) {
+        const offAll = versions.length && versions.every(v => yvOffline && yvOffline.has(v));
+        src.textContent = [...new Set(entries.map(e => e.item.attribution).filter(Boolean))].join(' · ') + (offAll ? ' · Available offline' : '');
+      }
+      const notes = [...new Set(entries.map(e => e.item.note).filter(Boolean))].join(' ');
+      const noteEl = $('#yvNote', yv); if (noteEl) { noteEl.textContent = notes; noteEl.hidden = !notes; }
+      const openApp = $('#yvOpenApp', yv); if (openApp) openApp.href = entries[0].item.openUrl || ('https://www.bible.com/bible/111/' + (entries[0].parsed.usfm || 'JHN.3.16') + '.NIV');
+      yvShareText = entries.map(e => e.item.label + ' (' + e.item.version + ') — ' + e.item.verses.map(v => v.text).join(' ')).join('\n');
+      const prev = $('#yvPrev', yv), next = $('#yvNext', yv);
+      if (prev) { prev.hidden = multi; prev.disabled = multi; }
+      if (next) { next.hidden = multi; next.disabled = multi; }
       const sc = $('#yvScroll', yv); if (sc) sc.scrollTop = 0;
     };
     const yvFmt = (ver, meta) => (meta && (meta.copyright || meta.promotional_content)) ? String(meta.copyright || meta.promotional_content).trim() : ver;
@@ -5988,7 +6774,7 @@
         verses,
         version: 'WEB',
         attribution: (res.translation_name || 'World English Bible') + ' (WEB) · ' + (res.translation_note || 'Public Domain') + ' · via bible-api.com',
-        note: 'No YouVersion App Key configured — showing the World English Bible (public domain). Add a YVP App Key to read the BSB from YouVersion.',
+        note: '',
         openUrl: 'https://www.bible.com/bible/111/' + parsed.usfm + '.NIV'
       };
       YV_CACHE[ck] = item;
@@ -6005,43 +6791,118 @@
       verses: b.verses.map(v => ({ n: (String(v.usfm || '').match(/\.(\d+)$/) || [])[1] || v.num || '', text: v.content })),
       version: 'NIV', attribution: YV_NIV_ATTR, note: '', openUrl: b.url
     });
-    const openPassage = async parsed => {
+    let yvReq = 0;
+    const NO_KEY_NOTE = 'No YouVersion App Key configured — showing the World English Bible (public domain). Add a YVP App Key to read the BSB from YouVersion.';
+    const NIV_SAMPLE_NOTE = 'NIV is bundled for sample passages only — showing the World English Bible (public domain).';
+    const loadEntryItem = async (parsed, pref) => {
       const key = parsed.usfm;
-      const bundled = YV_PASSAGES[key];
-      yvKey = key;
-      yvLastRef = parsed;
-      setCtxFromParsed(parsed);
-      renderYvLoading(parsed.label);
+      if (pref === 'NIV') {
+        const b = YV_PASSAGES[key];
+        if (b) { await new Promise(r => setTimeout(r, 60)); return bundledItem(key, b); }
+        const item = await loadFromFallback(parsed);
+        return Object.assign({}, item, { note: NIV_SAMPLE_NOTE });
+      }
+      if (pref === 'BSB' && yvAppKey()) {
+        try {
+          return await loadFromYouVersion(parsed, key);
+        } catch (e) {
+          if (e && e.status === 404) { const x = new Error('not found'); x.kind = 'error'; x.status = 404; x.user = 'That passage isn’t available. Check the book, chapter and verse.'; throw x; }
+          if (e && e.status === 429) { const x = new Error('rate'); x.kind = 'error'; x.status = 429; x.user = 'Too many requests to YouVersion right now. Try again in a moment.'; throw x; }
+          let item = await loadFromFallback(parsed);
+          if (e && (e.status === 401 || e.status === 403)) item = Object.assign({}, item, { note: 'Your YouVersion App Key was rejected — showing the World English Bible (public domain).' });
+          return item;
+        }
+      }
+      let item = await loadFromFallback(parsed);
+      if (pref === 'BSB') item = Object.assign({}, item, { note: NO_KEY_NOTE });
+      return item;
+    };
+    const openPassages = async list => {
+      if (!list || !list.length) return true;
+      const pref = yvPreferred;
+      const token = ++yvReq;
+      const primary = list[0];
+      yvLastList = list.slice();
+      yvLastRef = primary;
+      yvKey = list.map(p => p.usfm).sort().join('+');
+      setCtxFromParsed(primary);
+      renderYvLoading(list.length > 1 ? list.map(p => p.label).join('; ') : primary.label);
       openOv('yv');
       syncYvBookmark();
-      if (bundled) {
-        await new Promise(r => setTimeout(r, 60));
-        if (yvKey !== key) return true;
-        renderYvPassage(bundledItem(key, bundled));
-        return true;
-      }
+      const still = () => token === yvReq;
       try {
-        let item;
-        try { item = await loadFromYouVersion(parsed, key); }
-        catch (e) {
-          if (e && e.noKey) item = await loadFromFallback(parsed);
-          else if (e && e.status === 404) { renderYvError(parsed.label, 'That passage isn’t available. Check the book, chapter and verse.'); return true; }
-          else if (e && e.status === 429) { renderYvError(parsed.label, 'Too many requests to YouVersion right now. Try again in a moment.'); return true; }
-          else if (e && (e.status === 401 || e.status === 403)) {
-            item = await loadFromFallback(parsed);
-            item = Object.assign({}, item, { note: 'Your YouVersion App Key was rejected — showing the World English Bible (public domain).' });
-          } else {
-            item = await loadFromFallback(parsed);
+        const entries = [];
+        for (const p of list) {
+          try {
+            entries.push({ parsed: p, item: await loadEntryItem(p, pref) });
+          } catch (e) {
+            if (!still()) return true;
+            renderYvError(p.label, (e && e.kind === 'error') ? e.user : 'Couldn’t load that passage. Check your connection and try again.');
+            return true;
           }
         }
-        if (yvKey !== key) return true;
-        renderYvPassage(item);
-        syncYvBookmark();
+        if (!still()) return true;
+        renderYvItems(entries);
       } catch (e) {
-        if (yvKey === key) renderYvError(parsed.label, 'Couldn’t load that passage. Check your connection and try again.');
+        if (!still()) return true;
+        renderYvError(primary.label, (e && e.kind === 'error') ? e.user : 'Couldn’t load that passage. Check your connection and try again.');
       }
       return true;
     };
+    const openPassage = parsed => openPassages([parsed]);
+    /* ----- Offline Bible: opt-in versions stored on the device (Android storage aware) ----- */
+    const YV_OFFLINE_SIZES = { NIV: 12, BSB: 14, WEB: 9 };
+    const YV_APP_MB = 8;
+    const YV_DEVICE_FREE_MB = 4198; // ~4.1 GB free on this device
+    const yvOffline = new Set();
+    try {
+      const rawOff = JSON.parse(sessionStorage.getItem('mavuno-offline-bibles') || '[]');
+      if (Array.isArray(rawOff)) rawOff.forEach(v => { if (YV_OFFLINE_SIZES[v]) yvOffline.add(v); });
+    } catch (e) {}
+    const saveYvOffline = () => { try { sessionStorage.setItem('mavuno-offline-bibles', JSON.stringify([...yvOffline])); } catch (e) {} };
+    const yvOfflineUsed = () => [...yvOffline].reduce((n, v) => n + (YV_OFFLINE_SIZES[v] || 0), 0);
+    /* Offline downloads live in the Open Bible version picker rows (#yvOpenVerMenu): idle → busy (≈700 ms) → on */
+    const yvDlBusy = new Set();
+    const YV_DL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg>';
+    const YV_DONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    const syncVerDownload = btn => {
+      if (!btn) return;
+      const v = btn.dataset.dlver, on = yvOffline.has(v), busy = yvDlBusy.has(v) && !on;
+      btn.classList.toggle('is-on', on);
+      btn.classList.toggle('is-busy', busy);
+      btn.disabled = busy;
+      btn.setAttribute('aria-pressed', String(on));
+      const label = busy ? 'Cancel download ' + v : on ? 'Remove ' + v + ' download' : 'Download ' + v + ' for offline use';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+      btn.innerHTML = on ? YV_DONE_SVG : YV_DL_SVG;
+    };
+    const renderVerDownloads = () => {
+      const m = $('#yvOpenVerMenu');
+      if (m) $$('.yv-open-ver-dl', m).forEach(syncVerDownload);
+    };
+    const toggleVerDownload = v => {
+      if (!YV_OFFLINE_SIZES[v] || yvDlBusy.has(v)) return;
+      if (yvOffline.has(v)) {
+        yvOffline.delete(v);
+        saveYvOffline();
+        renderVerDownloads();
+        phoneToast(v + ' download removed');
+        return;
+      }
+      if (yvOfflineUsed() + YV_OFFLINE_SIZES[v] > YV_DEVICE_FREE_MB) { phoneToast('Not enough space on this device'); return; }
+      yvDlBusy.add(v);
+      renderVerDownloads();
+      setTimeout(() => {
+        yvDlBusy.delete(v);
+        yvOffline.add(v);
+        saveYvOffline();
+        renderVerDownloads();
+        phoneToast(v + ' available offline · ' + YV_OFFLINE_SIZES[v] + ' MB');
+      }, 700);
+    };
+    renderVerDownloads();
+
     const openYv = key => {
       const p = YV_PASSAGES[key];
       openPassage({ usfm: key, label: p ? p.label : key });
@@ -6062,9 +6923,11 @@
     // Verse tap / Enter highlights a verse (stored per passage for the session)
     const yvTextEl = $('#yvText', yv);
     const toggleVerse = el => {
-      if (!el || !yvKey) return;
+      if (!el) return;
       const n = el.dataset.v || '';
-      const id = yvKey + ':' + n;
+      const usfm = el.dataset.usfm || '';
+      if (!n || !usfm) return;
+      const id = el.dataset.key || (usfm.split('.').slice(0, 2).join('.') + '.' + n);
       const on = !YV_HL.has(id);
       if (on) YV_HL.add(id); else YV_HL.delete(id);
       el.classList.toggle('is-hl', on);
@@ -6080,7 +6943,7 @@
     }
     // Chapter navigation (arrows on the reader edges, ← / → keys)
     const stepChapter = delta => {
-      if (!yvCtx) return;
+      if (!yvCtx || (yvLastList && yvLastList.length > 1)) return;
       let { bi, ch } = yvCtx;
       const book = BIBLE_BOOKS[bi];
       ch += delta;
@@ -6096,26 +6959,36 @@
     const verBtn = $('#yvVer', yv), verMenu = $('#yvVerMenu', yv);
     const closeVerMenu = () => { if (verMenu) verMenu.hidden = true; if (verBtn) verBtn.setAttribute('aria-expanded', 'false'); };
     const renderVersion = async version => {
-      if (!yvLastRef) return;
-      const parsed = yvLastRef, key = parsed.usfm;
-      if (version === 'NIV') {
-        const b = YV_PASSAGES[key];
-        if (!b) { phoneToast('NIV is only bundled for the sample passages'); return; }
-        renderYvLoading(parsed.label);
-        renderYvPassage(bundledItem(key, b));
-        return;
-      }
-      renderYvLoading(parsed.label);
+      const list = (yvLastList && yvLastList.length) ? yvLastList : (yvLastRef ? [yvLastRef] : []);
+      if (!list.length) return;
+      if (version === 'NIV' && !list.every(p => YV_PASSAGES[p.usfm])) { phoneToast('NIV is only bundled for the sample passages'); return; }
+      const token = ++yvReq;
+      const still = () => token === yvReq;
+      setPreferredVersion(version);
+      renderYvLoading(list.map(p => p.label).join('; '));
       try {
-        const item = version === 'BSB' ? await loadFromYouVersion(parsed, key) : await loadFromFallback(parsed);
-        if (yvKey === key) renderYvPassage(item);
+        const entries = [];
+        if (version === 'NIV') {
+          for (const p of list) entries.push({ parsed: p, item: bundledItem(p.usfm, YV_PASSAGES[p.usfm]) });
+        } else if (version === 'BSB' && !yvAppKey()) {
+          phoneToast('Add a YouVersion App Key to read the BSB');
+          for (const p of list) entries.push({ parsed: p, item: Object.assign({}, await loadFromFallback(p), { note: NO_KEY_NOTE }) });
+        } else {
+          for (const p of list) {
+            try {
+              entries.push({ parsed: p, item: await loadEntryItem(p, version) });
+            } catch (e) {
+              if (e && e.kind === 'error') { if (still()) renderYvError(p.label, e.user); return; }
+              if (e && e.status === 404) { if (still()) renderYvError(p.label, 'That passage isn’t available in this version.'); return; }
+              if (e && e.status === 429) { if (still()) renderYvError(p.label, 'Too many requests to YouVersion right now. Try again in a moment.'); return; }
+              throw e;
+            }
+          }
+        }
+        if (!still()) return;
+        renderYvItems(entries);
       } catch (e) {
-        if (yvKey !== key) return;
-        if (e && e.noKey) { phoneToast('Add a YouVersion App Key to read the BSB'); renderVersion('WEB'); return; }
-        if (e && e.status === 404) { renderYvError(parsed.label, 'That passage isn’t available in this version.'); return; }
-        if (e && e.status === 429) { renderYvError(parsed.label, 'Too many requests to YouVersion right now. Try again in a moment.'); return; }
-        if (e && (e.status === 401 || e.status === 403)) { phoneToast('Your YouVersion App Key was rejected'); renderVersion('WEB'); return; }
-        renderYvError(parsed.label, 'Couldn’t load that passage. Check your connection and try again.');
+        if (still()) renderYvError(list[0].label, 'Couldn’t load that passage. Check your connection and try again.');
       }
     };
     if (verBtn && verMenu) {
@@ -6125,12 +6998,13 @@
         verMenu.hidden = !open;
         verBtn.setAttribute('aria-expanded', String(open));
         if (open) {
-          const cur = verBtn.textContent.trim();
-          const hasBundled = !!(yvLastRef && YV_PASSAGES[yvLastRef.usfm]);
+          const cur = yvPreferred;
+          const hasBundled = !!(yvLastList && yvLastList.length && yvLastList.every(p => YV_PASSAGES[p.usfm]));
           $$('.yv-ver-opt', verMenu).forEach(o => {
             const v = o.dataset.yvver;
             o.classList.toggle('on', v === cur);
             o.classList.toggle('is-off', v === 'NIV' && !hasBundled);
+            o.classList.toggle('is-offline', yvOffline.has(v));
             o.setAttribute('aria-selected', String(v === cur));
           });
         }
@@ -6164,6 +7038,7 @@
     if (yvListen) yvListen.addEventListener('click', () => phoneToast('Audio is in the Bible app'));
     document.addEventListener('keydown', e => {
       if (ovs.yv.hidden) return;
+      if (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable],#yvDevSheet')) return;
       if (e.key === 'ArrowLeft') stepChapter(-1);
       else if (e.key === 'ArrowRight') stepChapter(1);
     });
@@ -6197,11 +7072,51 @@
     };
     const bpRead = $('#bpRead');
     if (bpRead) bpRead.addEventListener('click', () => openYv('1JN.3'));
+    // Bible version picker on the Open Bible card (NIV bundled / BSB via YouVersion API / WEB fallback)
+    const openVerBtn = $('#yvOpenVer'), openVerMenu = $('#yvOpenVerMenu');
+    const closeOpenVerMenu = () => { if (openVerMenu) openVerMenu.hidden = true; if (openVerBtn) openVerBtn.setAttribute('aria-expanded', 'false'); };
+    setYvTag(yvPreferred);
+    if (openVerBtn && openVerMenu) {
+      openVerBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = openVerMenu.hidden;
+        openVerMenu.hidden = !open;
+        openVerBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          const active = openVerBtn.textContent.trim();
+          $$('.yv-open-ver-opt', openVerMenu).forEach(o => {
+            const on = o.dataset.openver === active;
+            o.classList.toggle('on', on);
+            o.setAttribute('aria-selected', String(on));
+          });
+          renderVerDownloads();
+        }
+      });
+      openVerMenu.addEventListener('click', e => {
+        const dl = e.target.closest('[data-dlver]');
+        if (dl) { e.stopPropagation(); toggleVerDownload(dl.dataset.dlver); return; }
+        const o = e.target.closest('[data-openver]');
+        if (!o) return;
+        yvPreferred = o.dataset.openver;
+        setPreferredVersion(yvPreferred);
+        setYvTag(yvPreferred);
+        closeOpenVerMenu();
+        phoneToast('Bible version: ' + yvPreferred);
+      });
+      document.addEventListener('click', e => {
+        if (openVerMenu && !openVerMenu.hidden && !e.target.closest('#yvOpenVerMenu') && !e.target.closest('#yvOpenVer')) closeOpenVerMenu();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        if (verMenu && !verMenu.hidden) { closeVerMenu(); if (verBtn) verBtn.focus(); e.stopImmediatePropagation(); return; }
+        if (!openVerMenu.hidden) { closeOpenVerMenu(); openVerBtn.focus(); e.stopImmediatePropagation(); }
+      }, true);
+    }
     const runOpenBible = raw => {
-      const parsed = parseScriptureRef(raw);
-      if (parsed.error) { setYvMsg(parsed.error); return; }
+      const res = parseScriptureRefs(raw);
+      if (res.error) { setYvMsg(res.error); return; }
       setYvMsg('');
-      openPassage(parsed);
+      openPassages(res.list);
     };
     if (openForm) openForm.addEventListener('submit', e => { e.preventDefault(); runOpenBible(openRef ? openRef.value : ''); });
     if (booksEl) {
@@ -6221,6 +7136,171 @@
         renderBooks();
       }));
     }
+
+    /* ----- Highlighted scripture → devotional → Prayer / group (tight tie-in) ----- */
+    const MY_DEVOTIONS = [];
+    let yvPendingVerse = null;
+    const myDevoCard = $('#yvMyDevo'), myDevoList = $('#yvMyDevoList');
+    const devSheet = $('#yvDevSheet'), devScrim = $('#yvDevScrim');
+    const closeDevSheet = () => { if (devSheet) devSheet.hidden = true; if (devScrim) devScrim.hidden = true; };
+    const compactNums = arr => {
+      const out = [];
+      let i = 0;
+      while (i < arr.length) {
+        let j = i;
+        while (j + 1 < arr.length && arr[j + 1] === arr[j] + 1) j++;
+        out.push(i === j ? String(arr[i]) : arr[i] + '-' + arr[j]);
+        i = j + 1;
+      }
+      return out.join(',');
+    };
+    const openDevSheet = item => {
+      if (!devSheet) return;
+      let ref = '', verse = '', note = '', existingId = null;
+      if (item) {
+        ref = item.ref; verse = item.verse; note = item.note || ''; existingId = item.id;
+      } else {
+        const hl = $$('#yvText .yv-v.is-hl', yv);
+        const all = $$('#yvText .yv-v', yv);
+        const chosen = hl.length ? hl : (all.length === 1 ? all : []);
+        if (!chosen.length) { phoneToast('Highlight a verse first'); return; }
+        verse = chosen.map(v => v.textContent.replace(/^\s*\d+\s*/, '').trim()).join(' ');
+        // Reference comes from the highlighted verses only, grouped per passage part (single verse, range or multi-passage view)
+        const parts = [];
+        chosen.forEach(v => {
+          const partEl = v.closest('.yv-part');
+          const head = partEl && partEl.querySelector('.yv-part-ref');
+          const raw = (head ? head.textContent : ($('#yvRef', yv).textContent || '')).trim();
+          const base = raw.replace(/:\s*\d+(?:\s*-\s*\d+)?(?:\s*,\s*\d+(?:\s*-\s*\d+)?)*\s*$/, '');
+          let grp = parts.find(x => x.base === base);
+          if (!grp) { grp = { base, raw, nums: [] }; parts.push(grp); }
+          const n = parseInt(v.dataset.v || '', 10);
+          if (!isNaN(n)) grp.nums.push(n);
+        });
+        ref = parts.map(g => {
+          const nums = [...new Set(g.nums)].sort((a, b) => a - b);
+          return nums.length ? g.base + ':' + compactNums(nums) : g.raw;
+        }).filter(Boolean).join('; ');
+      }
+      yvPendingVerse = { ref, verse, id: existingId };
+      $('#yvDevRef').textContent = ref;
+      $('#yvDevVerse').textContent = verse;
+      const ta = $('#yvDevText');
+      ta.value = note || '';
+      if (devScrim) devScrim.hidden = false;
+      devSheet.hidden = false;
+      setTimeout(() => { try { ta.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    };
+    const prayerTextFor = (ref, verse, note) => {
+      const quoted = '“' + String(verse || '').trim() + '” — ' + ref;
+      return note ? quoted + '\n\n' + note : quoted;
+    };
+    const sendToPrayer = (ref, verse, note) => {
+      closeDevSheet();
+      closeVerMenu();
+      openOv('reflection');
+      reflectionSetTab('prayer');
+      setTimeout(() => {
+        const reqKind = $('[data-prkind="request"]');
+        if (reqKind && !reqKind.classList.contains('on')) reqKind.click();
+        const body = $('#prBody');
+        if (body) {
+          body.value = prayerTextFor(ref, verse, note);
+          body.dispatchEvent(new Event('input', { bubbles: true }));
+          body.focus({ preventScroll: true });
+        }
+        phoneToast('Added to your prayer');
+      }, 140);
+    };
+    const shareDevotion = (item, group) => {
+      if (!item || !group) return false;
+      const text = 'Devotional · ' + item.ref + ' — ' + item.verse + (item.note ? ' — ' + item.note : '');
+      if (typeof shareDevotionalWithGroup !== 'function' || !shareDevotionalWithGroup(group, text)) {
+        phoneToast('Couldn’t share with that group');
+        return false;
+      }
+      item.shared = group;
+      renderMyDevotions();
+      phoneToast('Shared with ' + group);
+      return true;
+    };
+    const renderMyDevotions = () => {
+      if (!myDevoCard || !myDevoList) return;
+      myDevoCard.hidden = !MY_DEVOTIONS.length;
+      myDevoList.innerHTML = MY_DEVOTIONS.map(d =>
+        '<div class="yv-devo" data-devo="' + d.id + '" title="Double-click to edit">' +
+          '<div class="yv-devo-meta"><b>' + escY(d.ref) + '</b><small>' + escY(d.date) + (d.shared ? ' · Shared with ' + escY(d.shared) : '') + '</small></div>' +
+          '<div class="yv-devo-actions"><button type="button" data-devo-share="' + d.id + '">Share</button><button type="button" data-devo-pray="' + d.id + '">Pray</button></div>' +
+        '</div>'
+      ).join('');
+    };
+    renderMyDevotions();
+    if (myDevoList) {
+      myDevoList.addEventListener('click', e => {
+        const btn = e.target.closest('[data-devo-share],[data-devo-pray]');
+        if (!btn) return;
+        const id = btn.dataset.devoShare || btn.dataset.devoPray;
+        const item = MY_DEVOTIONS.find(d => d.id === id);
+        if (!item) return;
+        if (btn.dataset.devoShare) {
+          const sel = $('#yvDevoGroup');
+          shareDevotion(item, sel ? sel.value : 'New Genesis');
+          return;
+        }
+        sendToPrayer(item.ref, item.verse, item.note);
+      });
+      myDevoList.addEventListener('dblclick', e => {
+        if (e.target.closest('button,select')) return;
+        const row = e.target.closest('.yv-devo');
+        const item = row && MY_DEVOTIONS.find(d => d.id === row.dataset.devo);
+        if (item) openDevSheet(item);
+      });
+    }
+    const devBtn = $('#yvDevotional', yv);
+    if (devBtn) devBtn.addEventListener('click', () => openDevSheet());
+    if (devScrim) devScrim.addEventListener('click', closeDevSheet);
+    const devCloseBtn = $('#yvDevClose');
+    if (devCloseBtn) devCloseBtn.addEventListener('click', closeDevSheet);
+    const devSaveBtn = $('#yvDevSave');
+    if (devSaveBtn) devSaveBtn.addEventListener('click', () => {
+      if (!yvPendingVerse) return;
+      const ref = $('#yvDevRef').textContent, verse = $('#yvDevVerse').textContent;
+      const note = ($('#yvDevText').value || '').trim();
+      const existing = yvPendingVerse.id && MY_DEVOTIONS.find(d => d.id === yvPendingVerse.id);
+      if (existing) existing.note = note;
+      else MY_DEVOTIONS.unshift({ id: 'd' + Date.now(), ref, verse, note, date: 'Today', shared: '' });
+      renderMyDevotions();
+      closeDevSheet();
+      phoneToast(existing ? 'Devotional updated' : 'Saved as devotional');
+    });
+    const devPrayBtn = $('#yvDevPray');
+    if (devPrayBtn) devPrayBtn.addEventListener('click', () => {
+      if (!yvPendingVerse) return;
+      sendToPrayer($('#yvDevRef').textContent, $('#yvDevVerse').textContent, ($('#yvDevText').value || '').trim());
+    });
+    const devShareBtn = $('#yvDevShare');
+    if (devShareBtn) devShareBtn.addEventListener('click', () => {
+      if (!yvPendingVerse) return;
+      const group = $('#yvDevGroup').value || 'New Genesis';
+      const ref = $('#yvDevRef').textContent, verse = $('#yvDevVerse').textContent;
+      const note = ($('#yvDevText').value || '').trim();
+      let saved = yvPendingVerse.id && MY_DEVOTIONS.find(d => d.id === yvPendingVerse.id);
+      if (!saved) {
+        saved = { id: 'd' + Date.now(), ref, verse, note, date: 'Today', shared: '' };
+        MY_DEVOTIONS.unshift(saved);
+      } else {
+        saved.note = note;
+      }
+      closeDevSheet();
+      shareDevotion(saved, group);
+    });
+    // Closing the reader (back / × / Esc) dismisses the sheet too
+    document.addEventListener('click', e => {
+      if (e.target.closest('#yvBack') || e.target.closest('#yvOv [data-ov-close]')) closeDevSheet();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && devSheet && !devSheet.hidden) closeDevSheet();
+    }, true);
   }
 
   /* ----- guided tours for Connect and Give ----- */
