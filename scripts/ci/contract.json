@@ -1,0 +1,63 @@
+{
+  "$comment": "Maintained contract for scripts/ci/validate.mjs and scripts/ci/smoke.mjs. When an intentional change adds or retires an id/class in homepage-concept.html, update REQUIRED / FORBIDDEN here in the same commit.",
+  "required": [
+    "#inboxOv",
+    "#inboxRows",
+    "#inboxFab",
+    "#inboxCompose",
+    "#inboxInput",
+    "#inboxThread",
+    "#inboxMsgs",
+    "#inboxActSheet",
+    "#inboxNewSheet",
+    "#reflectionOv",
+    "#yvOpenForm",
+    "#yvOpenVer",
+    "#yvOpenVerMenu",
+    "#groupOv",
+    "#grpFeed",
+    "#grpCompose",
+    "#grpInput",
+    "#notifOv",
+    "#giveOv",
+    "#connectOv",
+    "#menuOv",
+    "#profileOv",
+    "#devotionReader",
+    "#bnavInboxBadge",
+    ".rfl-tabs",
+    ".rfl-tab",
+    ".ib-chat",
+    ".ib-gtype",
+    ".ib-fab",
+    ".ov-top",
+    ".bnav .btab"
+  ],
+  "forbidden": [
+    "inboxFilters",
+    "ibCountAll",
+    "hero-stars",
+    "heroStars",
+    "heroTwinkle",
+    "yvOfflineClear",
+    "renderYvOffline",
+    "ib-pinbtn",
+    "grp-cover",
+    "grpFloat"
+  ],
+  "storageKeyExpansions": {
+    "mavuno-tour-": ["connect", "give"]
+  },
+  "storageAllowlist": [
+    "mavuno-yvp-key"
+  ],
+  "hygiene": {
+    "allow": [
+      "github.com/seanwambua"
+    ]
+  },
+  "smoke": {
+    "ignoreConsole": [],
+    "markerId": "inboxFab"
+  }
+}

@@ -1,0 +1,47 @@
+name: Pages check
+
+# Runs after a successful CI run on main (or manually) and checks that the
+# published GitHub Pages copy of the demo still serves the current app.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-check
+  cancel-in-progress: true
+
+jobs:
+  published-page:
+    name: Published page has the app marker
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the published homepage-concept.html and check the marker
+        env:
+          PAGE_URL: https://seanwambua.github.io/mavuno-homepage-mock/homepage-concept.html
+          MARKER: 'id="inboxFab"'
+        run: |
+          set -euo pipefail
+          url="${PAGE_URL}?cb=$(date +%s)"
+          code=$(curl -sS -L -o published.html -w '%{http_code}' --retry 3 --retry-delay 5 --max-time 30 "$url" || true)
+          echo "GET $url -> HTTP ${code}"
+          if [ "$code" = "404" ]; then
+            echo "::notice::GitHub Pages site is not published yet (404) — skipping the marker check."
+            exit 0
+          fi
+          if [ "$code" != "200" ]; then
+            echo "::error::Published page returned HTTP ${code} instead of 200."
+            exit 1
+          fi
+          if ! grep -qF "$MARKER" published.html; then
+            echo "::error::Published homepage-concept.html does not contain ${MARKER} — the Pages deploy looks stale or broken."
+            exit 1
+          fi
+          echo "Published page contains ${MARKER}."
