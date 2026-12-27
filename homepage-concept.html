@@ -1468,151 +1468,157 @@
   @keyframes typingDot { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-3px); opacity: .9; } }
 
   /* ---------- Immersive group page (Connect → group) ---------- */
-  .grp-ov { background: var(--paper); }
-  .grp-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+  .grp-ov { background: var(--paper); padding-bottom: 66px; }
+  /* header row: back chevron + group monogram + name/meta + more (Inbox thread pattern) */
+  .grp-hav { width: 34px; height: 34px; border-radius: 12px; font-size: 11px; }
+  .grp-who { flex: 1; min-width: 0; }
+  .grp-titleline { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .grp-titleline .ov-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grp-titleline .ib-gtype { margin-left: 0; flex: none; }
+  .grp-sub { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 1px; }
+  .grp-sub small { min-width: 0; font-size: 9.5px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grp-you { flex: none; font-size: 7.5px; font-weight: 800; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); background: rgba(240,78,35,.12); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+  .phone.dark .grp-you { background: rgba(240,78,35,.2); color: #FFB79A; }
+  .grp-more { flex: none; }
+  .grp-more svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+  /* segmented tabs reuse .rfl-tabs / .rfl-tab, four columns */
+  .rfl-tabs.grp-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* body: only the panel scroller moves; the composer stays pinned above the bottom nav */
+  .grp-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 20px; }
+  .grp-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
   .grp-scroll::-webkit-scrollbar { display: none; }
-  .grp-cover { position: relative; flex: none; padding: 10px 16px 22px; color: #fff; background: linear-gradient(160deg, #F7764B 0%, #D8360F 58%, #A62308 100%); overflow: hidden; border-radius: 0 0 28px 28px; box-shadow: 0 14px 30px -18px rgba(0,0,0,.65); }
-  .grp-cover::before { content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.32), rgba(255,255,255,0) 64%); top: -140px; right: -90px; pointer-events: none; animation: grpFloat 9s ease-in-out infinite alternate; }
-  .grp-cover::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(255,215,106,.36), rgba(255,215,106,0) 70%); bottom: -100px; left: -60px; pointer-events: none; animation: grpFloat 12s ease-in-out infinite alternate-reverse; }
-  @keyframes grpFloat { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-14px, 12px, 0) scale(1.08); } }
-  .grp-cover-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -6px 10px; }
-  .grp-back, .grp-more { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; display: grid; place-items: center; font-size: 22px; line-height: 1; padding: 0; backdrop-filter: blur(6px); }
-  .grp-more { font-size: 17px; letter-spacing: 1px; }
-  .grp-back:hover, .grp-more:hover { background: rgba(255,255,255,.28); }
-  .grp-avatar { position: relative; z-index: 1; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.45); color: #fff; font-size: 19px; font-weight: 800; letter-spacing: -.02em; backdrop-filter: blur(4px); animation: grpRise .45s cubic-bezier(.2,.7,.2,1) both; }
-  .grp-kicker { position: relative; z-index: 1; margin-top: 12px; font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.78); animation: grpRise .45s .05s cubic-bezier(.2,.7,.2,1) both; }
-  .grp-name { position: relative; z-index: 1; margin: 3px 0 0; font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; animation: grpRise .45s .08s cubic-bezier(.2,.7,.2,1) both; }
-  .grp-meta { position: relative; z-index: 1; margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: rgba(255,255,255,.85); animation: grpRise .45s .12s cubic-bezier(.2,.7,.2,1) both; }
-  .grp-you { position: relative; z-index: 1; display: inline-block; margin-top: 9px; background: rgba(255,255,255,.94); color: #A62308; border-radius: 999px; padding: 5px 10px; font-size: 9px; font-weight: 800; letter-spacing: .02em; animation: grpRise .45s .15s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes grpRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .grp-tabs { position: sticky; top: 0; z-index: 4; display: flex; gap: 16px; padding: 2px 14px 0; background: rgba(250,247,244,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; flex: none; }
-  .grp-tabs::-webkit-scrollbar { display: none; }
-  .phone.dark .grp-tabs { background: rgba(18,16,15,.94); }
-  .grp-body { flex: 1; display: flex; flex-direction: column; }
-  .grp-panel { padding: 12px 14px 110px; display: flex; flex-direction: column; gap: 10px; }
-  .grp-notice { position: relative; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--orange); border-radius: 14px; padding: 11px 12px; }
-  .phone.dark .grp-notice { background: #1B1816; }
-  .grp-notice-h { display: flex; align-items: center; gap: 6px; font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
-  .grp-notice-h svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-panel { padding: 8px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .grp-notice { padding: 11px 12px; }
+  .grp-notice-h { display: flex; align-items: center; gap: 6px; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .grp-notice-h svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .grp-notice p { margin: 5px 0 0; font-size: 11px; line-height: 1.5; font-weight: 500; }
   .grp-notice small { display: block; margin-top: 5px; font-size: 9px; color: var(--muted); }
-  .grp-feed { display: flex; flex-direction: column; gap: 9px; }
-  .grp-msg { display: flex; align-items: flex-end; gap: 7px; max-width: 88%; animation: grpRise .3s cubic-bezier(.2,.7,.2,1) both; }
-  .grp-msg-av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #2563EB; color: #fff; font-size: 8.5px; font-weight: 800; }
-  .grp-msg-body { min-width: 0; }
-  .grp-msg-body b { display: block; font-size: 8.5px; font-weight: 700; color: var(--muted); margin: 0 0 2px 6px; }
-  .grp-bub { background: #fff; border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 8px 10px; font-size: 11px; line-height: 1.45; }
-  .phone.dark .grp-bub { background: #1B1816; }
-  .grp-msg.is-me { align-self: flex-end; flex-direction: row-reverse; }
-  .grp-msg.is-me .grp-msg-body b { text-align: right; margin: 0 6px 2px 0; }
-  .grp-msg.is-me .grp-bub { background: var(--orange); border-color: var(--orange); color: #fff; border-radius: 14px 14px 4px 14px; }
-  .grp-msg.is-me .grp-msg-av { display: none; }
-  .grp-msg.grp-msg-del .grp-bub { background: rgba(27,22,20,.05); border-color: transparent; color: var(--muted); font-style: italic; }
-  .phone.dark .grp-msg.grp-msg-del .grp-bub { background: rgba(255,255,255,.07); }
-  .grp-compose { position: sticky; bottom: 66px; display: flex; align-items: center; gap: 8px; margin: 4px -14px -110px; padding: 9px 14px 12px; background: linear-gradient(180deg, rgba(250,247,244,0), var(--paper) 26%); border-top: 1px solid var(--line); }
-  .phone.dark .grp-compose { background: linear-gradient(180deg, rgba(18,16,15,0), var(--paper) 26%); }
-  .grp-compose .ov-input { flex: 1; border-radius: 999px; min-height: 38px; padding: 8px 13px; background: #fff; }
-  .phone.dark .grp-compose .ov-input { background: #1B1816; }
-  .grp-member { display: flex; align-items: center; gap: 9px; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+  .grp-wall-h { margin: 4px 2px 0; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  /* wall feed: Inbox thread bubbles + quiet reaction pills */
+  .grp-feed { display: flex; flex-direction: column; gap: 6px; }
+  .grp-feed .ib-msg.is-me .ib-time { margin-right: 2px; }
+  .grp-feed .ib-msg.is-me .grp-reacts { margin-right: 0; }
+  .grp-reacts { display: flex; align-items: center; gap: 5px; margin: 4px 0 0 2px; flex-wrap: wrap; }
+  .ib-msg.is-me .grp-reacts { justify-content: flex-end; margin-right: 2px; }
+  .grp-reacts button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(27,22,20,.06); color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 4px 8px; line-height: 1; }
+  .phone.dark .grp-reacts button { background: rgba(255,255,255,.09); }
+  .grp-reacts button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-reacts button.on { background: rgba(240,78,35,.14); color: var(--orange); }
+  .phone.dark .grp-reacts button.on { background: rgba(240,78,35,.2); color: #FFB79A; }
+  .grp-reacts button.reply { background: transparent; color: var(--orange); padding-left: 4px; }
+  .phone.dark .grp-reacts button.reply { background: transparent; color: #FFB79A; }
+  /* engagement (RSVP + question of the week) folded into one quiet card */
+  .grp-engage { display: flex; flex-direction: column; gap: 10px; padding: 11px 12px; }
+  .grp-engage-top { display: flex; align-items: center; gap: 8px; }
+  .grp-engage-when { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 9.5px; font-weight: 700; line-height: 1.35; color: var(--ink); white-space: nowrap; }
+  .grp-engage-when svg { width: 13px; height: 13px; flex: none; fill: none; stroke: var(--orange); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-rsvp { display: flex; gap: 6px; flex: none; margin-left: auto; }
+  .grp-rsvp button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 9px; font-weight: 700; padding: 6px 8px; line-height: 1; white-space: nowrap; }
+  .phone.dark .grp-rsvp button { background: rgba(255,255,255,.09); }
+  .grp-rsvp button small { font-size: 8.5px; font-weight: 700; color: var(--muted); }
+  .grp-rsvp button.on { background: rgba(240,78,35,.14); color: var(--orange); }
+  .phone.dark .grp-rsvp button.on { background: rgba(240,78,35,.2); color: #FFB79A; }
+  .grp-rsvp button.on small { color: inherit; }
+  .grp-q { border-top: 1px solid var(--line); padding-top: 10px; }
+  .grp-q p { margin: 4px 0 8px; font-size: 11.5px; font-weight: 700; line-height: 1.4; }
+  .grp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .grp-qchip { text-align: left; line-height: 1.3; padding: 7px 10px; }
+  .phone.dark .grp-qchip.on { background: rgba(240,78,35,.2); color: #FFB79A; }
+  /* members */
+  .grp-members { padding: 2px 12px; }
+  .grp-member { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
   .grp-member:last-child { border-bottom: 0; }
-  .grp-member-av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; font-size: 10.5px; font-weight: 800; }
+  .grp-member .ib-av { width: 34px; height: 34px; font-size: 10.5px; }
   .grp-member-who { min-width: 0; flex: 1; }
   .grp-member-who b { display: block; font-size: 11.5px; font-weight: 700; }
   .grp-member-who small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 1px; }
-  .grp-role { font-size: 8px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 3px 6px; color: var(--muted); flex: none; }
-  .grp-role.lead { border-color: rgba(240,78,35,.5); color: var(--orange); }
-  .grp-enc { border: 1.5px solid rgba(240,78,35,.5); background: transparent; color: var(--orange); border-radius: 999px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 6px 9px; flex: none; }
-  .grp-enc:hover { background: rgba(240,78,35,.08); }
-  .grp-prayer { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; }
-  .phone.dark .grp-prayer { background: #1B1816; }
+  .grp-role { flex: none; font-size: 8px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 0; background: rgba(27,22,20,.06); border-radius: 999px; padding: 3px 7px; color: var(--muted); }
+  .phone.dark .grp-role { background: rgba(255,255,255,.09); }
+  .grp-role.lead { background: rgba(240,78,35,.12); color: var(--orange); }
+  .phone.dark .grp-role.lead { background: rgba(240,78,35,.2); color: #FFB79A; }
+  .grp-enc { border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 7px 10px; flex: none; }
+  .phone.dark .grp-enc { background: rgba(255,255,255,.09); }
+  .grp-enc:hover { background: rgba(240,78,35,.12); color: var(--orange); }
+  .phone.dark .grp-enc:hover { background: rgba(240,78,35,.2); color: #FFB79A; }
+  /* prayer wall */
+  .grp-prayers { display: flex; flex-direction: column; gap: 10px; }
+  .grp-prayer { padding: 11px 12px; }
   .grp-prayer p { margin: 0; font-size: 11px; line-height: 1.5; }
   .grp-prayer-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; }
   .grp-prayer-foot small { font-size: 9px; color: var(--muted); }
-  .grp-pray-btn { border: 1.5px solid rgba(240,78,35,.5); background: transparent; color: var(--orange); border-radius: 999px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px; }
+  .grp-pray-btn { border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px; }
+  .phone.dark .grp-pray-btn { background: rgba(255,255,255,.09); }
   .grp-pray-btn svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-pray-btn.on { background: var(--orange); border-color: var(--orange); color: #fff; }
-  .grp-next { display: flex; gap: 11px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
-  .phone.dark .grp-next { background: #1B1816; }
-  .grp-date { width: 46px; height: 50px; border-radius: 12px; background: linear-gradient(160deg, #F7764B, #D8360F); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; }
+  .grp-pray-btn.on { background: var(--orange); color: #fff; }
+  .phone.dark .grp-pray-btn.on { background: var(--orange); color: #fff; }
+  /* calendar */
+  .grp-next { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; font-family: inherit; color: var(--ink); }
+  .grp-next:hover { background: rgba(240,78,35,.04); }
+  .phone.dark .grp-next:hover { background: #211D1B; }
+  .grp-date { width: 44px; height: 48px; flex: none; border-radius: 12px; background: rgba(240,78,35,.12); color: var(--orange); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .phone.dark .grp-date { background: rgba(240,78,35,.2); color: #FFB79A; }
   .grp-date b { font-size: 17px; font-weight: 800; line-height: 1; }
-  .grp-date span { font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; opacity: .9; }
+  .grp-date span { font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
   .grp-next-who { min-width: 0; flex: 1; }
   .grp-next-who b { display: block; font-size: 12px; font-weight: 700; }
   .grp-next-who small { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-  .grp-agenda { display: flex; flex-direction: column; }
+  .grp-next-add { flex: none; font-size: 9.5px; font-weight: 700; color: var(--orange); }
+  .phone.dark .grp-next-add { color: #FFB79A; }
+  .grp-agenda { display: flex; flex-direction: column; margin-top: 2px; }
   .grp-agenda-row { display: flex; align-items: center; gap: 10px; padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 11px; }
-  .grp-agenda-row:last-child { border-bottom: 0; }
+  .grp-agenda-row:last-child { border-bottom: 0; padding-bottom: 2px; }
   .grp-agenda-row time { font-size: 9px; font-weight: 700; color: var(--orange); width: 52px; flex: none; }
+  .phone.dark .grp-agenda-row time { color: #FFB79A; }
   .grp-agenda-row span { flex: 1; font-weight: 500; }
   .grp-agenda-row small { font-size: 9px; color: var(--muted); }
-  .grp-engage { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-  .phone.dark .grp-engage { background: #1B1816; }
-  .grp-engage-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .grp-engage-when { display: inline-flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 700; color: var(--muted); }
-  .grp-engage-when svg { width: 12px; height: 12px; fill: none; stroke: var(--orange); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .grp-rsvp { display: flex; gap: 6px; flex: none; margin-left: auto; }
-  .grp-rsvp button { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 9px; font-weight: 700; padding: 6px 9px; line-height: 1; }
-  .grp-rsvp button small { font-size: 8.5px; font-weight: 700; color: var(--muted); }
-  .grp-rsvp button.on { border-color: var(--orange); background: rgba(240,78,35,.1); color: var(--orange); }
-  .grp-rsvp button.on small { color: var(--orange); }
-  .grp-q { border-top: 1px solid var(--line); padding-top: 10px; }
-  .grp-q-h { font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
-  .grp-q p { margin: 4px 0 8px; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
-  .grp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .grp-qchip { border: 1px solid rgba(240,78,35,.4); background: rgba(240,78,35,.05); color: var(--orange); border-radius: 999px; font-family: inherit; font-size: 9.5px; font-weight: 600; padding: 7px 10px; text-align: left; line-height: 1.3; }
-  .grp-qchip:hover { background: rgba(240,78,35,.1); }
-  .grp-qchip.on { background: var(--orange); border-color: var(--orange); color: #fff; }
-  .grp-reacts { display: flex; align-items: center; gap: 5px; margin: 5px 0 0 2px; flex-wrap: wrap; }
-  .grp-msg.is-me .grp-reacts { justify-content: flex-end; margin-right: 2px; }
-  .grp-reacts button { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 4px 7px; line-height: 1; }
-  .grp-reacts button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-reacts button.on { border-color: var(--orange); color: var(--orange); background: rgba(240,78,35,.08); }
-  .grp-reacts button.reply { border-color: transparent; color: var(--orange); padding-left: 2px; }
-  .grp-poll { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
-  .phone.dark .grp-poll { background: #1B1816; }
-  .grp-poll-h { display: flex; align-items: center; gap: 6px; font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
-  .grp-poll-h svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-poll p { margin: 4px 0 4px; font-size: 11.5px; font-weight: 700; line-height: 1.4; }
-  .grp-opt { position: relative; display: block; width: 100%; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 10px; font-family: inherit; text-align: left; padding: 9px 10px; margin-top: 6px; overflow: hidden; font-size: 10.5px; font-weight: 600; }
+
+  /* ===== group polls & surveys (leader tools) ===== */
+  .grp-polls { display: flex; flex-direction: column; gap: 10px; }
+  .grp-poll-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .grp-poll-kind { display: inline-flex; align-items: center; gap: 5px; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .grp-poll-kind svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-poll-kind em { font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 8.5px; color: var(--muted); }
+  .grp-poll-x { border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 5px 9px; line-height: 1; }
+  .phone.dark .grp-poll-x { background: rgba(255,255,255,.09); }
+  .grp-poll-x:hover { color: var(--orange); }
+  .grp-poll.owner .grp-poll-kind em { color: var(--orange); }
+  .phone.dark .grp-poll.owner .grp-poll-kind em { color: #FFB79A; }
+  .grp-poll.closed .grp-opt { opacity: .72; }
+  .grp-poll.closed .grp-opt .fill { opacity: .6; }
+  .grp-poll p { margin: 6px 0 2px; font-size: 11.5px; font-weight: 700; line-height: 1.4; }
+  .grp-poll-meta { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 8.5px; color: var(--muted); flex-wrap: wrap; }
+  .grp-poll-meta .tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgba(240,78,35,.12); color: var(--orange); border-radius: 999px; padding: 3px 6px; }
+  .grp-poll-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .grp-poll { padding: 12px; }
+  .grp-poll-h { display: flex; align-items: center; gap: 6px; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .grp-poll-h svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-opt { position: relative; display: block; width: 100%; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 12px; font-family: inherit; text-align: left; padding: 9px 11px; margin-top: 6px; overflow: hidden; font-size: 10.5px; font-weight: 600; }
   .grp-opt .fill { position: absolute; top: 0; bottom: 0; left: 0; background: rgba(240,78,35,.13); pointer-events: none; transition: width .3s ease; }
+  .phone.dark .grp-opt .fill { background: rgba(240,78,35,.22); }
   .grp-opt > span, .grp-opt > b { position: relative; z-index: 1; }
   .grp-opt > b { float: right; font-size: 9.5px; color: var(--muted); margin-left: 8px; }
   .grp-opt.on { border-color: var(--orange); }
   .grp-opt.on > b { color: var(--orange); }
-  .grp-poll small { display: block; margin-top: 8px; font-size: 9px; color: var(--muted); }
-
-  /* ===== group polls & surveys (leader tools) ===== */
-  .grp-wall-h { display: flex; align-items: center; gap: 8px; margin: 4px 2px 0; font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .grp-wall-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  .grp-polls { display: flex; flex-direction: column; gap: 10px; }
-  .grp-poll-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .grp-poll-kind { display: inline-flex; align-items: center; gap: 5px; font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
-  .grp-poll-kind svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-poll-kind em { font-style: normal; font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: 8.5px; color: var(--muted); }
-  .grp-poll-x { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 4px 8px; line-height: 1; }
-  .grp-poll-x:hover { color: var(--orange); border-color: var(--orange); }
-  .grp-poll.owner { border-color: rgba(240,78,35,.4); }
-  .grp-poll.closed .grp-opt { opacity: .72; }
-  .grp-poll.closed .grp-opt .fill { opacity: .6; }
-  .grp-poll-meta { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 8.5px; color: var(--muted); flex-wrap: wrap; }
-  .grp-poll-meta .tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgba(240,78,35,.12); color: var(--orange); border-radius: 999px; padding: 3px 6px; }
-  .grp-poll-actions { display: flex; gap: 6px; margin-top: 8px; }
-  .grp-opt.grp-sopt .box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--line); flex: none; display: grid; place-items: center; margin-right: 2px; }
+  .phone.dark .grp-opt.on > b { color: #FFB79A; }
+  .grp-opt.grp-sopt .box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--muted); flex: none; display: grid; place-items: center; margin-right: 2px; }
   .grp-opt.grp-sopt { display: flex; align-items: center; gap: 7px; }
   .grp-opt.grp-sopt .sopt-label { flex: 1; }
   .grp-opt.grp-sopt.on .box { border-color: var(--orange); background: var(--orange); }
   .grp-opt.grp-sopt.on .box::after { content: ""; width: 6px; height: 3.5px; border-left: 1.7px solid #fff; border-bottom: 1.7px solid #fff; transform: rotate(-45deg) translate(0.5px, -0.5px); }
-  .grp-survey-submit { width: 100%; border: 0; border-radius: 10px; background: var(--orange); color: #fff; font-family: inherit; font-size: 10px; font-weight: 700; padding: 9px 10px; margin-top: 8px; min-height: 34px; }
+  .grp-poll small { display: block; margin-top: 8px; font-size: 9px; color: var(--muted); }
+  .grp-survey-submit { width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 10px 12px; margin-top: 8px; min-height: 38px; }
   .grp-survey-submit:disabled { opacity: .45; }
-  .grp-pollbtn { width: 38px; height: 38px; flex: none; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; color: var(--orange); display: grid; place-items: center; padding: 0; }
-  .phone.dark .grp-pollbtn { background: #1B1816; }
+  .grp-pollbtn { width: 32px; height: 32px; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; }
+  .grp-pollbtn:hover { background: rgba(27,22,20,.06); color: var(--ink); }
+  .phone.dark .grp-pollbtn:hover { background: rgba(255,255,255,.08); }
   .grp-pollbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-pollbtn[aria-expanded="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
-  .grp-builder { background: #fff; border: 1px solid rgba(240,78,35,.4); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .phone.dark .grp-builder { background: #1B1816; }
+  .grp-pollbtn[aria-expanded="true"] { background: rgba(240,78,35,.12); color: var(--orange); }
+  .phone.dark .grp-pollbtn[aria-expanded="true"] { background: rgba(240,78,35,.2); color: #FFB79A; }
+  .grp-builder { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
   .grp-builder-top { display: flex; align-items: center; justify-content: space-between; }
   .grp-builder-top b { font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
   .grp-builder-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(27,22,20,.07); color: var(--ink); font-size: 15px; line-height: 1; padding: 0; }
+  .phone.dark .grp-builder-x { background: rgba(255,255,255,.09); }
   .grp-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .grp-kind { border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 10px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 8px 6px; line-height: 1.25; text-align: center; }
   .grp-kind small { display: block; font-size: 8px; font-weight: 500; color: var(--muted); margin-top: 1px; }
@@ -1912,7 +1918,7 @@
   .rd-nav { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .rd-nav button { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (prefers-reduced-motion: reduce) {
-    .grp-cover::before, .grp-cover::after, .grp-avatar, .grp-kicker, .grp-name, .grp-meta, .grp-you, .grp-msg, .ib-typing-b i, .grp-typing-b i { animation: none !important; }
+    .ib-typing-b i, .grp-typing-b i { animation: none !important; }
     .grp-opt .fill { transition: none !important; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -2739,53 +2745,51 @@
 
       <!-- Member portal: Immersive group page (Connect → group selection) -->
       <div class="ov grp-ov" id="groupOv" role="dialog" aria-modal="true" aria-labelledby="grpName" hidden>
-        <div class="grp-scroll" id="grpScroll">
-          <div class="grp-cover" id="grpCover">
-            <div class="grp-cover-top">
-              <button class="grp-back" id="grpBack" type="button" aria-label="Back to Connect">‹</button>
-              <button class="grp-more" id="grpMore" type="button" aria-label="Group options">⋯</button>
-            </div>
-            <span class="grp-avatar" id="grpAvatar" aria-hidden="true">MM</span>
-            <div class="grp-kicker" id="grpKicker">Discipleship Group</div>
-            <h2 class="grp-name" id="grpName">MoroMoro</h2>
-            <p class="grp-meta" id="grpMeta">Waiyaki Way campus · Thursday 19:00 · 29 members</p>
-            <span class="grp-you" id="grpYou" hidden>You lead this group</span>
+        <div class="ov-top grp-head">
+          <button class="ov-close rfl-back" id="grpBack" type="button" aria-label="Back to Connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span class="ib-av grp grp-hav" id="grpAvatar" aria-hidden="true">MM</span>
+          <div class="grp-who">
+            <div class="grp-titleline"><div class="ov-title" id="grpName">MoroMoro</div><span class="ib-gtype" id="grpKicker">Discipleship Group</span></div>
+            <div class="grp-sub"><small id="grpMeta">Waiyaki Way campus · Thursday 19:00 · 29 members</small><span class="grp-you" id="grpYou" title="You lead this group" hidden>You lead</span></div>
           </div>
-          <div class="grp-tabs" role="tablist" aria-label="Group sections">
-            <button class="ov-tab on" type="button" role="tab" aria-selected="true" data-grtab="messages">Messages</button>
-            <button class="ov-tab" type="button" role="tab" aria-selected="false" data-grtab="members">Members</button>
-            <button class="ov-tab" type="button" role="tab" aria-selected="false" data-grtab="prayer">Prayer</button>
-            <button class="ov-tab" type="button" role="tab" aria-selected="false" data-grtab="calendar">Calendar</button>
-          </div>
-          <div class="grp-body">
+          <button class="ib-act grp-more" id="grpMore" type="button" aria-label="Group options" title="Group options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
+        </div>
+        <nav class="rfl-tabs grp-tabs" role="tablist" aria-label="Group sections">
+          <button class="rfl-tab on" type="button" role="tab" aria-selected="true" data-grtab="messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/></svg><span>Messages</span></button>
+          <button class="rfl-tab" type="button" role="tab" aria-selected="false" data-grtab="members"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 20v-1.6a3.4 3.4 0 0 0-2.6-3.3"/><path d="M15.6 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span>Members</span></button>
+          <button class="rfl-tab" type="button" role="tab" aria-selected="false" data-grtab="prayer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg><span>Prayer</span></button>
+          <button class="rfl-tab" type="button" role="tab" aria-selected="false" data-grtab="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="14.6" rx="2.2"/><path d="M8 3.2v4M16 3.2v4M3.6 10h16.8"/></svg><span>Calendar</span></button>
+        </nav>
+        <div class="grp-body">
+          <div class="grp-scroll" id="grpScroll">
             <div class="grp-panel" data-grpanel="messages">
-              <div class="grp-notice" id="grpNotice"></div>
+              <div class="ov-card grp-notice" id="grpNotice"></div>
               <div id="grpEngage"></div>
               <div class="grp-wall-h" aria-hidden="true">Group wall</div>
               <div class="grp-feed" id="grpFeed"></div>
               <div class="grp-polls" id="grpPoll"></div>
               <div id="grpBuilder" hidden></div>
-              <form class="grp-compose" id="grpCompose" autocomplete="off">
-                <input class="ov-input" id="grpInput" type="text" placeholder="Message the group…" aria-label="Message the group">
-                <button class="grp-pollbtn" id="grpPollBtn" type="button" aria-label="Create a poll or survey" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
-                <button class="ib-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12 19.5 5l-4.3 14-3.6-5.4L4.5 12Z"/><path d="m11.6 13.6 7.9-8.6"/></svg></button>
-              </form>
             </div>
             <div class="grp-panel" data-grpanel="members" hidden>
-              <div class="grp-notice" id="grpMembersHead"></div>
-              <div class="ov-card" style="padding:2px 12px" id="grpMembers"></div>
+              <div class="ov-card grp-notice" id="grpMembersHead"></div>
+              <div class="ov-card grp-members" id="grpMembers"></div>
             </div>
             <div class="grp-panel" data-grpanel="prayer" hidden>
-              <div id="grpPrayers" style="display:flex;flex-direction:column;gap:10px"></div>
+              <div class="grp-prayers" id="grpPrayers"></div>
             </div>
             <div class="grp-panel" data-grpanel="calendar" hidden>
               <div id="grpNext"></div>
-              <div class="ov-card" style="padding:4px 12px 8px">
-                <div class="jr-k">Upcoming</div>
+              <div class="ov-card">
+                <div class="rfl-eyebrow">Upcoming</div>
                 <div class="grp-agenda" id="grpAgenda"></div>
               </div>
             </div>
           </div>
+          <form class="ib-compose" id="grpCompose" autocomplete="off">
+            <input class="ov-input ib-input" id="grpInput" type="text" placeholder="Message the group…" aria-label="Message the group">
+            <button class="grp-pollbtn" id="grpPollBtn" type="button" aria-label="Create a poll or survey" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
+            <button class="ib-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12 19.5 5l-4.3 14-3.6-5.4L4.5 12Z"/><path d="m11.6 13.6 7.9-8.6"/></svg></button>
+          </form>
         </div>
       </div>
 
@@ -5020,7 +5024,21 @@
   if (ovs.group) {
     const gv = ovs.group;
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const M_COLORS = ['#2563EB', '#7C3AED', '#0F766E', '#B45309', '#BE185D', '#4338CA'];
+    /* wall-feed grouping helpers (same day/clock labels the Inbox thread uses) */
+    const GRP_DAYS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+    const grpDayOf = t => {
+      const s = String(t || '');
+      if (s === 'Now' || /^\d{1,2}:\d{2}$/.test(s)) return 'Today';
+      if (/^Yesterday\b/i.test(s)) return 'Yesterday';
+      const m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i);
+      return m ? GRP_DAYS[m[1].toLowerCase()] : '';
+    };
+    const grpClockOf = t => {
+      const s = String(t || '');
+      if (s === 'Now') { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+      const m = s.match(/(\d{1,2}:\d{2})/);
+      return m ? m[1] : s;
+    };
     const GROUPS = {
       'MoroMoro': {
         kicker: 'Discipleship Group', name: 'MoroMoro', initials: 'MM',
@@ -5161,15 +5179,34 @@
     const renderGroupFeed = () => {
       const feed = $('#grpFeed', gv);
       if (!currentGroup) return;
-      feed.innerHTML = currentGroup.messages.map((m, i) => {
-        if (m.deleted) return '<div class="grp-msg grp-msg-del' + (grpMine(m) ? ' is-me' : '') + '"><div class="grp-msg-body"><div class="grp-bub">Message deleted</div></div></div>';
+      const msgs = currentGroup.messages;
+      const senderOf = m => (grpMine(m) ? 'me' : (m.who || 'Group'));
+      const livePrev = i => { for (let k = i - 1; k >= 0; k--) if (!msgs[k].deleted) return msgs[k]; return null; };
+      const liveNext = i => { for (let k = i + 1; k < msgs.length; k++) if (!msgs[k].deleted) return msgs[k]; return null; };
+      let html = '', prevDay = null;
+      msgs.forEach((m, i) => {
+        if (m.deleted) {
+          html += '<div class="ib-msg grp-msg ib-msg-del' + (grpMine(m) ? ' is-me' : '') + '"><div class="ib-bub ib-bub-del" role="note" aria-label="Message deleted">Message deleted</div></div>';
+          return;
+        }
+        const day = grpDayOf(m.time);
+        if (day && day !== prevDay) { html += '<div class="ib-day">' + esc(day) + '</div>'; prevDay = day; }
+        const mine = grpMine(m);
+        const prev = livePrev(i), next = liveNext(i);
+        const runStart = !prev || senderOf(prev) !== senderOf(m) || grpDayOf(prev.time) !== day;
+        const runEnd = !next || senderOf(next) !== senderOf(m) || grpDayOf(next.time) !== day;
+        const receipt = mine && typeof m.read === 'boolean' ? ' · ' + (m.read ? 'Read' : 'Sent') : '';
         const fwd = m.forwarded ? '<span class="ib-fwd">Forwarded</span>' : '';
-        if (grpMine(m)) return '<div class="grp-msg is-me"><div class="grp-msg-body"><b>You · ' + esc(m.time) + (m.read === true ? ' · Read' : m.read === false ? ' · Sent' : '') + '</b><div class="grp-bub">' + fwd + esc(m.text) + '</div>' + reactBar(m, i) + '</div></div>';
-        return '<div class="grp-msg"><span class="grp-msg-av" style="background:' + M_COLORS[(m.color || 0) % M_COLORS.length] + '" aria-hidden="true">' + esc(m.initials || '') + '</span>' +
-          '<div class="grp-msg-body"><b>' + esc(m.who) + ' · ' + esc(m.time) + '</b><div class="grp-bub">' + fwd + esc(m.text) + '</div>' + reactBar(m, i) + '</div></div>';
-      }).join('');
+        html += '<div class="ib-msg grp-msg' + (mine ? ' is-me' : '') + (runStart ? ' run-start' : '') + '">' +
+          (runStart && !mine ? '<b class="ib-sender">' + esc(m.who || 'Group') + '</b>' : '') +
+          '<div class="ib-bub">' + fwd + esc(m.text) + '</div>' +
+          reactBar(m, i) +
+          (runEnd || receipt ? '<time class="ib-time">' + esc(grpClockOf(m.time)) + receipt + '</time>' : '') +
+          '</div>';
+      });
       const typingWho = currentGroup.typing;
-      if (typingWho) feed.insertAdjacentHTML('beforeend', '<div class="grp-msg grp-typing"><span class="grp-msg-av" style="background:' + M_COLORS[typingWho.color % M_COLORS.length] + '" aria-hidden="true">' + esc(typingWho.initials) + '</span><div class="grp-msg-body"><b>' + esc(typingWho.name) + ' is typing</b><div class="grp-bub grp-typing-b"><i></i><i></i><i></i></div></div></div>');
+      if (typingWho) html += '<div class="ib-msg ib-typing grp-typing run-start"><b class="ib-sender">' + esc(typingWho.name) + ' is typing</b><div class="ib-bub ib-typing-b"><i></i><i></i><i></i></div></div>';
+      feed.innerHTML = html;
       const n = $('#grpNotice', gv);
       if (n) n.innerHTML = '<div class="grp-notice-h">' + noticeIcon + 'Group notice</div><p>' + esc(currentGroup.notice.text) + '</p><small>' + esc(currentGroup.notice.by) + '</small>';
     };
@@ -5179,17 +5216,17 @@
       if (!box || !currentGroup) return;
       const g = currentGroup, r = g.rsvp, q = g.question;
       const when = g.next.line.split(' · ')[0];
-      box.innerHTML = '<div class="grp-engage">' +
-        '<div class="grp-engage-top"><span class="grp-engage-when">' + calIcon + esc(when) + ' — are you coming?</span>' +
+      box.innerHTML = '<div class="ov-card grp-engage">' +
+        '<div class="grp-engage-top"><span class="grp-engage-when">' + calIcon + '<b>' + esc(when) + '</b></span>' +
         '<span class="grp-rsvp">' +
           '<button type="button" data-rsvp="yes" class="' + (r.mine === 'yes' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'yes') + '">I\'m going <small>' + r.yes + '</small></button>' +
-          '<button type="button" data-rsvp="no" class="' + (r.mine === 'no' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'no') + '">Can\'t <small>' + r.no + '</small></button>' +
+          '<button type="button" data-rsvp="no" class="' + (r.mine === 'no' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'no') + '">Can\'t go <small>' + r.no + '</small></button>' +
         '</span></div>' +
-        '<div class="grp-q"><div class="grp-q-h">Question of the week</div><p>' + esc(q.q) + '</p><div class="grp-chips">' +
+        '<div class="grp-q"><div class="rfl-eyebrow">Question of the week</div><p>' + esc(q.q) + '</p><div class="grp-chips">' +
         q.chips.map(c => {
           const answered = q.answered === c;
           const locked = q.answered && !answered;
-          return '<button type="button" class="grp-qchip' + (answered ? ' on' : '') + '" data-answer="' + esc(c) + '" aria-pressed="' + answered + '"' + (locked ? ' disabled' : '') + '>' + esc(c) + '</button>';
+          return '<button type="button" class="ib-chip grp-qchip' + (answered ? ' on' : '') + '" data-answer="' + esc(c) + '" aria-pressed="' + answered + '"' + (locked ? ' disabled' : '') + '>' + esc(c) + '</button>';
         }).join('') +
         '</div></div></div>';
     };
@@ -5225,7 +5262,7 @@
           return '<button type="button" class="grp-opt' + (p.voted === oi ? ' on' : '') + '" data-vote="' + oi + '" aria-pressed="' + (p.voted === oi) + '" aria-label="' + esc(o.label) + ' — ' + pct + '%' + (p.voted === oi ? ', your vote' : '') + '"' + (!p.open ? ' disabled' : '') + '><i class="fill" style="width:' + pct + '%"></i><span>' + esc(o.label) + '</span><b>' + pct + '%</b></button>';
         }).join('');
         const canSubmit = survey && !p.submitted && p.picks && p.picks.length > 0;
-        return '<div class="grp-poll' + (mine ? ' owner' : '') + (!p.open ? ' closed' : '') + '" data-pi="' + pi + '">' +
+        return '<div class="ov-card grp-poll' + (mine ? ' owner' : '') + (!p.open ? ' closed' : '') + '" data-pi="' + pi + '">' +
           '<div class="grp-poll-head"><span class="grp-poll-kind">' + (survey ? surveyIcon : pollIcon) + (survey ? 'Survey' : 'Poll') + '<em>by ' + esc(mine ? 'you' : p.by) + (p.open ? '' : ' · closed') + '</em></span>' +
           (mine ? '<button type="button" class="grp-poll-x" data-ptoggle="' + pi + '" aria-label="' + (p.open ? 'Close' : 'Reopen') + ' this ' + (survey ? 'survey' : 'poll') + '">' + (p.open ? 'Close' : 'Reopen') + '</button>' : '') +
           '</div><p>' + esc(p.q) + '</p>' + opts +
@@ -5245,7 +5282,7 @@
       }
       gb.hidden = false;
       if (gbBtn) gbBtn.setAttribute('aria-expanded', 'true');
-      gb.innerHTML = '<form class="grp-builder" id="grpBuilderForm" novalidate>' +
+      gb.innerHTML = '<form class="ov-card grp-builder" id="grpBuilderForm" novalidate>' +
         '<div class="grp-builder-top"><b>Ask the group</b><button class="grp-builder-x" type="button" data-gb-close aria-label="Close poll builder">×</button></div>' +
         '<div class="grp-kinds" role="group" aria-label="Poll or survey">' +
           '<button type="button" class="grp-kind' + (gbKind === 'poll' ? ' on' : '') + '" data-gb-kind="poll" aria-pressed="' + (gbKind === 'poll') + '">Poll<small>One answer each</small></button>' +
@@ -5314,7 +5351,7 @@
       if (!box || !currentGroup) return;
       renderGroupNotice();
       box.innerHTML = currentGroup.members.map(m =>
-        '<div class="grp-member"><span class="grp-member-av" style="background:' + M_COLORS[m.color % M_COLORS.length] + '" aria-hidden="true">' + esc(m.initials) + '</span>' +
+        '<div class="grp-member"><span class="ib-av" aria-hidden="true">' + esc(m.initials) + '</span>' +
         '<span class="grp-member-who"><b>' + esc(m.name) + (m.name === 'Alex Mwangi' && currentGroup.lead ? ' (You)' : '') + '</b><small>' + esc(m.role === 'Member' ? 'Member' : m.role === 'Leader' ? 'Leads this group' : 'Apprentice') + '</small></span>' +
         '<span class="grp-role' + (m.role === 'Leader' ? ' lead' : '') + '">' + esc(m.role) + '</span>' +
         '<button class="grp-enc" type="button" data-enc="' + esc(m.name) + '">Encourage</button></div>'
@@ -5324,7 +5361,7 @@
       const box = $('#grpPrayers', gv);
       if (!box || !currentGroup) return;
       box.innerHTML = currentGroup.prayers.map((p, i) =>
-        '<div class="grp-prayer"><p>' + esc(p.text) + '</p><div class="grp-prayer-foot"><small>' + esc(p.by) + ' · <span data-pray-count="' + i + '">' + p.count + '</span> prayed</small>' +
+        '<div class="ov-card grp-prayer"><p>' + esc(p.text) + '</p><div class="grp-prayer-foot"><small>' + esc(p.by) + ' · <span data-pray-count="' + i + '">' + p.count + '</span> prayed</small>' +
         '<button class="grp-pray-btn' + (p.prayed ? ' on' : '') + '" type="button" data-pray="' + i + '" aria-pressed="' + p.prayed + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>' + (p.prayed ? 'You prayed' : 'I prayed') + '</button></div></div>'
       ).join('');
     };
@@ -5340,8 +5377,9 @@
       const nx = $('#grpNext', gv), ag = $('#grpAgenda', gv);
       if (!nx || !ag || !currentGroup) return;
       const n = currentGroup.next;
-      nx.innerHTML = '<button class="grp-next" type="button" id="grpAddCal" style="width:100%;border:1px solid var(--line);font-family:inherit;color:var(--ink);text-align:left"><span class="grp-date"><b>' + esc(n.day) + '</b><span>' + esc(n.mon) + '</span></span>' +
-        '<span class="grp-next-who"><b>Next: ' + esc(n.title) + '</b><small>' + esc(n.line) + '</small></span></button>';
+      nx.innerHTML = '<button class="ov-card grp-next" type="button" id="grpAddCal"><span class="grp-date"><b>' + esc(n.day) + '</b><span>' + esc(n.mon) + '</span></span>' +
+        '<span class="grp-next-who"><b>Next: ' + esc(n.title) + '</b><small>' + esc(n.line) + '</small></span>' +
+        '<span class="grp-next-add">Add</span></button>';
       ag.innerHTML = currentGroup.agenda.map(a =>
         '<div class="grp-agenda-row"><time>' + esc(a.when) + '</time><span>' + esc(a.what) + '</span><small>' + esc(a.note) + '</small></div>'
       ).join('');
@@ -5387,17 +5425,20 @@
       gtab = name;
       $$('[data-grtab]', gv).forEach(b => { const on = b.dataset.grtab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
       $$('[data-grpanel]', gv).forEach(p => { p.hidden = p.dataset.grpanel !== name; });
+      const cmp = $('#grpCompose', gv);
+      if (cmp) cmp.hidden = name !== 'messages';
+      const sc = $('#grpScroll', gv);
+      if (sc) sc.scrollTop = 0;
     };
     $$('[data-grtab]', gv).forEach(b => b.addEventListener('click', () => setGtab(b.dataset.grtab)));
     openGroup = name => {
       const g = GROUPS[name] || GROUPS['MoroMoro'];
       currentGroup = g;
-      const cover = $('#grpCover', gv);
-      cover.style.background = 'linear-gradient(160deg, ' + g.cover.join(', ') + ')';
       $('#grpAvatar', gv).textContent = g.initials;
       $('#grpKicker', gv).textContent = g.kicker;
-      $('#grpName', gv).textContent = g.name;
-      $('#grpMeta', gv).textContent = g.meta;
+      const gNameEl = $('#grpName', gv), gMetaEl = $('#grpMeta', gv);
+      gNameEl.textContent = g.name; gNameEl.title = g.name;
+      gMetaEl.textContent = g.meta; gMetaEl.title = g.meta;
       $('#grpYou', gv).hidden = !g.lead;
       ensurePolls(g);
       if (gbBtn) gbBtn.hidden = !g.lead;
