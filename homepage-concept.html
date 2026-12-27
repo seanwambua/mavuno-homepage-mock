@@ -2306,7 +2306,7 @@
       </div>
 
       <!-- Member portal: Connect (staging /mygroups parity) -->
-      <div class="ov" id="connectOv" role="dialog" aria-modal="true" aria-label="Connect: My Groups" hidden>
+      <div class="ov ib-ov" id="connectOv" role="dialog" aria-modal="true" aria-label="Connect: My Groups" hidden>
         <div class="ov-top">
           <button class="ov-close rfl-back" type="button" data-ov-close aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <div class="ov-title">My Groups</div>
@@ -2646,7 +2646,7 @@
       </div>
 
       <!-- Member portal: Immersive group page (Connect → group selection) -->
-      <div class="ov grp-ov" id="groupOv" role="dialog" aria-modal="true" aria-labelledby="grpName" hidden>
+      <div class="ov ib-ov grp-ov" id="groupOv" role="dialog" aria-modal="true" aria-labelledby="grpName" hidden>
         <div class="ov-top grp-head">
           <button class="ov-close rfl-back" id="grpBack" type="button" aria-label="Back to Connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <span class="ib-av grp grp-hav" id="grpAvatar" aria-hidden="true">MM</span>
@@ -4506,7 +4506,7 @@
 
   /* ===== member portal overlays: Connect · Give · Menu · Profile ===== */
   const ovs = { connect: $('#connectOv'), give: $('#giveOv'), menu: $('#menuOv'), profile: $('#profileOv'), notifications: $('#notifOv'), inbox: $('#inboxOv'), group: $('#groupOv'), reflection: $('#reflectionOv'), reader: $('#devotionReader'), yv: $('#yvOv') };
-  const IN_PAGE_OVS = ['reflection', 'inbox'];
+  const IN_PAGE_OVS = ['reflection', 'inbox', 'connect', 'group'];
   let ovOpen = null;
   let ovPrevFocus = null;
   let ovReturn = null;
@@ -4646,7 +4646,7 @@
     Object.values(ovs).forEach(o => { if (o && o !== target) o.hidden = true; });
     target.hidden = false;
     ovOpen = name;
-    // Reflection and Inbox are pages under the MyMavuno header, so the header and bottom nav stay usable; every other overlay is modal
+    // Reflection, Inbox, Connect and the group page are pages under the MyMavuno header, so the header and bottom nav stay usable; every other overlay is modal
     if (IN_PAGE_OVS.includes(name)) positionInPage(name);
     gsSetPageInert(!IN_PAGE_OVS.includes(name));
     const bnavEl = $('.bnav');
