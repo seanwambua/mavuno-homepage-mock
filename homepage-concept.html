@@ -1471,12 +1471,17 @@
   .grp-ov { background: var(--paper); padding-bottom: 66px; }
   /* header row: back chevron + group monogram + name/meta + more (Inbox thread pattern) */
   .grp-hav { width: 34px; height: 34px; border-radius: 12px; font-size: 11px; }
-  .grp-who { flex: 1; min-width: 0; }
-  .grp-titleline { display: flex; align-items: center; gap: 5px; min-width: 0; }
-  .grp-titleline .ov-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .grp-titleline .ib-gtype { margin-left: 0; flex: none; }
-  .grp-sub { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 1px; }
-  .grp-sub small { min-width: 0; font-size: 9.5px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grp-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .grp-titleline { display: flex; align-items: flex-start; min-width: 0; }
+  /* the full group name wraps to at most two lines — never truncated */
+  .grp-titleline .ov-title { min-width: 0; flex: 1; white-space: normal; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.18; }
+  /* kicker + You lead chips sit on their own quiet line, clear of the name and meta width */
+  .grp-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
+  .grp-chips .ib-gtype { margin-left: 0; flex: none; }
+  /* meta gets its own full-width line; wraps only at the · separators, at most two lines */
+  .grp-meta { display: flex; flex-wrap: wrap; min-width: 0; max-height: 2.6em; overflow: hidden; font-size: 9.5px; line-height: 1.3; color: var(--muted); }
+  .grp-meta-s { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .grp-meta-s:not(:last-child)::after { content: "·"; margin: 0 3px; }
   .grp-you { flex: none; font-size: 7.5px; font-weight: 800; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); background: rgba(240,78,35,.12); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
   .phone.dark .grp-you { background: rgba(240,78,35,.2); color: #FFB79A; }
   .grp-more { flex: none; }
@@ -1496,9 +1501,10 @@
   .grp-wall-h { margin: 4px 2px 0; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   /* wall feed: Inbox thread bubbles + quiet reaction pills */
   .grp-feed { display: flex; flex-direction: column; gap: 6px; }
+  .grp-feed .ib-msg .ib-time { margin-top: 4px; }
   .grp-feed .ib-msg.is-me .ib-time { margin-right: 2px; }
   .grp-feed .ib-msg.is-me .grp-reacts { margin-right: 0; }
-  .grp-reacts { display: flex; align-items: center; gap: 5px; margin: 4px 0 0 2px; flex-wrap: wrap; }
+  .grp-reacts { display: flex; align-items: center; gap: 5px; margin: 5px 0 0 2px; flex-wrap: wrap; }
   .ib-msg.is-me .grp-reacts { justify-content: flex-end; margin-right: 2px; }
   .grp-reacts button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(27,22,20,.06); color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 4px 8px; line-height: 1; }
   .phone.dark .grp-reacts button { background: rgba(255,255,255,.09); }
@@ -2749,8 +2755,9 @@
           <button class="ov-close rfl-back" id="grpBack" type="button" aria-label="Back to Connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <span class="ib-av grp grp-hav" id="grpAvatar" aria-hidden="true">MM</span>
           <div class="grp-who">
-            <div class="grp-titleline"><div class="ov-title" id="grpName">MoroMoro</div><span class="ib-gtype" id="grpKicker">Discipleship Group</span></div>
-            <div class="grp-sub"><small id="grpMeta">Waiyaki Way campus · Thursday 19:00 · 29 members</small><span class="grp-you" id="grpYou" title="You lead this group" hidden>You lead</span></div>
+            <div class="grp-titleline"><div class="ov-title" id="grpName">MoroMoro</div></div>
+            <div class="grp-chips"><span class="ib-gtype" id="grpKicker">Discipleship Group</span><span class="grp-you" id="grpYou" title="You lead this group" hidden>You lead</span></div>
+            <small class="grp-meta" id="grpMeta">Waiyaki Way campus · Thursday 19:00 · 29 members</small>
           </div>
           <button class="ib-act grp-more" id="grpMore" type="button" aria-label="Group options" title="Group options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
         </div>
@@ -4620,6 +4627,7 @@
     });
   }
   let openGroup = () => {};
+  let grpToConnect = () => openOv('connect');  // group page → Connect, returning focus to the group's row
   let reflectionReset = () => {};
   let reflectionSetTab = () => {};
   let shareDevotionalWithGroup = null;
@@ -4700,7 +4708,7 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && ovOpen && !tourIsOpen()) {
       if (ovOpen === 'inbox' && closeInboxSheet()) { e.preventDefault(); return; }
-      if (ovOpen === 'group') openOv('connect'); else closeOv();
+      if (ovOpen === 'group') grpToConnect(); else closeOv();
     }
   });
   // keep Tab inside the open overlay while the page behind is inert
@@ -5171,8 +5179,8 @@
       if (!m.reactions) m.reactions = mine ? { love: 0, amen: 0, mine: '' } : { love: (i * 2) % 4, amen: i % 3, mine: '' };
       const r = m.reactions;
       return '<div class="grp-reacts">' +
-        '<button type="button" data-react="love" data-mi="' + i + '" class="' + (r.mine === 'love' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'love') + '" aria-label="Love"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.3-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>' + r.love + '</button>' +
-        '<button type="button" data-react="amen" data-mi="' + i + '" class="' + (r.mine === 'amen' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'amen') + '" aria-label="Amen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.7 9l6 .5-4.6 4 1.4 5.9L12 16.5l-5.5 3 1.4-5.9-4.6-4 6-.5L12 3.5Z"/></svg>' + r.amen + '</button>' +
+        '<button type="button" data-react="love" data-mi="' + i + '" class="' + (r.mine === 'love' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'love') + '" aria-label="Love"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.3-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.1-7.2 9.4-7.2 9.4Z"/></svg>' + (r.love > 0 ? r.love : '') + '</button>' +
+        '<button type="button" data-react="amen" data-mi="' + i + '" class="' + (r.mine === 'amen' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'amen') + '" aria-label="Amen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.7 9l6 .5-4.6 4 1.4 5.9L12 16.5l-5.5 3 1.4-5.9-4.6-4 6-.5L12 3.5Z"/></svg>' + (r.amen > 0 ? r.amen : '') + '</button>' +
         (mine ? '' : '<button type="button" class="reply" data-reply="' + esc(m.who) + '">Reply</button>') +
         '</div>';
     };
@@ -5196,12 +5204,14 @@
         const runStart = !prev || senderOf(prev) !== senderOf(m) || grpDayOf(prev.time) !== day;
         const runEnd = !next || senderOf(next) !== senderOf(m) || grpDayOf(next.time) !== day;
         const receipt = mine && typeof m.read === 'boolean' ? ' · ' + (m.read ? 'Read' : 'Sent') : '';
+        const edited = m.edited ? ' · Edited' : '';
+        const showMeta = runEnd || !!receipt || !!edited;
         const fwd = m.forwarded ? '<span class="ib-fwd">Forwarded</span>' : '';
         html += '<div class="ib-msg grp-msg' + (mine ? ' is-me' : '') + (runStart ? ' run-start' : '') + '">' +
           (runStart && !mine ? '<b class="ib-sender">' + esc(m.who || 'Group') + '</b>' : '') +
           '<div class="ib-bub">' + fwd + esc(m.text) + '</div>' +
           reactBar(m, i) +
-          (runEnd || receipt ? '<time class="ib-time">' + esc(grpClockOf(m.time)) + receipt + '</time>' : '') +
+          (showMeta ? '<time class="ib-time">' + esc(grpClockOf(m.time)) + receipt + edited + '</time>' : '') +
           '</div>';
       });
       const typingWho = currentGroup.typing;
@@ -5438,7 +5448,8 @@
       $('#grpKicker', gv).textContent = g.kicker;
       const gNameEl = $('#grpName', gv), gMetaEl = $('#grpMeta', gv);
       gNameEl.textContent = g.name; gNameEl.title = g.name;
-      gMetaEl.textContent = g.meta; gMetaEl.title = g.meta;
+      gMetaEl.innerHTML = g.meta.split(' · ').map(part => '<span class="grp-meta-s">' + esc(part) + '</span>').join('');
+      gMetaEl.title = g.meta;
       $('#grpYou', gv).hidden = !g.lead;
       ensurePolls(g);
       if (gbBtn) gbBtn.hidden = !g.lead;
@@ -5457,7 +5468,16 @@
       if (back) back.focus({ preventScroll: true });
     };
     const grpBack = $('#grpBack', gv);
-    if (grpBack) grpBack.addEventListener('click', () => openOv('connect'));
+    if (grpBack) grpBack.addEventListener('click', () => grpToConnect());
+    /* closing the group page lands on Connect with focus back on the group's own row (falls back to Connect's close button) */
+    grpToConnect = () => {
+      const g = currentGroup;
+      openOv('connect');
+      if (!g) return;
+      const rows = $$('#connectOv [data-dg]');
+      const row = rows.find(r => r.dataset.dg === g.name);
+      if (row) row.focus({ preventScroll: true });
+    };
     const grpMore = $('#grpMore', gv);
     if (grpMore) grpMore.addEventListener('click', () => phoneToast('Group options: share invite · mute · leave group'));
     const grpCompose = $('#grpCompose', gv);
@@ -6467,7 +6487,7 @@
       const c = id && CHATS.find(x => x.id === id);
       if (!c) return;
       c.time = 'Now';
-      if (!mine && currentChat !== c) c.unread = (c.unread || 0) + 1;
+      /* wall → Inbox sync refreshes time/preview only: simulated wall replies (and any sync push) never add unread */
       if (currentChat === c) renderThread();
       if (!listPane.hidden) renderInbox();
     };
