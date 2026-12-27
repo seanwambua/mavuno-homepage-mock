@@ -3188,6 +3188,39 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* ===== Utils: DOM lookups and HTML escaping (the ONE esc() every feature renders through) ===== */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DAY_NAMES = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+  /* day / clock labels shared by the Inbox threads and the group wall */
+  const dayOf = t => {
+    const s = String(t || '');
+    if (s === 'Now' || /^\d{1,2}:\d{2}$/.test(s)) return 'Today';
+    if (/^Yesterday\b/i.test(s)) return 'Yesterday';
+    const m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i);
+    return m ? DAY_NAMES[m[1].toLowerCase()] : '';
+  };
+  const clockOf = t => {
+    const s = String(t || '');
+    if (s === 'Now') { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+    const m = s.match(/(\d{1,2}:\d{2})/);
+    return m ? m[1] : s;
+  };
+  /* own-message meta: '· Sent' / '· Read' receipt + '· Edited' suffix, and the <time> line builder */
+  const receiptSuffix = (m, mine) => (mine && typeof m.read === 'boolean') ? ' · ' + (m.read ? 'Read' : 'Sent') : '';
+  const editedSuffix = m => (m.edited ? ' · Edited' : '');
+  const showMsgMeta = (m, mine, runEnd) => runEnd || !!receiptSuffix(m, mine) || !!editedSuffix(m);
+  const msgMetaHtml = (m, mine) => '<time class="ib-time">' + esc(clockOf(m.time)) + receiptSuffix(m, mine) + editedSuffix(m) + '</time>';
+  /* ===== Store: the ONE try/catch guard around localStorage / sessionStorage; keys stay literal for privacy.html parity ===== */
+  const Store = (() => {
+    const get = (fn, fallback = null) => { try { const v = fn(); return v == null ? fallback : v; } catch (e) { return fallback; } };
+    const set = fn => { try { fn(); } catch (e) {} };
+    const getJSON = (fn, fallback) => {
+      const raw = get(fn, null);
+      if (raw == null) return fallback;
+      try { return JSON.parse(raw); } catch (e) { return fallback; }
+    };
+    return { get, set, getJSON };
+  })();
   /* ===== page loading animation ===== */
   (function pageLoader() {
     const loader = document.getElementById('pageLoader');
@@ -3209,7 +3242,7 @@
   const phoneEl = $('.phone');
   const themeToggle = $('#themeToggle');
   let themeDark = false;
-  try { themeDark = localStorage.getItem('mymavuno-theme') === 'dark'; } catch (e) {}
+  themeDark = Store.get(() => localStorage.getItem('mymavuno-theme')) === 'dark';
   if (new URLSearchParams(location.search).get('theme') === 'dark') themeDark = true;
   function applyTheme(dark) {
     themeDark = dark;
@@ -3223,7 +3256,7 @@
   applyTheme(themeDark);
   if (themeToggle) themeToggle.addEventListener('click', () => {
     applyTheme(!themeDark);
-    try { localStorage.setItem('mymavuno-theme', themeDark ? 'dark' : 'light'); } catch (e) {}
+    Store.set(() => localStorage.setItem('mymavuno-theme', themeDark ? 'dark' : 'light'));
     if (typeof phoneToast === 'function') phoneToast(themeDark ? 'Dark mode on' : 'Light mode on');
   });
   // keep every embedded copy (and the host page) in sync when another one toggles
@@ -3558,7 +3591,7 @@
     cancelAnimationFrame(gsRaf);
     if (gsOvForStep) { gsOvForStep = null; closeOv(); }
     gsOverlay.hidden = true;
-    try { localStorage.setItem(gsTour.key, '1'); } catch (e) {}
+    Store.set(() => localStorage.setItem(gsTour.key, '1'));
     if (gsTour.kind === 'page') {
       gsSetPageInert(false);
       gsScreen.scrollTo({ top: gsStartScroll });
@@ -3621,7 +3654,7 @@
   }
 
   let welcomedBefore = false;
-  try { welcomedBefore = localStorage.getItem('mavuno-welcomed') === '1'; } catch (e) {}
+  welcomedBefore = Store.get(() => localStorage.getItem('mavuno-welcomed')) === '1';
   if (new URLSearchParams(location.search).get('nw') === '1') welcomedBefore = true;
   if (welcomedBefore) {
     gsOverlay.hidden = true;
@@ -3942,11 +3975,8 @@
   const journey = $('#journey');
   const JR_TODAY = 11, JR_TOTAL = 21, JR_BADGE_MIN = 18;
   const JR_KEY = 'mavuno-journey';
-  let jrPrayed = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(JR_KEY) || '{}');
-    if (Array.isArray(saved.prayed)) jrPrayed = saved.prayed.map(Number).filter(n => n >= 1 && n <= JR_TOTAL);
-  } catch (e) {}
+  const jrSaved = Store.getJSON(() => localStorage.getItem(JR_KEY), {});
+  let jrPrayed = jrSaved && Array.isArray(jrSaved.prayed) ? jrSaved.prayed.map(Number).filter(n => n >= 1 && n <= JR_TOTAL) : [];
   const jrTick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
   function jrMeta() { const n = jrPrayed.length; return n + ' ' + (n === 1 ? 'day' : 'days') + ' prayed'; }
   function jrRender() {
@@ -3985,7 +4015,7 @@
     if (jrAmen) jrAmen.addEventListener('click', () => {
       if (jrPrayed.indexOf(JR_TODAY) !== -1) return;
       jrPrayed.push(JR_TODAY);
-      try { localStorage.setItem(JR_KEY, JSON.stringify({ prayed: jrPrayed })); } catch (e) {}
+      Store.set(() => localStorage.setItem(JR_KEY, JSON.stringify({ prayed: jrPrayed })));
       jrRender();
       const cell = $('#jrD' + JR_TODAY);
       if (cell && cell.animate) cell.animate([{ transform: 'scale(.7)', opacity: .4 }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' });
@@ -4697,8 +4727,7 @@
     const closeBtn = $('.ov-close', target);
     if (closeBtn) closeBtn.focus({ preventScroll: true });
     if (name === 'connect' || name === 'give') {
-      let seen = false;
-      try { seen = localStorage.getItem('mavuno-tour-' + name) === '1'; } catch (e) {}
+      const seen = Store.get(() => localStorage.getItem('mavuno-tour-' + name)) === '1';
       if (!seen) setTimeout(() => {
         if (ovOpen !== name || gsOpen) return;
         if (name === 'connect') startConnectTour(true); else startGiveTour(true);
@@ -4991,7 +5020,7 @@
       }
       if (e.target.closest('#menuDark')) {
         applyTheme(!themeDark);
-        try { localStorage.setItem('mymavuno-theme', themeDark ? 'dark' : 'light'); } catch (err) {}
+        Store.set(() => localStorage.setItem('mymavuno-theme', themeDark ? 'dark' : 'light'));
         syncMenuDark();
         return;
       }
@@ -5031,22 +5060,6 @@
   /* ----- Immersive group page (Connect → group selection) ----- */
   if (ovs.group) {
     const gv = ovs.group;
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    /* wall-feed grouping helpers (same day/clock labels the Inbox thread uses) */
-    const GRP_DAYS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
-    const grpDayOf = t => {
-      const s = String(t || '');
-      if (s === 'Now' || /^\d{1,2}:\d{2}$/.test(s)) return 'Today';
-      if (/^Yesterday\b/i.test(s)) return 'Yesterday';
-      const m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i);
-      return m ? GRP_DAYS[m[1].toLowerCase()] : '';
-    };
-    const grpClockOf = t => {
-      const s = String(t || '');
-      if (s === 'Now') { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
-      const m = s.match(/(\d{1,2}:\d{2})/);
-      return m ? m[1] : s;
-    };
     const GROUPS = {
       'MoroMoro': {
         kicker: 'Discipleship Group', name: 'MoroMoro', initials: 'MM',
@@ -5197,21 +5210,18 @@
           html += '<div class="ib-msg grp-msg ib-msg-del' + (grpMine(m) ? ' is-me' : '') + '"><div class="ib-bub ib-bub-del" role="note" aria-label="Message deleted">Message deleted</div></div>';
           return;
         }
-        const day = grpDayOf(m.time);
+        const day = dayOf(m.time);
         if (day && day !== prevDay) { html += '<div class="ib-day">' + esc(day) + '</div>'; prevDay = day; }
         const mine = grpMine(m);
         const prev = livePrev(i), next = liveNext(i);
-        const runStart = !prev || senderOf(prev) !== senderOf(m) || grpDayOf(prev.time) !== day;
-        const runEnd = !next || senderOf(next) !== senderOf(m) || grpDayOf(next.time) !== day;
-        const receipt = mine && typeof m.read === 'boolean' ? ' · ' + (m.read ? 'Read' : 'Sent') : '';
-        const edited = m.edited ? ' · Edited' : '';
-        const showMeta = runEnd || !!receipt || !!edited;
+        const runStart = !prev || senderOf(prev) !== senderOf(m) || dayOf(prev.time) !== day;
+        const runEnd = !next || senderOf(next) !== senderOf(m) || dayOf(next.time) !== day;
         const fwd = m.forwarded ? '<span class="ib-fwd">Forwarded</span>' : '';
         html += '<div class="ib-msg grp-msg' + (mine ? ' is-me' : '') + (runStart ? ' run-start' : '') + '">' +
           (runStart && !mine ? '<b class="ib-sender">' + esc(m.who || 'Group') + '</b>' : '') +
           '<div class="ib-bub">' + fwd + esc(m.text) + '</div>' +
           reactBar(m, i) +
-          (showMeta ? '<time class="ib-time">' + esc(grpClockOf(m.time)) + receipt + edited + '</time>' : '') +
+          (showMsgMeta(m, mine, runEnd) ? msgMetaHtml(m, mine) : '') +
           '</div>';
       });
       const typingWho = currentGroup.typing;
@@ -5639,7 +5649,6 @@
   /* ----- Reflection (staging /reflection: Bible · Devotion · Journal · Prayer) ----- */
   if (ovs.reflection) {
     const rv = ovs.reflection;
-    const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const setRflTab = name => {
       $$('[data-rfltab]', rv).forEach(b => { const on = b.dataset.rfltab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
       $$('[data-rflpanel]', rv).forEach(p => { p.hidden = p.dataset.rflpanel !== name; });
@@ -5663,7 +5672,7 @@
         return;
       }
       jMonth.innerHTML = J_ENTRIES.map(en =>
-        '<div class="rfl-jentry"><small>' + escH(en.date) + '</small>' + (en.title ? '<b>' + escH(en.title) + '</b>' : '') + '<p>' + escH(en.body) + '</p></div>'
+        '<div class="rfl-jentry"><small>' + esc(en.date) + '</small>' + (en.title ? '<b>' + esc(en.title) + '</b>' : '') + '<p>' + esc(en.body) + '</p></div>'
       ).join('');
     };
     renderJournal();
@@ -5784,7 +5793,6 @@
   /* ----- Notifications (bell → notification list) ----- */
   if (ovs.notifications) {
     const nv = ovs.notifications;
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const N_ICONS = {
       group: '<circle cx="9" cy="8" r="3.1"/><path d="M2.9 19.6a6.1 6.1 0 0 1 12.2 0"/><path d="M16 5.1a3.1 3.1 0 0 1 0 5.8M20.6 19.6a5.6 5.6 0 0 0-3.4-5.1"/>',
       prayer: '<path d="M12 20.5s-7.2-4.3-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.1-7.2 9.4-7.2 9.4Z"/>',
@@ -5800,8 +5808,9 @@
       { id: 'n5', type: 'event', title: 'Sunday service', body: 'Doors open 8:30 AM at Downtown. Bring a friend along.', time: 'Mon', day: 'Earlier', toast: 'Opening Events' }
     ];
     const readIds = new Set();
-    try { JSON.parse(localStorage.getItem('mavuno-notif-read') || '[]').forEach(id => readIds.add(id)); } catch (e) {}
-    const saveRead = () => { try { localStorage.setItem('mavuno-notif-read', JSON.stringify([...readIds])); } catch (e) {} };
+    const storedRead = Store.getJSON(() => localStorage.getItem('mavuno-notif-read'), []);
+    if (Array.isArray(storedRead)) storedRead.forEach(id => readIds.add(id));
+    const saveRead = () => Store.set(() => localStorage.setItem('mavuno-notif-read', JSON.stringify([...readIds])));
     let ntab = 'all';
     const bellBtn = $('#notifBtn');
     const bellDot = bellBtn ? $('.bell-dot', bellBtn) : null;
@@ -5859,7 +5868,6 @@
   /* ----- Inbox (chats from groups and members) ----- */
   if (ovs.inbox) {
     const iv = ovs.inbox;
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const CHATS = [
       { id: 'new-genesis', kind: 'group', gtype: 'Discipleship Group', name: 'New Genesis', meta: 'Discipleship Group · 12 members', initials: 'NG', color: 0, unread: 2, time: '09:42', messages: [] }, // shared with GROUPS['New Genesis'].messages (linked below)
       { id: 'grace', kind: 'member', name: 'Grace Njoroge', meta: 'DG leader · New Genesis', initials: 'GN', color: 1, unread: 1, time: '08:10', messages: [
@@ -5993,20 +6001,6 @@
       }
       if (tab) tab.setAttribute('aria-label', total ? 'Inbox, ' + total + ' unread' : 'Inbox');
     };
-    const IB_DAYS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
-    const dayOf = t => {
-      const s = String(t || '');
-      if (s === 'Now' || /^\d{1,2}:\d{2}$/.test(s)) return 'Today';
-      if (/^Yesterday\b/i.test(s)) return 'Yesterday';
-      const m = s.match(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i);
-      return m ? IB_DAYS[m[1].toLowerCase()] : '';
-    };
-    const clockOf = t => {
-      const s = String(t || '');
-      if (s === 'Now') { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
-      const m = s.match(/(\d{1,2}:\d{2})/);
-      return m ? m[1] : s;
-    };
     function renderThread() {
       const c = currentChat;
       if (!c) return;
@@ -6050,14 +6044,12 @@
           return;
         }
         const label = (mine ? 'Your message' : 'Message from ' + (m.who || c.name)) + ': ' + m.text;
-        const receipt = mine && typeof m.read === 'boolean' ? ' · ' + (m.read ? 'Read' : 'Sent') : '';
-        const showMeta = runEnd || m.edited || !!receipt;
         html += '<div class="ib-msg' + (mine ? ' is-me' : '') + (runStart ? ' run-start' : '') + '">' +
           (runStart && !mine && c.kind === 'group' && m.who && m.who !== c.name ? '<b class="ib-sender">' + esc(m.who) + '</b>' : '') +
           '<div class="ib-bub ib-bub-act" role="button" tabindex="0" data-mi="' + i + '" aria-label="' + esc(label) + '">' +
             (m.forwarded ? '<span class="ib-fwd">Forwarded</span>' : '') + esc(m.text) +
           '</div>' +
-          (showMeta ? '<time class="ib-time">' + esc(clockOf(m.time)) + receipt + (m.edited ? ' · Edited' : '') + '</time>' : '') +
+          (showMsgMeta(m, mine, runEnd) ? msgMetaHtml(m, mine) : '') +
         '</div>';
       });
       if (c.typing) html += '<div class="ib-msg ib-typing run-start"><b class="ib-sender">' + esc(c.typing) + ' is typing</b><div class="ib-bub ib-typing-b"><i></i><i></i><i></i></div></div>';
@@ -6254,7 +6246,7 @@
       lastActIdx = idx;
       const mine = isMine(m);
       if (actTitle) actTitle.textContent = 'Message';
-      if (actCtx) actCtx.textContent = (mine ? 'You' : (m.who || c.name)) + ' · ' + clockOf(m.time) + (m.edited ? ' · Edited' : '');
+      if (actCtx) actCtx.textContent = (mine ? 'You' : (m.who || c.name)) + ' · ' + clockOf(m.time) + editedSuffix(m);
       const e = $('[data-act="edit"]', actSheet), d = $('[data-act="delete"]', actSheet), f = $('[data-act="forward"]', actSheet);
       const editable = mine && canEdit(m);
       if (e) {
@@ -6368,7 +6360,7 @@
       return true;
     }
     /* ---- posting / forwarding ---- */
-    const nowHHMM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    const nowHHMM = () => clockOf('Now');
     function postMessage(chat, text, extra) {
       const m = Object.assign({ me: true, from: 'me', text, time: nowHHMM(), sentAt: Date.now(), read: false }, extra || {});
       chat.messages.push(m);
@@ -6608,7 +6600,6 @@
   /* ----- In-app YouVersion reader (YouVersion mobile app style): reads any verse (bundled NIV, YouVersion API when keyed, WEB fallback) ----- */
   if (ovs.yv) {
     const yv = ovs.yv;
-    const escY = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const YV_PASSAGES = {"COL.3.23":{"label":"Colossians 3:23","url":"https://www.bible.com/bible/111/COL.3.23.NIV","verses":[{"usfm":"COL.3.23","content":"Whatever you do, work at it with all your heart, as working for the Lord, not for human masters"}]},"1JN.3":{"label":"1 John 3","url":"https://www.bible.com/bible/111/1JN.3.NIV","verses":[{"usfm":"1JN.3.1","num":"1","content":"See what great love the Father has lavished on us, that we should be called children of God! And that is what we are! The reason the world does not know us is that it did not know him."},{"usfm":"1JN.3.2","num":"2","content":"Dear friends, now we are children of God, and what we will be has not yet been made known. But we know that when Christ appears,"},{"usfm":"1JN.3.3","num":"3","content":"All who have this hope in him purify themselves, just as he is pure."},{"usfm":"1JN.3.4","num":"4","content":"Everyone who sins breaks the law; in fact, sin is lawlessness."},{"usfm":"1JN.3.5","num":"5","content":"But you know that he appeared so that he might take away our sins. And in him is no sin."},{"usfm":"1JN.3.6","num":"6","content":"No one who lives in him keeps on sinning. No one who continues to sin has either seen him or known him."},{"usfm":"1JN.3.7","num":"7","content":"Dear children, do not let anyone lead you astray. The one who does what is right is righteous, just as he is righteous."},{"usfm":"1JN.3.8","num":"8","content":"The one who does what is sinful is of the devil, because the devil has been sinning from the beginning. The reason the Son of God appeared was to destroy the devil’s work."},{"usfm":"1JN.3.9","num":"9","content":"No one who is born of God will continue to sin, because God’s seed remains in them; they cannot go on sinning, because they have been born of God."},{"usfm":"1JN.3.10","num":"10","content":"This is how we know who the children of God are and who the children of the devil are: Anyone who does not do what is right is not God’s child, nor is anyone who does not love their brother and sister."},{"usfm":"1JN.3.11","num":"11","content":"For this is the message you heard from the beginning: We should love one another."},{"usfm":"1JN.3.12","num":"12","content":"Do not be like Cain, who belonged to the evil one and murdered his brother. And why did he murder him? Because his own actions were evil and his brother’s were righteous."},{"usfm":"1JN.3.13","num":"13","content":"Do not be surprised, my brothers and sisters,"},{"usfm":"1JN.3.14","num":"14","content":"We know that we have passed from death to life, because we love each other. Anyone who does not love remains in death."},{"usfm":"1JN.3.15","num":"15","content":"Anyone who hates a brother or sister is a murderer, and you know that no murderer has eternal life residing in him."},{"usfm":"1JN.3.16","num":"16","content":"This is how we know what love is: Jesus Christ laid down his life for us. And we ought to lay down our lives for our brothers and sisters."},{"usfm":"1JN.3.17","num":"17","content":"If anyone has material possessions and sees a brother or sister in need but has no pity on them, how can the love of God be in that person?"},{"usfm":"1JN.3.18","num":"18","content":"Dear children, let us not love with words or speech but with actions and in truth."},{"usfm":"1JN.3.19","num":"19","content":"This is how we know that we belong to the truth and how we set our hearts at rest in his presence:"},{"usfm":"1JN.3.20","num":"20","content":"If our hearts condemn us, we know that God is greater than our hearts, and he knows everything."},{"usfm":"1JN.3.21","num":"21","content":"Dear friends, if our hearts do not condemn us, we have confidence before God"},{"usfm":"1JN.3.22","num":"22","content":"and receive from him anything we ask, because we keep his commands and do what pleases him."},{"usfm":"1JN.3.23","num":"23","content":"And this is his command: to believe in the name of his Son, Jesus Christ, and to love one another as he commanded us."},{"usfm":"1JN.3.24","num":"24","content":"The one who keeps God’s commands lives in him, and he in them. And this is how we know that he lives in us: We know it by the Spirit he gave us."}]},"MAT.1.21":{"label":"Matthew 1:21","url":"https://www.bible.com/bible/111/MAT.1.21.NIV","verses":[{"usfm":"MAT.1.21","content":"She will give birth to a son, and you are to give him the name Jesus, because he will save his people from their sins.”"}]},"LUK.2.11":{"label":"Luke 2:11","url":"https://www.bible.com/bible/111/LUK.2.11.NIV","verses":[{"usfm":"LUK.2.11","content":"Today in the town of David a Savior has been born to you; he is the Messiah, the Lord."}]},"LUK.2.9-10":{"label":"Luke 2:9-10","url":"https://www.bible.com/bible/111/LUK.2.NIV","verses":[{"usfm":"LUK.2.9","num":"9","content":"An angel of the Lord appeared to them, and the glory of the Lord shone around them, and they were terrified."},{"usfm":"LUK.2.10","num":"10","content":"But the angel said to them, “Do not be afraid. I bring you good news that will cause great joy for all the people."}]},"LUK.2.7":{"label":"Luke 2:7","url":"https://www.bible.com/bible/111/LUK.2.7.NIV","verses":[{"usfm":"LUK.2.7","content":"and she gave birth to her firstborn, a son. She wrapped him in cloths and placed him in a manger, because there was no guest room available for them."}]},"LUK.1.49":{"label":"Luke 1:49","url":"https://www.bible.com/bible/111/LUK.1.49.NIV","verses":[{"usfm":"LUK.1.49","content":"for the Mighty One has done great things for me—\nholy is his name."}]},"LUK.1.35":{"label":"Luke 1:35","url":"https://www.bible.com/bible/111/LUK.1.35.NIV","verses":[{"usfm":"LUK.1.35","content":"The angel answered, “The Holy Spirit will come on you, and the power of the Most High will overshadow you. So the holy one to be born will be called the Son of God."}]},"ISA.7.14":{"label":"Isaiah 7:14","url":"https://www.bible.com/bible/111/ISA.7.14.NIV","verses":[{"usfm":"ISA.7.14","content":"Therefore the Lord himself will give you a sign: The virgin will conceive and give birth to a son, and will call him Immanuel."}]},"HEB.11.1":{"label":"Hebrews 11:1","url":"https://www.bible.com/bible/111/HEB.11.1.NIV","verses":[{"usfm":"HEB.11.1","content":"Now faith is confidence in what we hope for and assurance about what we do not see."}]},"PHP.4.4":{"label":"Philippians 4:4","url":"https://www.bible.com/bible/111/PHP.4.4.NIV","verses":[{"usfm":"PHP.4.4","content":"Rejoice in the Lord always. I will say it again: Rejoice!"}]},"COL.4.2":{"label":"Colossians 4:2","url":"https://www.bible.com/bible/111/COL.4.2.NIV","verses":[{"usfm":"COL.4.2","content":"Devote yourselves to prayer, being watchful and thankful."}]},"EPH.4.29":{"label":"Ephesians 4:29","url":"https://www.bible.com/bible/111/EPH.4.29.NIV","verses":[{"usfm":"EPH.4.29","content":"Do not let any unwholesome talk come out of your mouths, but only what is helpful for building others up according to their needs, that it may benefit those who listen."}]},"1JN.5.14":{"label":"1 John 5:14","url":"https://www.bible.com/bible/111/1JN.5.14.NIV","verses":[{"usfm":"1JN.5.14","content":"This is the confidence we have in approaching God: that if we ask anything according to his will, he hears us."}]},"ISA.9.2":{"label":"Isaiah 9:2","url":"https://www.bible.com/bible/111/ISA.9.2.NIV","verses":[{"usfm":"ISA.9.2","content":"The people walking in darkness\nhave seen a great light;\non those living in the land of deep darkness\na light has dawned."}]},"MAT.7.7":{"label":"Matthew 7:7","url":"https://www.bible.com/bible/111/MAT.7.7.NIV","verses":[{"usfm":"MAT.7.7","content":"“Ask and it will be given to you; seek and you will find; knock and the door will be opened to you."}]}};
     const YV_SAVED = new Set();
     const YV_HL = new Set();
@@ -6625,7 +6616,7 @@
         const meta = document.querySelector('meta[name="yvp-app-key"]');
         if (meta && meta.content && meta.content.trim()) return meta.content.trim();
         if (window.YVP_APP_KEY) return String(window.YVP_APP_KEY).trim();
-        const ls = localStorage.getItem('mavuno-yvp-key');
+        const ls = Store.get(() => localStorage.getItem('mavuno-yvp-key'));
         return ls ? ls.trim() : '';
       } catch (e) { return ''; }
     };
@@ -6708,13 +6699,11 @@
     };
     let yvPreferred = 'NIV';
     // The chosen Bible version lasts for this browser session (sessionStorage, cleared when the tab closes)
-    try {
-      const savedVer = sessionStorage.getItem('mavuno-bible-version');
-      if (savedVer === 'NIV' || savedVer === 'BSB' || savedVer === 'WEB') yvPreferred = savedVer;
-    } catch (e) {}
+    const savedVer = Store.get(() => sessionStorage.getItem('mavuno-bible-version'));
+    if (savedVer === 'NIV' || savedVer === 'BSB' || savedVer === 'WEB') yvPreferred = savedVer;
     const setPreferredVersion = v => {
       yvPreferred = v;
-      try { sessionStorage.setItem('mavuno-bible-version', v); } catch (e) {}
+      Store.set(() => sessionStorage.setItem('mavuno-bible-version', v));
     };
     const setYvTag = v => {
       const b = $('#yvOpenVer'); if (b) { b.textContent = v; b.setAttribute('aria-label', 'Bible version: ' + v); }
@@ -6740,7 +6729,7 @@
     };
     const renderYvError = (label, message) => {
       setBars(label || 'Bible');
-      $('#yvText', yv).innerHTML = '<div class="yv-err"><p>' + escY(message) + '</p><button class="ov-btn rfl-inline-btn" type="button" id="yvRetry">Try again</button></div>';
+      $('#yvText', yv).innerHTML = '<div class="yv-err"><p>' + esc(message) + '</p><button class="ov-btn rfl-inline-btn" type="button" id="yvRetry">Try again</button></div>';
       const ver = $('#yvVer', yv); if (ver) ver.textContent = '';
       const hint = $('#yvHint', yv); if (hint) hint.hidden = true;
       const note = $('#yvNote', yv); if (note) { note.hidden = true; note.textContent = ''; }
@@ -6769,10 +6758,10 @@
           const key = (n && base) ? base + '.' + n : '';
           const hl = !!key && YV_HL.has(key);
           const ref = n ? yvVerseRef(parsed, n) : (parsed.label || item.label);
-          return '<p class="yv-v' + (hl ? ' is-hl' : '') + '"' + (n ? ' data-v="' + escY(n) + '" data-usfm="' + escY(usfm) + '" data-key="' + escY(key) + '" data-ref="' + escY(ref) + '" tabindex="0"' : '') + '>' +
-            (n ? '<sup class="yv-n">' + escY(n) + '</sup>' : '') + escY(v.text) + '</p>';
+          return '<p class="yv-v' + (hl ? ' is-hl' : '') + '"' + (n ? ' data-v="' + esc(n) + '" data-usfm="' + esc(usfm) + '" data-key="' + esc(key) + '" data-ref="' + esc(ref) + '" tabindex="0"' : '') + '>' +
+            (n ? '<sup class="yv-n">' + esc(n) + '</sup>' : '') + esc(v.text) + '</p>';
         }).join('');
-        return '<div class="yv-part" data-usfm="' + escY(parsed.usfm || '') + '">' + (multi ? '<h3 class="yv-part-ref">' + escY(item.label) + '</h3>' : '') + body + '</div>';
+        return '<div class="yv-part" data-usfm="' + esc(parsed.usfm || '') + '">' + (multi ? '<h3 class="yv-part-ref">' + esc(item.label) + '</h3>' : '') + body + '</div>';
       }).join('');
       const hint = $('#yvHint', yv); if (hint) hint.hidden = false;
       const versions = [...new Set(entries.map(e => e.item.version))];
@@ -6916,11 +6905,9 @@
     const YV_APP_MB = 8;
     const YV_DEVICE_FREE_MB = 4198; // ~4.1 GB free on this device
     const yvOffline = new Set();
-    try {
-      const rawOff = JSON.parse(sessionStorage.getItem('mavuno-offline-bibles') || '[]');
-      if (Array.isArray(rawOff)) rawOff.forEach(v => { if (YV_OFFLINE_SIZES[v]) yvOffline.add(v); });
-    } catch (e) {}
-    const saveYvOffline = () => { try { sessionStorage.setItem('mavuno-offline-bibles', JSON.stringify([...yvOffline])); } catch (e) {} };
+    const rawOff = Store.getJSON(() => sessionStorage.getItem('mavuno-offline-bibles'), []);
+    if (Array.isArray(rawOff)) rawOff.forEach(v => { if (YV_OFFLINE_SIZES[v]) yvOffline.add(v); });
+    const saveYvOffline = () => Store.set(() => sessionStorage.setItem('mavuno-offline-bibles', JSON.stringify([...yvOffline])));
     const yvOfflineUsed = () => [...yvOffline].reduce((n, v) => n + (YV_OFFLINE_SIZES[v] || 0), 0);
     /* Offline downloads live in the Open Bible version picker rows (#yvOpenVerMenu): idle → busy (≈700 ms) → on */
     const yvDlBusy = new Set();
@@ -7119,7 +7106,7 @@
     const renderBooks = () => {
       if (!booksEl) return;
       const list = browseTest === 'old' ? BIBLE_BOOKS.slice(0, 39) : BIBLE_BOOKS.slice(39);
-      booksEl.innerHTML = list.map(b => '<button type="button" class="yv-book" data-usfm="' + b[1] + '"><span class="yv-book-n">' + escY(b[0]) + '</span><span class="yv-book-c">' + b[2] + '</span></button>').join('');
+      booksEl.innerHTML = list.map(b => '<button type="button" class="yv-book" data-usfm="' + b[1] + '"><span class="yv-book-n">' + esc(b[0]) + '</span><span class="yv-book-c">' + b[2] + '</span></button>').join('');
       booksEl.hidden = false;
       if (chapsEl) { chapsEl.hidden = true; chapsEl.innerHTML = ''; }
     };
@@ -7128,7 +7115,7 @@
       if (!b || !chapsEl) return;
       if (booksEl) booksEl.hidden = true;
       chapsEl.hidden = false;
-      chapsEl.innerHTML = '<div class="yv-browse-head"><b>' + escY(b[0]) + '</b><button type="button" class="yv-back-books" id="yvBackBooks">‹ Books</button></div>' +
+      chapsEl.innerHTML = '<div class="yv-browse-head"><b>' + esc(b[0]) + '</b><button type="button" class="yv-back-books" id="yvBackBooks">‹ Books</button></div>' +
         Array.from({ length: b[2] }, (_, i) => '<button type="button" class="yv-chap" data-usfm="' + b[1] + '" data-ch="' + (i + 1) + '">' + (i + 1) + '</button>').join('');
     };
     const bpRead = $('#bpRead');
@@ -7290,7 +7277,7 @@
       myDevoCard.hidden = !MY_DEVOTIONS.length;
       myDevoList.innerHTML = MY_DEVOTIONS.map(d =>
         '<div class="yv-devo" data-devo="' + d.id + '" title="Double-click to edit">' +
-          '<div class="yv-devo-meta"><b>' + escY(d.ref) + '</b><small>' + escY(d.date) + (d.shared ? ' · Shared with ' + escY(d.shared) : '') + '</small></div>' +
+          '<div class="yv-devo-meta"><b>' + esc(d.ref) + '</b><small>' + esc(d.date) + (d.shared ? ' · Shared with ' + esc(d.shared) : '') + '</small></div>' +
           '<div class="yv-devo-actions"><button type="button" data-devo-share="' + d.id + '">Share</button><button type="button" data-devo-pray="' + d.id + '">Pray</button></div>' +
         '</div>'
       ).join('');
