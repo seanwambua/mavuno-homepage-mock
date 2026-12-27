@@ -18,6 +18,11 @@
   }
   :root { --star-beat: 3.8s; }
   * { box-sizing: border-box; }
+  /* text selection uses the accent orange everywhere (normal text, bubbles, inputs, textareas) */
+  ::selection { background: var(--orange); color: #fff; }
+  ::-moz-selection { background: var(--orange); color: #fff; }
+  .phone.dark ::selection { background: rgba(240,78,35,.9); color: #fff; }
+  .phone.dark ::-moz-selection { background: rgba(240,78,35,.9); color: #fff; }
   html, body { margin: 0; }
   /* page backdrop: neutral-200 (warm stone-200) so the paper-coloured phone frame stands out */
   html { background: #E7E5E4; transition: background .4s ease; }
@@ -1363,149 +1368,158 @@
   @keyframes typingDot { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-3px); opacity: .9; } }
 
   /* ---------- Immersive group page (Connect → group) ---------- */
-  .grp-ov { background: var(--paper); padding-bottom: 66px; }
-  /* header row: back chevron + group monogram + name/meta + more (Inbox thread pattern) */
+  .grp-ov { background: var(--paper); padding-bottom: 66px; --grp-accent-ink: color-mix(in srgb, var(--orange) 72%, var(--ink)); }
+  .phone.dark .grp-ov { --grp-accent-ink: #FFB79A; }
+  /* header: back chevron + monogram + ONE text block (name on one line, one muted meta line) + more */
+  .grp-head { padding: 12px 14px 8px; }
   .grp-hav { width: 34px; height: 34px; border-radius: 12px; font-size: 11px; }
   .grp-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .grp-titleline { display: flex; align-items: flex-start; min-width: 0; }
-  /* the full group name wraps to at most two lines — never truncated */
-  .grp-titleline .ov-title { min-width: 0; flex: 1; white-space: normal; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.18; }
-  /* kicker + You lead chips sit on their own quiet line, clear of the name and meta width */
-  .grp-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
-  .grp-chips .ib-gtype { margin-left: 0; flex: none; }
-  /* meta gets its own full-width line; wraps only at the · separators, at most two lines */
-  .grp-meta { display: flex; flex-wrap: wrap; min-width: 0; max-height: 2.6em; overflow: hidden; font-size: 9.5px; line-height: 1.3; color: var(--muted); }
-  .grp-meta-s { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-  .grp-meta-s:not(:last-child)::after { content: "·"; margin: 0 3px; }
-  .grp-you { flex: none; font-size: 7.5px; font-weight: 800; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); background: rgba(240,78,35,.12); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
-  .phone.dark .grp-you { background: rgba(240,78,35,.2); color: #FFB79A; }
+  .grp-titleline { display: flex; align-items: center; min-width: 0; }
+  .grp-titleline .ov-title { min-width: 0; flex: 1; font-size: 16px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grp-metaline { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .grp-meta { min-width: 0; flex: 0 1 auto; font-size: 9.5px; line-height: 1.35; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grp-you { flex: none; font-size: 9.5px; font-weight: 600; line-height: 1.35; color: var(--orange); white-space: nowrap; }
+  .phone.dark .grp-you { color: #FFB79A; }
   .grp-more { flex: none; }
   .grp-more svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
   /* segmented tabs reuse .rfl-tabs / .rfl-tab, four columns */
   .rfl-tabs.grp-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* body: only the panel scroller moves; the composer stays pinned above the bottom nav */
-  .grp-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 20px; }
+  .grp-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 20px; }
+  /* soft paper fade right above the pinned composer so a bubble never cuts off abruptly */
+  #grpCompose { position: relative; }
+  #grpCompose::before { content: ""; position: absolute; left: -12px; right: -12px; bottom: 100%; height: 20px; background: linear-gradient(to top, var(--paper), transparent); pointer-events: none; }
   .grp-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
   .grp-scroll::-webkit-scrollbar { display: none; }
   .grp-panel { padding: 8px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
-  .grp-notice { padding: 11px 12px; }
-  .grp-notice-h { display: flex; align-items: center; gap: 6px; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .grp-notice-h svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-notice p { margin: 5px 0 0; font-size: 11px; line-height: 1.5; font-weight: 500; }
-  .grp-notice small { display: block; margin-top: 5px; font-size: 9px; color: var(--muted); }
-  .grp-wall-h { margin: 4px 2px 0; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  /* wall feed: Inbox thread bubbles + quiet reaction pills */
-  .grp-feed { display: flex; flex-direction: column; gap: 6px; }
-  .grp-feed .ib-msg .ib-time { margin-top: 4px; }
-  .grp-feed .ib-msg.is-me .ib-time { margin-right: 2px; }
-  .grp-feed .ib-msg.is-me .grp-reacts { margin-right: 0; }
-  .grp-reacts { display: flex; align-items: center; gap: 5px; margin: 5px 0 0 2px; flex-wrap: wrap; }
-  .ib-msg.is-me .grp-reacts { justify-content: flex-end; margin-right: 2px; }
-  .grp-reacts button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(27,22,20,.06); color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 4px 8px; line-height: 1; }
-  .phone.dark .grp-reacts button { background: rgba(255,255,255,.09); }
-  .grp-reacts button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-reacts button.on { background: rgba(240,78,35,.14); color: var(--orange); }
-  .phone.dark .grp-reacts button.on { background: rgba(240,78,35,.2); color: #FFB79A; }
-  .grp-reacts button.reply { background: transparent; color: var(--orange); padding-left: 4px; }
-  .phone.dark .grp-reacts button.reply { background: transparent; color: #FFB79A; }
-  /* engagement (RSVP + question of the week) folded into one quiet card */
-  .grp-engage { display: flex; flex-direction: column; gap: 10px; padding: 11px 12px; }
-  .grp-engage-top { display: flex; align-items: center; gap: 8px; }
-  .grp-engage-when { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 9.5px; font-weight: 700; line-height: 1.35; color: var(--ink); white-space: nowrap; }
-  .grp-engage-when svg { width: 13px; height: 13px; flex: none; fill: none; stroke: var(--orange); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-rsvp { display: flex; gap: 6px; flex: none; margin-left: auto; }
-  .grp-rsvp button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 9px; font-weight: 700; padding: 6px 8px; line-height: 1; white-space: nowrap; }
-  .phone.dark .grp-rsvp button { background: rgba(255,255,255,.09); }
-  .grp-rsvp button small { font-size: 8.5px; font-weight: 700; color: var(--muted); }
-  .grp-rsvp button.on { background: rgba(240,78,35,.14); color: var(--orange); }
-  .phone.dark .grp-rsvp button.on { background: rgba(240,78,35,.2); color: #FFB79A; }
-  .grp-rsvp button.on small { color: inherit; }
-  .grp-q { border-top: 1px solid var(--line); padding-top: 10px; }
-  .grp-q p { margin: 4px 0 8px; font-size: 11.5px; font-weight: 700; line-height: 1.4; }
-  .grp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .grp-qchip { text-align: left; line-height: 1.3; padding: 7px 10px; }
-  .phone.dark .grp-qchip.on { background: rgba(240,78,35,.2); color: #FFB79A; }
-  /* members */
+  /* messages: room for the last bubble to scroll clear above the pinned composer (composer is 54 px + 10 px margin) */
+  .grp-panel[data-grpanel="messages"] { padding-bottom: 76px; }
+  /* notice: ONE quiet line at the top of the wall; tapping opens the full notice sheet */
+  .grp-notice { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 36px; padding: 0 12px; border: 0; border-left: 2px solid var(--orange); border-radius: 12px; background: rgba(240,78,35,.08); color: var(--ink); font-family: inherit; text-align: left; flex: none; }
+  .phone.dark .grp-notice { background: rgba(240,78,35,.14); }
+  .grp-notice:hover { background: rgba(240,78,35,.13); }
+  .phone.dark .grp-notice:hover { background: rgba(240,78,35,.2); }
+  .grp-notice svg { width: 13px; height: 13px; flex: none; fill: none; stroke: var(--orange); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .phone.dark .grp-notice svg { stroke: #FFB79A; }
+  .grp-notice-lbl { flex: none; font-size: 9.5px; font-weight: 600; line-height: 1.3; color: var(--grp-accent-ink); }
+  .grp-notice-txt { flex: 1; min-width: 0; font-size: 11px; font-weight: 500; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* notice sheet (bottom sheet) */
+  .grp-sheet { bottom: 66px; }
+  .grp-sheet .ib-sheet-panel { gap: 8px; }
+  .grp-sn-text { margin: 2px 0 0; font-size: 12px; line-height: 1.55; }
+  .grp-sn-by { display: block; font-size: 9.5px; color: var(--muted); }
+  .grp-sn-close { width: 100%; min-height: 42px; margin-top: 6px; border: 0; border-radius: 999px; background: rgba(27,22,20,.06); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 600; }
+  .phone.dark .grp-sn-close { background: rgba(255,255,255,.09); }
+  /* question of the week: pinned system card (orange tint + accent edge), the first item of the feed */
+  .grp-ask { background: rgba(240,78,35,.08); border-left: 2px solid var(--orange); border-radius: 14px; padding: 11px 12px 4px; }
+  .phone.dark .grp-ask { background: rgba(240,78,35,.14); }
+  .grp-ask-lbl { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.3; color: var(--grp-accent-ink); }
+  .grp-ask-q { margin: 3px 0 4px; font-size: 12px; font-weight: 700; line-height: 1.4; }
+  .grp-ask-opts { display: flex; flex-direction: column; }
+  .grp-ask-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 38px; padding: 8px 2px 8px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500; line-height: 1.35; text-align: left; }
+  .grp-ask-opt::after { content: ""; flex: none; width: 6px; height: 6px; margin-right: 3px; border-right: 1.5px solid var(--grp-accent-ink); border-bottom: 1.5px solid var(--grp-accent-ink); transform: rotate(-45deg); opacity: .8; }
+  .grp-ask-opt:disabled { color: var(--muted); cursor: default; }
+  .grp-ask-opt:disabled::after { display: none; }
+  .grp-ask-opt.on::after { width: 11px; height: 5px; margin-right: 0; border-right: 0; border-left: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(-45deg) translate(1px, -1px); opacity: 1; }
+  .grp-ask-opt.on { color: var(--grp-accent-ink); font-weight: 700; }
+  /* feed: Inbox thread bubbles, tighter runs, quiet inline reactions */
+  .grp-feed { display: flex; flex-direction: column; gap: 3px; }
+  .grp-feed .ib-day { text-transform: none; letter-spacing: 0; font-size: 9.5px; font-weight: 600; margin: 10px 0 4px; }
+  .grp-feed .ib-msg.run-start { margin-top: 7px; }
+  .grp-feed .ib-bub { font-size: 11.5px; padding: 8px 12px; }
+  .grp-feed .ib-sender { font-size: 9.5px; font-weight: 600; margin: 0 0 3px 9px; }
+  .grp-feed .ib-msg .ib-time { font-size: 9px; margin: 0 4px 0 2px; }
+  .grp-feed .ib-msg.is-me .ib-time { margin: 0 2px 0 4px; }
+  .grp-reacts { display: flex; align-items: center; gap: 0; margin: -2px 0 -6px -6px; flex-wrap: wrap; }
+  .ib-msg.is-me .grp-reacts { justify-content: flex-end; margin: -2px -6px -6px 0; }
+  .grp-reacts button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-family: inherit; font-size: 9.5px; font-weight: 600; padding: 0 6px; line-height: 1; }
+  .grp-reacts button:hover { background: rgba(27,22,20,.05); }
+  .phone.dark .grp-reacts button:hover { background: rgba(255,255,255,.06); }
+  .grp-reacts button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-reacts button.on { color: var(--orange); }
+  .phone.dark .grp-reacts button.on { color: #FFB79A; }
+  .grp-reacts button.on svg { fill: currentColor; }
+  /* members: one card, hairline rows, quiet Encourage */
+  .grp-sum { margin: 0 2px; font-size: 9.5px; font-weight: 500; line-height: 1.4; color: var(--muted); }
   .grp-members { padding: 2px 12px; }
-  .grp-member { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  .grp-member { display: flex; align-items: center; gap: 10px; padding: 8px 0; min-height: 48px; border-bottom: 1px solid var(--line); }
   .grp-member:last-child { border-bottom: 0; }
-  .grp-member .ib-av { width: 34px; height: 34px; font-size: 10.5px; }
+  .grp-member .ib-av { width: 32px; height: 32px; font-size: 10px; }
   .grp-member-who { min-width: 0; flex: 1; }
-  .grp-member-who b { display: block; font-size: 11.5px; font-weight: 700; }
-  .grp-member-who small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 1px; }
-  .grp-role { flex: none; font-size: 8px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 0; background: rgba(27,22,20,.06); border-radius: 999px; padding: 3px 7px; color: var(--muted); }
-  .phone.dark .grp-role { background: rgba(255,255,255,.09); }
-  .grp-role.lead { background: rgba(240,78,35,.12); color: var(--orange); }
-  .phone.dark .grp-role.lead { background: rgba(240,78,35,.2); color: #FFB79A; }
-  .grp-enc { border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 7px 10px; flex: none; }
-  .phone.dark .grp-enc { background: rgba(255,255,255,.09); }
-  .grp-enc:hover { background: rgba(240,78,35,.12); color: var(--orange); }
-  .phone.dark .grp-enc:hover { background: rgba(240,78,35,.2); color: #FFB79A; }
-  /* prayer wall */
+  .grp-member-who b { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grp-member-who small { display: block; font-size: 9.5px; line-height: 1.3; color: var(--muted); margin-top: 1px; }
+  .grp-enc { flex: none; min-height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 600; padding: 0 8px; margin-right: -8px; }
+  .grp-enc:hover { background: rgba(27,22,20,.05); color: var(--ink); }
+  .phone.dark .grp-enc:hover { background: rgba(255,255,255,.06); }
+  /* prayer wall: same card vocabulary, quiet I prayed toggle */
   .grp-prayers { display: flex; flex-direction: column; gap: 10px; }
-  .grp-prayer { padding: 11px 12px; }
-  .grp-prayer p { margin: 0; font-size: 11px; line-height: 1.5; }
-  .grp-prayer-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; }
-  .grp-prayer-foot small { font-size: 9px; color: var(--muted); }
-  .grp-pray-btn { border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px; }
-  .phone.dark .grp-pray-btn { background: rgba(255,255,255,.09); }
-  .grp-pray-btn svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-pray-btn.on { background: var(--orange); color: #fff; }
-  .phone.dark .grp-pray-btn.on { background: var(--orange); color: #fff; }
-  /* calendar */
-  .grp-next { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; font-family: inherit; color: var(--ink); }
-  .grp-next:hover { background: rgba(240,78,35,.04); }
-  .phone.dark .grp-next:hover { background: #211D1B; }
+  .grp-prayer { padding: 12px 12px 4px; }
+  .grp-prayer p { margin: 0; font-size: 11.5px; line-height: 1.55; }
+  .grp-prayer-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+  .grp-prayer-foot small { font-size: 9.5px; color: var(--muted); }
+  .grp-pray-btn { min-height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 600; padding: 0 8px; margin-right: -8px; white-space: nowrap; }
+  .grp-pray-btn:hover { background: rgba(27,22,20,.05); color: var(--ink); }
+  .phone.dark .grp-pray-btn:hover { background: rgba(255,255,255,.06); }
+  .grp-pray-btn.on { color: var(--orange); }
+  .phone.dark .grp-pray-btn.on { color: #FFB79A; }
+  /* calendar: next meeting card (date tile, title, meta, RSVP, Add to calendar) + a plain list after it */
+  .grp-meet { display: flex; flex-direction: column; gap: 12px; padding: 14px 12px 6px; }
+  .grp-meet-top { display: flex; align-items: flex-start; gap: 11px; }
   .grp-date { width: 44px; height: 48px; flex: none; border-radius: 12px; background: rgba(240,78,35,.12); color: var(--orange); display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .phone.dark .grp-date { background: rgba(240,78,35,.2); color: #FFB79A; }
   .grp-date b { font-size: 17px; font-weight: 800; line-height: 1; }
-  .grp-date span { font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
-  .grp-next-who { min-width: 0; flex: 1; }
-  .grp-next-who b { display: block; font-size: 12px; font-weight: 700; }
-  .grp-next-who small { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-  .grp-next-add { flex: none; font-size: 9.5px; font-weight: 700; color: var(--orange); }
-  .phone.dark .grp-next-add { color: #FFB79A; }
-  .grp-agenda { display: flex; flex-direction: column; margin-top: 2px; }
-  .grp-agenda-row { display: flex; align-items: center; gap: 10px; padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 11px; }
-  .grp-agenda-row:last-child { border-bottom: 0; padding-bottom: 2px; }
-  .grp-agenda-row time { font-size: 9px; font-weight: 700; color: var(--orange); width: 52px; flex: none; }
-  .phone.dark .grp-agenda-row time { color: #FFB79A; }
-  .grp-agenda-row span { flex: 1; font-weight: 500; }
-  .grp-agenda-row small { font-size: 9px; color: var(--muted); }
+  .grp-date span { font-size: 9px; font-weight: 600; margin-top: 2px; }
+  .grp-meet-who { min-width: 0; flex: 1; }
+  .grp-meet-lbl { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+  .grp-meet-who b { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; line-height: 1.35; }
+  .grp-meet-who small { display: block; margin-top: 2px; font-size: 9.5px; color: var(--muted); line-height: 1.4; }
+  .grp-rsvp { display: flex; gap: 8px; }
+  .grp-rsvp button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 10.5px; font-weight: 600; padding: 0 10px; white-space: nowrap; }
+  .grp-rsvp button small { font-size: 9.5px; font-weight: 600; color: var(--muted); }
+  .grp-rsvp button:hover { background: rgba(27,22,20,.04); }
+  .phone.dark .grp-rsvp button:hover { background: rgba(255,255,255,.05); }
+  .grp-rsvp button.on { border-color: var(--orange); color: var(--orange); }
+  .phone.dark .grp-rsvp button.on { color: #FFB79A; }
+  .grp-rsvp button.on small { color: inherit; }
+  .grp-addcal { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; min-height: 36px; margin-bottom: 4px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 600; padding: 0 2px; }
+  .grp-addcal:hover { color: var(--ink); }
+  .grp-addcal svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-agenda-lbl { margin: 6px 2px -4px; font-size: 9.5px; font-weight: 600; color: var(--muted); }
+  .grp-agenda { display: flex; flex-direction: column; }
+  .grp-agenda-row { display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+  .grp-agenda-row:last-child { border-bottom: 0; }
+  .grp-agenda-row time { font-size: 9.5px; font-weight: 600; color: var(--muted); width: 46px; flex: none; }
+  .grp-agenda-row span { flex: 1; min-width: 0; font-weight: 500; }
+  .grp-agenda-row small { font-size: 9.5px; color: var(--muted); }
 
   /* ===== group polls & surveys (leader tools) ===== */
   .grp-polls { display: flex; flex-direction: column; gap: 10px; }
+  .grp-poll { padding: 12px; background: rgba(240,78,35,.08); border-left: 2px solid var(--orange); border-radius: 14px; }
+  .phone.dark .grp-poll { background: rgba(240,78,35,.14); }
   .grp-poll-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .grp-poll-kind { display: inline-flex; align-items: center; gap: 5px; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .grp-poll-kind svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-poll-kind em { font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 8.5px; color: var(--muted); }
-  .grp-poll-x { border: 0; background: rgba(27,22,20,.06); color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 5px 9px; line-height: 1; }
-  .phone.dark .grp-poll-x { background: rgba(255,255,255,.09); }
-  .grp-poll-x:hover { color: var(--orange); }
-  .grp-poll.owner .grp-poll-kind em { color: var(--orange); }
-  .phone.dark .grp-poll.owner .grp-poll-kind em { color: #FFB79A; }
+  .grp-poll-kind { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 600; color: var(--grp-accent-ink); }
+  .grp-poll-kind svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .grp-poll-kind em { font-style: normal; font-weight: 500; font-size: 9.5px; color: var(--muted); }
+  .grp-poll-x { min-height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-family: inherit; font-size: 10px; font-weight: 600; padding: 0 8px; margin-right: -6px; }
+  .grp-poll-x:hover { background: rgba(27,22,20,.05); color: var(--ink); }
+  .phone.dark .grp-poll-x:hover { background: rgba(255,255,255,.06); }
+  .grp-poll.owner .grp-poll-kind em { color: var(--grp-accent-ink); }
+  .grp-poll p { margin: 4px 0 2px; font-size: 12px; font-weight: 700; line-height: 1.4; }
   .grp-poll.closed .grp-opt { opacity: .72; }
-  .grp-poll.closed .grp-opt .fill { opacity: .6; }
-  .grp-poll p { margin: 6px 0 2px; font-size: 11.5px; font-weight: 700; line-height: 1.4; }
-  .grp-poll-meta .tag { font-size: 7.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgba(240,78,35,.12); color: var(--orange); border-radius: 999px; padding: 3px 6px; }
-  .grp-poll { padding: 12px; }
-  .grp-poll-h { display: flex; align-items: center; gap: 6px; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .grp-poll-h svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .grp-opt { position: relative; display: block; width: 100%; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 12px; font-family: inherit; text-align: left; padding: 9px 11px; margin-top: 6px; overflow: hidden; font-size: 10.5px; font-weight: 600; }
-  .grp-opt .fill { position: absolute; top: 0; bottom: 0; left: 0; background: rgba(240,78,35,.13); pointer-events: none; transition: width .3s ease; }
-  .phone.dark .grp-opt .fill { background: rgba(240,78,35,.22); }
-  .grp-opt > span, .grp-opt > b { position: relative; z-index: 1; }
-  .grp-opt > b { float: right; font-size: 9.5px; color: var(--muted); margin-left: 8px; }
-  .grp-opt.on { border-color: var(--orange); }
-  .grp-opt.on > b { color: var(--orange); }
-  .phone.dark .grp-opt.on > b { color: #FFB79A; }
+  .grp-opt { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: left; padding: 10px 0 13px; font-size: 11px; font-weight: 500; line-height: 1.35; }
+  .grp-opt > span { flex: 1; min-width: 0; }
+  .grp-opt > b { flex: none; font-size: 10px; font-weight: 600; color: var(--muted); }
+  /* thin result bar under each option label (no full-row fills, no width animation) */
+  .grp-opt::before { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 3px; border-radius: 2px; background: rgba(27,22,20,.1); }
+  .phone.dark .grp-opt::before { background: rgba(255,255,255,.14); }
+  .grp-opt .fill { position: absolute; left: 0; bottom: 5px; height: 3px; border-radius: 2px; background: var(--orange); opacity: .75; pointer-events: none; }
+  .grp-opt.on > b { color: var(--grp-accent-ink); }
   .grp-opt.grp-sopt .box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--muted); flex: none; display: grid; place-items: center; margin-right: 2px; }
-  .grp-opt.grp-sopt { display: flex; align-items: center; gap: 7px; }
   .grp-opt.grp-sopt .sopt-label { flex: 1; }
   .grp-opt.grp-sopt.on .box { border-color: var(--orange); background: var(--orange); }
   .grp-opt.grp-sopt.on .box::after { content: ""; width: 6px; height: 3.5px; border-left: 1.7px solid #fff; border-bottom: 1.7px solid #fff; transform: rotate(-45deg) translate(0.5px, -0.5px); }
-  .grp-poll small { display: block; margin-top: 8px; font-size: 9px; color: var(--muted); }
-  .grp-survey-submit { width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 10px 12px; margin-top: 8px; min-height: 38px; }
+  .grp-poll small { display: block; margin-top: 4px; font-size: 9.5px; color: var(--muted); }
+  .grp-survey-submit { width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #fff; font-family: inherit; font-size: 11px; font-weight: 700; padding: 10px 12px; margin-top: 8px; min-height: 40px; }
   .grp-survey-submit:disabled { opacity: .45; }
   .grp-pollbtn { width: 32px; height: 32px; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; }
   .grp-pollbtn:hover { background: rgba(27,22,20,.06); color: var(--ink); }
@@ -1513,24 +1527,26 @@
   .grp-pollbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .grp-pollbtn[aria-expanded="true"] { background: rgba(240,78,35,.12); color: var(--orange); }
   .phone.dark .grp-pollbtn[aria-expanded="true"] { background: rgba(240,78,35,.2); color: #FFB79A; }
-  .grp-builder { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+  .grp-builder { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: rgba(240,78,35,.08); border-left: 2px solid var(--orange); border-radius: 14px; }
+  .phone.dark .grp-builder { background: rgba(240,78,35,.14); }
   .grp-builder-top { display: flex; align-items: center; justify-content: space-between; }
   .grp-builder-top b { font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
-  .grp-builder-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(27,22,20,.07); color: var(--ink); font-size: 15px; line-height: 1; padding: 0; }
+  .grp-builder-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(27,22,20,.07); color: var(--ink); font-size: 15px; line-height: 1; padding: 0; }
   .phone.dark .grp-builder-x { background: rgba(255,255,255,.09); }
   .grp-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .grp-kind { border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 10px; font-family: inherit; font-size: 9.5px; font-weight: 700; padding: 8px 6px; line-height: 1.25; text-align: center; }
-  .grp-kind small { display: block; font-size: 8px; font-weight: 500; color: var(--muted); margin-top: 1px; }
-  .grp-kind.on { border-color: var(--orange); background: rgba(240,78,35,.08); color: var(--orange); }
-  .grp-kind.on small { color: var(--orange); }
-  .grp-builder .ov-input { min-height: 36px; font-size: 11px; padding: 8px 10px; }
-  .grp-builder-label { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .grp-kind { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 10px; font-family: inherit; font-size: 10px; font-weight: 600; padding: 8px 6px; line-height: 1.25; text-align: center; }
+  .grp-kind small { display: block; font-size: 9px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+  .grp-kind.on { border-color: var(--orange); background: rgba(240,78,35,.08); color: var(--grp-accent-ink); }
+  .grp-kind.on small { color: var(--grp-accent-ink); }
+  .grp-builder .ov-input { min-height: 36px; font-size: 11px; padding: 8px 10px; background: var(--paper); }
+  .grp-builder .ov-link { color: var(--grp-accent-ink); }
+  .grp-builder-label { font-size: 9.5px; font-weight: 600; color: var(--grp-accent-ink); }
   .grp-builder-row { display: flex; gap: 6px; align-items: center; }
   .grp-builder-row .ov-input { flex: 1; }
-  .grp-builder-del { width: 30px; height: 30px; flex: none; border: 0; background: transparent; color: var(--muted); font-size: 16px; line-height: 1; border-radius: 50%; }
+  .grp-builder-del { width: 32px; height: 32px; flex: none; border: 0; background: transparent; color: var(--muted); font-size: 16px; line-height: 1; border-radius: 50%; }
   .grp-builder-del:hover { color: var(--orange); }
-  .grp-builder-note { margin: 0; font-size: 8.5px; color: var(--muted); line-height: 1.45; }
-  .grp-builder-err { font-size: 9px; font-weight: 700; color: #C62828; margin: 0; }
+  .grp-builder-note { margin: 0; font-size: 9.5px; color: var(--muted); line-height: 1.45; }
+  .grp-builder-err { font-size: 9.5px; font-weight: 700; color: #C62828; margin: 0; }
   .phone.dark .grp-builder-err { color: #FF8A80; }
 
   /* ===== Reflection (Bible · Devotion · Journal · Prayer) & Devotion reader ===== */
@@ -2292,7 +2308,7 @@
       <!-- Member portal: Connect (staging /mygroups parity) -->
       <div class="ov" id="connectOv" role="dialog" aria-modal="true" aria-label="Connect: My Groups" hidden>
         <div class="ov-top">
-          <button class="ov-close" type="button" data-ov-close aria-label="Close Connect">×</button>
+          <button class="ov-close rfl-back" type="button" data-ov-close aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <div class="ov-title">My Groups</div>
           <button class="ov-tour" type="button" id="connectTourBtn" aria-label="Tour Connect">Tour</button>
         </div>
@@ -2636,8 +2652,7 @@
           <span class="ib-av grp grp-hav" id="grpAvatar" aria-hidden="true">MM</span>
           <div class="grp-who">
             <div class="grp-titleline"><div class="ov-title" id="grpName">MoroMoro</div></div>
-            <div class="grp-chips"><span class="ib-gtype" id="grpKicker">Discipleship Group</span><span class="grp-you" id="grpYou" title="You lead this group" hidden>You lead</span></div>
-            <small class="grp-meta" id="grpMeta">Waiyaki Way campus · Thursday 19:00 · 29 members</small>
+            <div class="grp-metaline"><small class="grp-meta" id="grpMeta">Discipleship Group · Thursday 19:00 · 29 members</small><span class="grp-you" id="grpYou" title="You lead this group" hidden>You lead</span></div>
           </div>
           <button class="ib-act grp-more" id="grpMore" type="button" aria-label="Group options" title="Group options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
         </div>
@@ -2650,15 +2665,14 @@
         <div class="grp-body">
           <div class="grp-scroll" id="grpScroll">
             <div class="grp-panel" data-grpanel="messages">
-              <div class="ov-card grp-notice" id="grpNotice"></div>
+              <button class="grp-notice" id="grpNotice" type="button" aria-haspopup="dialog" aria-label="Group notice"></button>
               <div id="grpEngage"></div>
-              <div class="grp-wall-h" aria-hidden="true">Group wall</div>
               <div class="grp-feed" id="grpFeed"></div>
               <div class="grp-polls" id="grpPoll"></div>
               <div id="grpBuilder" hidden></div>
             </div>
             <div class="grp-panel" data-grpanel="members" hidden>
-              <div class="ov-card grp-notice" id="grpMembersHead"></div>
+              <div class="grp-sum" id="grpMembersHead"></div>
               <div class="ov-card grp-members" id="grpMembers"></div>
             </div>
             <div class="grp-panel" data-grpanel="prayer" hidden>
@@ -2666,10 +2680,8 @@
             </div>
             <div class="grp-panel" data-grpanel="calendar" hidden>
               <div id="grpNext"></div>
-              <div class="ov-card">
-                <div class="rfl-eyebrow">Upcoming</div>
-                <div class="grp-agenda" id="grpAgenda"></div>
-              </div>
+              <div class="grp-agenda-lbl" id="grpAgendaLbl">After that</div>
+              <div class="grp-agenda" id="grpAgenda"></div>
             </div>
           </div>
           <form class="ib-compose" id="grpCompose" autocomplete="off">
@@ -2677,6 +2689,18 @@
             <button class="grp-pollbtn" id="grpPollBtn" type="button" aria-label="Create a poll or survey" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
             <button class="ib-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12 19.5 5l-4.3 14-3.6-5.4L4.5 12Z"/><path d="m11.6 13.6 7.9-8.6"/></svg></button>
           </form>
+        </div>
+        <div class="ib-sheet grp-sheet" id="grpNoticeSheet" hidden>
+          <div class="ib-sheet-scrim" data-gn-close></div>
+          <div class="ib-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="grpNoticeTitle">
+            <div class="ib-sheet-head">
+              <div class="ov-title" id="grpNoticeTitle">Group notice</div>
+              <button class="ib-sheet-x" type="button" data-gn-close aria-label="Close notice">×</button>
+            </div>
+            <p class="grp-sn-text" id="grpNoticeText"></p>
+            <small class="grp-sn-by" id="grpNoticeBy"></small>
+            <button class="grp-sn-close" type="button" data-gn-close>Close</button>
+          </div>
         </div>
       </div>
 
@@ -4494,6 +4518,7 @@
   let notifSetTab = () => {};
   let inboxReset = () => {};
   let closeInboxSheet = () => false;
+  let closeGrpSheet = () => false;
   let groupStore = null;      // GROUPS from the group-page block, shared with the Inbox group chats
   let grpToInbox = () => {};  // group wall → Inbox chat sync (time/preview/unread + visible thread)
   /* own-message metadata shared by the group wall and the Inbox: edit window, seeded sentAt, read receipts */
@@ -4533,6 +4558,39 @@
       if (typeof m.sentAt !== 'number') m.sentAt = seedSentAt(m.time);
       if (typeof m.read !== 'boolean') m.read = true;
     });
+  }
+  /* bottom-sheet controller shared by the Inbox sheets and the group notice sheet: show/hide,
+     inert on the layer behind (selectors resolved inside opts.root), initial focus and focus restore.
+     Escape ordering stays with each surface (closeInboxSheet / closeGrpSheet). */
+  function sheetCtl(el, opts) {
+    opts = opts || {};
+    const root = opts.root || null;
+    const inertTargets = (opts.inertTargets || []).slice();
+    const setInert = on => { if (!root) return; inertTargets.forEach(sel => { const n = $(sel, root); if (!n) return; if (on) n.setAttribute('inert', ''); else n.removeAttribute('inert'); }); };
+    return {
+      el,
+      isOpen: () => !!el && !el.hidden,
+      open() {
+        if (!el) return false;
+        el.hidden = false;
+        setInert(true);
+        if (opts.onOpen) opts.onOpen();
+        if (opts.initialFocus) setTimeout(() => {
+          if (el.hidden) return;
+          const f = typeof opts.initialFocus === 'function' ? opts.initialFocus() : $(opts.initialFocus, el);
+          if (f) f.focus({ preventScroll: true });
+        }, 40);
+        return true;
+      },
+      close(restoreFocus) {
+        if (!el || el.hidden) return false;
+        el.hidden = true;
+        setInert(false);
+        if (opts.onClose) opts.onClose();
+        if (restoreFocus !== false && opts.restoreFocus) opts.restoreFocus();
+        return true;
+      },
+    };
   }
   let openGroup = () => {};
   let grpToConnect = () => openOv('connect');  // group page → Connect, returning focus to the group's row
@@ -4615,6 +4673,7 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && ovOpen && !tourIsOpen()) {
       if (ovOpen === 'inbox' && closeInboxSheet()) { e.preventDefault(); return; }
+      if (ovOpen === 'group' && closeGrpSheet()) { e.preventDefault(); return; }
       if (ovOpen === 'group') grpToConnect(); else closeOv();
     }
   });
@@ -4951,7 +5010,6 @@
           { who: 'Peter Kamau', initials: 'PK', color: 0, text: 'Perfect, thank you!', time: 'Yesterday 17:30' },
           { who: 'Peter Kamau', initials: 'PK', color: 0, text: 'Perfect. See everyone Thursday at 7.', time: 'Yesterday 17:45' }
         ],
-        memberHead: { h: 'Group members', text: '29 members in MoroMoro. Leaders and apprentices are shown first.', by: 'Tap Encourage to send a kind word.' },
         members: [
           { name: 'Peter Kamau', role: 'Leader', initials: 'PK', color: 0 },
           { name: 'Mary Atieno', role: 'Apprentice', initials: 'MA', color: 1 },
@@ -4967,7 +5025,6 @@
         ],
         next: { day: '24', mon: 'Dec', title: 'Week 4 · Love in action', line: 'Thursday 19:00 · Waiyaki Way campus' },
         agenda: [
-          { when: 'Thu 24', what: 'Group meeting · Week 4', note: '19:00' },
           { when: 'Sat 26', what: 'Community outreach', note: '09:00' },
           { when: 'Thu 31', what: 'End-of-year celebration', note: '19:00' }
         ],
@@ -4992,7 +5049,6 @@
           { who: 'Mercy Wambui', initials: 'MW', color: 4, text: 'Please pray for my interview on Thursday.', time: '09:42' },
           { who: 'Mercy Wambui', initials: 'MW', color: 4, text: 'Thank you. God is faithful.', time: '09:42' }
         ],
-        memberHead: { h: 'Group members', text: '12 members in New Genesis. You lead this group.', by: 'Tap Encourage to send a kind word.' },
         members: [
           { name: 'Alex Mwangi', role: 'Leader', initials: 'AM', color: 0 },
           { name: 'Grace Njoroge', role: 'Apprentice', initials: 'GN', color: 1 },
@@ -5008,7 +5064,6 @@
         ],
         next: { day: '24', mon: 'Dec', title: 'Week 3 · Walking in the Spirit', line: 'Wednesday 20:00 · Downtown campus' },
         agenda: [
-          { when: 'Wed 24', what: 'Group meeting · Week 3', note: '20:00' },
           { when: 'Wed 31', what: 'New Year prayer evening', note: '20:00' }
         ],
         rsvp: { yes: 8, no: 1, mine: '' },
@@ -5029,7 +5084,6 @@
           { who: 'John Mutua', initials: 'JM', color: 5, text: 'We will bring dessert.', time: 'Tue 14:20' },
           { me: true, text: 'See you then!', time: 'Tue 14:41' }
         ],
-        memberHead: { h: 'Group members', text: '5 members in Chezacheza MC First Family.', by: 'Tap Encourage to send a kind word.' },
         members: [
           { name: 'Esther Achieng', role: 'Leader', initials: 'EA', color: 2 },
           { name: 'John Mutua', role: 'Apprentice', initials: 'JM', color: 5 },
@@ -5042,7 +5096,6 @@
         ],
         next: { day: '25', mon: 'Dec', title: 'Family night', line: "Friday 18:30 · Esther and John's home" },
         agenda: [
-          { when: 'Fri 25', what: 'Family night', note: '18:30' },
           { when: 'Fri 02', what: 'New year family supper', note: '18:30' }
         ],
         rsvp: { yes: 4, no: 0, mine: '' },
@@ -5055,15 +5108,24 @@
       }
     };
     let currentGroup = null;
+    let grpSheet = null;
     groupStore = GROUPS;
     const grpMine = m => m.me === true || m.from === 'me';
     /* seeded own messages are delivered + read, and sit well outside the 10-minute edit window */
     Object.keys(GROUPS).forEach(n => stampSeededOwn(GROUPS[n].messages, grpMine));
     const noticeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8a1.5 1.5 0 0 1 1.5 1.5V20l-5.5-3.2L6.5 20V5.5A1.5 1.5 0 0 1 8 4Z"/></svg>';
-    const renderGroupNotice = () => {
-      const h = $('#grpMembersHead', gv);
-      if (!h || !currentGroup) return;
-      h.innerHTML = '<div class="grp-notice-h">' + noticeIcon + esc(currentGroup.memberHead.h) + '</div><p>' + esc(currentGroup.memberHead.text) + '</p><small>' + esc(currentGroup.memberHead.by) + '</small>';
+    /* one quiet notice line at the top of the wall; the full notice body lives in #grpNoticeSheet */
+    const renderGroupNoticeLine = () => {
+      const n = $('#grpNotice', gv);
+      if (!n || !currentGroup) return;
+      const notice = currentGroup.notice;
+      if (!notice) { n.hidden = true; n.innerHTML = ''; return; }
+      n.hidden = false;
+      n.innerHTML = noticeIcon + '<span class="grp-notice-lbl">Notice</span><span class="grp-notice-txt">' + esc(notice.text) + '</span>';
+      n.setAttribute('aria-label', 'Notice: ' + notice.text);
+      const st = $('#grpNoticeText', gv), sb = $('#grpNoticeBy', gv);
+      if (st) st.textContent = notice.text;
+      if (sb) sb.textContent = notice.by;
     };
     const reactBar = (m, i) => {
       const mine = grpMine(m);
@@ -5105,28 +5167,23 @@
       const typingWho = currentGroup.typing;
       if (typingWho) html += '<div class="ib-msg ib-typing grp-typing run-start"><b class="ib-sender">' + esc(typingWho.name) + ' is typing</b><div class="ib-bub ib-typing-b"><i></i><i></i><i></i></div></div>';
       feed.innerHTML = html;
-      const n = $('#grpNotice', gv);
-      if (n) n.innerHTML = '<div class="grp-notice-h">' + noticeIcon + 'Group notice</div><p>' + esc(currentGroup.notice.text) + '</p><small>' + esc(currentGroup.notice.by) + '</small>';
+      renderGroupNoticeLine();
     };
     const calIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="14.6" rx="2.2"/><path d="M8 3.2v4M16 3.2v4M3.6 10h16.8"/></svg>';
     const renderGroupEngage = () => {
       const box = $('#grpEngage', gv);
       if (!box || !currentGroup) return;
-      const g = currentGroup, r = g.rsvp, q = g.question;
-      const when = g.next.line.split(' · ')[0];
-      box.innerHTML = '<div class="ov-card grp-engage">' +
-        '<div class="grp-engage-top"><span class="grp-engage-when">' + calIcon + '<b>' + esc(when) + '</b></span>' +
-        '<span class="grp-rsvp">' +
-          '<button type="button" data-rsvp="yes" class="' + (r.mine === 'yes' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'yes') + '">I\'m going <small>' + r.yes + '</small></button>' +
-          '<button type="button" data-rsvp="no" class="' + (r.mine === 'no' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'no') + '">Can\'t go <small>' + r.no + '</small></button>' +
-        '</span></div>' +
-        '<div class="grp-q"><div class="rfl-eyebrow">Question of the week</div><p>' + esc(q.q) + '</p><div class="grp-chips">' +
+      const q = currentGroup.question;
+      box.innerHTML = '<div class="grp-ask">' +
+        '<span class="grp-ask-lbl">Question of the week</span>' +
+        '<p class="grp-ask-q">' + esc(q.q) + '</p>' +
+        '<div class="grp-ask-opts">' +
         q.chips.map(c => {
           const answered = q.answered === c;
           const locked = q.answered && !answered;
-          return '<button type="button" class="ib-chip grp-qchip' + (answered ? ' on' : '') + '" data-answer="' + esc(c) + '" aria-pressed="' + answered + '"' + (locked ? ' disabled' : '') + '>' + esc(c) + '</button>';
+          return '<button type="button" class="grp-ask-opt' + (answered ? ' on' : '') + '" data-answer="' + esc(c) + '" aria-pressed="' + answered + '"' + (locked ? ' disabled' : '') + '>' + esc(c) + '</button>';
         }).join('') +
-        '</div></div></div>';
+        '</div></div>';
     };
     const pollIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>';
     const surveyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="m8 12.5 2.6 2.6L16 9.5"/></svg>';
@@ -5160,7 +5217,7 @@
           return '<button type="button" class="grp-opt' + (p.voted === oi ? ' on' : '') + '" data-vote="' + oi + '" aria-pressed="' + (p.voted === oi) + '" aria-label="' + esc(o.label) + ' — ' + pct + '%' + (p.voted === oi ? ', your vote' : '') + '"' + (!p.open ? ' disabled' : '') + '><i class="fill" style="width:' + pct + '%"></i><span>' + esc(o.label) + '</span><b>' + pct + '%</b></button>';
         }).join('');
         const canSubmit = survey && !p.submitted && p.picks && p.picks.length > 0;
-        return '<div class="ov-card grp-poll' + (mine ? ' owner' : '') + (!p.open ? ' closed' : '') + '" data-pi="' + pi + '">' +
+        return '<div class="grp-poll' + (mine ? ' owner' : '') + (!p.open ? ' closed' : '') + '" data-pi="' + pi + '">' +
           '<div class="grp-poll-head"><span class="grp-poll-kind">' + (survey ? surveyIcon : pollIcon) + (survey ? 'Survey' : 'Poll') + '<em>by ' + esc(mine ? 'you' : p.by) + (p.open ? '' : ' · closed') + '</em></span>' +
           (mine ? '<button type="button" class="grp-poll-x" data-ptoggle="' + pi + '" aria-label="' + (p.open ? 'Close' : 'Reopen') + ' this ' + (survey ? 'survey' : 'poll') + '">' + (p.open ? 'Close' : 'Reopen') + '</button>' : '') +
           '</div><p>' + esc(p.q) + '</p>' + opts +
@@ -5180,7 +5237,7 @@
       }
       gb.hidden = false;
       if (gbBtn) gbBtn.setAttribute('aria-expanded', 'true');
-      gb.innerHTML = '<form class="ov-card grp-builder" id="grpBuilderForm" novalidate>' +
+      gb.innerHTML = '<form class="grp-builder" id="grpBuilderForm" novalidate>' +
         '<div class="grp-builder-top"><b>Ask the group</b><button class="grp-builder-x" type="button" data-gb-close aria-label="Close poll builder">×</button></div>' +
         '<div class="grp-kinds" role="group" aria-label="Poll or survey">' +
           '<button type="button" class="grp-kind' + (gbKind === 'poll' ? ' on' : '') + '" data-gb-kind="poll" aria-pressed="' + (gbKind === 'poll') + '">Poll<small>One answer each</small></button>' +
@@ -5245,13 +5302,17 @@
       if (gbOpen) { const sc = $('#grpScroll', gv); if (sc) sc.scrollTop = sc.scrollHeight; }
     });
     const renderGroupMembers = () => {
-      const box = $('#grpMembers', gv);
+      const box = $('#grpMembers', gv), sum = $('#grpMembersHead', gv);
       if (!box || !currentGroup) return;
-      renderGroupNotice();
-      box.innerHTML = currentGroup.members.map(m =>
+      const g = currentGroup;
+      if (sum) {
+        const total = (g.meta.split(' · ').pop() || '').trim();
+        const leaders = g.members.filter(m => m.role === 'Leader').length;
+        sum.textContent = total + ' · ' + leaders + (leaders === 1 ? ' leader' : ' leaders');
+      }
+      box.innerHTML = g.members.map(m =>
         '<div class="grp-member"><span class="ib-av" aria-hidden="true">' + esc(m.initials) + '</span>' +
-        '<span class="grp-member-who"><b>' + esc(m.name) + (m.name === 'Alex Mwangi' && currentGroup.lead ? ' (You)' : '') + '</b><small>' + esc(m.role === 'Member' ? 'Member' : m.role === 'Leader' ? 'Leads this group' : 'Apprentice') + '</small></span>' +
-        '<span class="grp-role' + (m.role === 'Leader' ? ' lead' : '') + '">' + esc(m.role) + '</span>' +
+        '<span class="grp-member-who"><b>' + esc(m.name) + (m.name === 'Alex Mwangi' && g.lead ? ' (You)' : '') + '</b><small>' + esc(m.role === 'Member' ? 'Member' : m.role === 'Leader' ? 'Leads this group' : 'Apprentice') + '</small></span>' +
         '<button class="grp-enc" type="button" data-enc="' + esc(m.name) + '">Encourage</button></div>'
       ).join('');
     };
@@ -5259,8 +5320,8 @@
       const box = $('#grpPrayers', gv);
       if (!box || !currentGroup) return;
       box.innerHTML = currentGroup.prayers.map((p, i) =>
-        '<div class="ov-card grp-prayer"><p>' + esc(p.text) + '</p><div class="grp-prayer-foot"><small>' + esc(p.by) + ' · <span data-pray-count="' + i + '">' + p.count + '</span> prayed</small>' +
-        '<button class="grp-pray-btn' + (p.prayed ? ' on' : '') + '" type="button" data-pray="' + i + '" aria-pressed="' + p.prayed + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>' + (p.prayed ? 'You prayed' : 'I prayed') + '</button></div></div>'
+        '<div class="ov-card grp-prayer"><p>' + esc(p.text) + '</p><div class="grp-prayer-foot"><small>' + esc(p.by) + '</small>' +
+        '<button class="grp-pray-btn' + (p.prayed ? ' on' : '') + '" type="button" data-pray="' + i + '" aria-pressed="' + p.prayed + '">' + (p.prayed ? 'You prayed' : 'I prayed') + ' · <span data-pray-count="' + i + '">' + p.count + '</span></button></div></div>'
       ).join('');
     };
     // Devotional sharing hook: Bibles reader / saved devotions share into a group's prayer wall
@@ -5272,13 +5333,22 @@
       return true;
     };
     const renderGroupCalendar = () => {
-      const nx = $('#grpNext', gv), ag = $('#grpAgenda', gv);
+      const nx = $('#grpNext', gv), ag = $('#grpAgenda', gv), agl = $('#grpAgendaLbl', gv);
       if (!nx || !ag || !currentGroup) return;
-      const n = currentGroup.next;
-      nx.innerHTML = '<button class="ov-card grp-next" type="button" id="grpAddCal"><span class="grp-date"><b>' + esc(n.day) + '</b><span>' + esc(n.mon) + '</span></span>' +
-        '<span class="grp-next-who"><b>Next: ' + esc(n.title) + '</b><small>' + esc(n.line) + '</small></span>' +
-        '<span class="grp-next-add">Add</span></button>';
-      ag.innerHTML = currentGroup.agenda.map(a =>
+      const g = currentGroup, n = g.next, r = g.rsvp;
+      nx.innerHTML = '<div class="ov-card grp-meet">' +
+        '<div class="grp-meet-top"><span class="grp-date"><b>' + esc(n.day) + '</b><span>' + esc(n.mon) + '</span></span>' +
+        '<span class="grp-meet-who"><small class="grp-meet-lbl">Next meeting</small><b>' + esc(n.title) + '</b><small>' + esc(n.line) + '</small></span></div>' +
+        '<div class="grp-rsvp">' +
+          '<button type="button" data-rsvp="yes" class="' + (r.mine === 'yes' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'yes') + '">I\'m going <small>' + r.yes + '</small></button>' +
+          '<button type="button" data-rsvp="no" class="' + (r.mine === 'no' ? 'on' : '') + '" aria-pressed="' + (r.mine === 'no') + '">Can\'t go <small>' + r.no + '</small></button>' +
+        '</div>' +
+        '<button class="grp-addcal" type="button" id="grpAddCal">' + calIcon + 'Add to calendar</button>' +
+        '</div>';
+      const later = g.agenda.slice();
+      if (agl) agl.hidden = !later.length;
+      ag.hidden = !later.length;
+      ag.innerHTML = later.map(a =>
         '<div class="grp-agenda-row"><time>' + esc(a.when) + '</time><span>' + esc(a.what) + '</span><small>' + esc(a.note) + '</small></div>'
       ).join('');
     };
@@ -5332,12 +5402,15 @@
     openGroup = name => {
       const g = GROUPS[name] || GROUPS['MoroMoro'];
       currentGroup = g;
+      if (grpSheet) grpSheet.close(false);
       $('#grpAvatar', gv).textContent = g.initials;
-      $('#grpKicker', gv).textContent = g.kicker;
       const gNameEl = $('#grpName', gv), gMetaEl = $('#grpMeta', gv);
       gNameEl.textContent = g.name; gNameEl.title = g.name;
-      gMetaEl.innerHTML = g.meta.split(' · ').map(part => '<span class="grp-meta-s">' + esc(part) + '</span>').join('');
-      gMetaEl.title = g.meta;
+      const metaParts = g.meta.split(' · ');
+      const when = (metaParts[1] || '').replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)/, d => d.slice(0, 3));
+      const metaLine = [g.kicker, when, metaParts[2]].filter(Boolean).join(' · ');
+      gMetaEl.textContent = metaLine;
+      gMetaEl.title = metaLine;
       $('#grpYou', gv).hidden = !g.lead;
       ensurePolls(g);
       if (gbBtn) gbBtn.hidden = !g.lead;
@@ -5359,6 +5432,7 @@
     if (grpBack) grpBack.addEventListener('click', () => grpToConnect());
     /* closing the group page lands on Connect with focus back on the group's own row (falls back to Connect's close button) */
     grpToConnect = () => {
+      if (grpSheet) grpSheet.close(false);
       const g = currentGroup;
       openOv('connect');
       if (!g) return;
@@ -5404,43 +5478,42 @@
       phoneToast(p.prayed ? 'You prayed for this' : 'Prayer removed');
     });
     $('#grpNext', gv).addEventListener('click', e => {
-      if (e.target.closest('#grpAddCal')) phoneToast('Added to your calendar');
+      const g = currentGroup;
+      if (!g) return;
+      if (e.target.closest('#grpAddCal')) { phoneToast('Added to your calendar'); return; }
+      const rb = e.target.closest('[data-rsvp]');
+      if (!rb) return;
+      const v = rb.dataset.rsvp, r = g.rsvp;
+      if (r.mine === v) { r[v] -= 1; r.mine = ''; }
+      else {
+        if (r.mine) r[r.mine] -= 1;
+        r[v] += 1; r.mine = v;
+      }
+      renderGroupCalendar();
+      const nb = $('#grpNext [data-rsvp="' + v + '"]', gv);
+      if (nb) nb.focus({ preventScroll: true });
+      phoneToast(r.mine === 'yes' ? "You're going — see you there" : r.mine === 'no' ? "Noted — we'll miss you" : 'RSVP removed');
     });
     $('#grpEngage', gv).addEventListener('click', e => {
       const g = currentGroup;
       if (!g) return;
-      const rb = e.target.closest('[data-rsvp]');
-      if (rb) {
-        const v = rb.dataset.rsvp, r = g.rsvp;
-        if (r.mine === v) { r[v] -= 1; r.mine = ''; }
-        else {
-          if (r.mine) r[r.mine] -= 1;
-          r[v] += 1; r.mine = v;
-        }
-        renderGroupEngage();
-        const nb = $('#grpEngage [data-rsvp="' + v + '"]', gv);
-        if (nb) nb.focus({ preventScroll: true });
-        phoneToast(r.mine === 'yes' ? "You're going — see you there" : r.mine === 'no' ? "Noted — we'll miss you" : 'RSVP removed');
-        return;
-      }
       const chip = e.target.closest('[data-answer]');
-      if (chip) {
-        const q = g.question;
-        if (q.answered) return;
-        q.answered = chip.dataset.answer;
-        const gm = { me: true, text: q.answered, time: 'Now', sentAt: Date.now(), read: false };
-        g.messages.push(gm);
-        scheduleReadFlip(gm, () => { if (currentGroup === g) renderGroupFeed(); });
-        grpToInbox(g.name, true);
-        renderGroupFeed();
-        renderGroupEngage();
-        const sc = $('#grpScroll', gv);
-        if (sc) sc.scrollTop = sc.scrollHeight;
-        const fb = $$('#grpEngage .grp-qchip', gv).find(b => b.dataset.answer === q.answered);
-        if (fb) fb.focus({ preventScroll: true });
-        phoneToast('Posted to the group');
-        scheduleGroupReplies();
-      }
+      if (!chip) return;
+      const q = g.question;
+      if (q.answered) return;
+      q.answered = chip.dataset.answer;
+      const gm = { me: true, text: q.answered, time: 'Now', sentAt: Date.now(), read: false };
+      g.messages.push(gm);
+      scheduleReadFlip(gm, () => { if (currentGroup === g) renderGroupFeed(); });
+      grpToInbox(g.name, true);
+      renderGroupFeed();
+      renderGroupEngage();
+      const sc = $('#grpScroll', gv);
+      if (sc) sc.scrollTop = sc.scrollHeight;
+      const fb = $$('#grpEngage .grp-ask-opt', gv).find(b => b.dataset.answer === q.answered);
+      if (fb) fb.focus({ preventScroll: true });
+      phoneToast('Posted to the group');
+      scheduleGroupReplies();
     });
     $('#grpFeed', gv).addEventListener('click', e => {
       const g = currentGroup;
@@ -5521,6 +5594,29 @@
       const nb = $('#grpPoll [data-pi="' + pi + '"] [data-vote="' + oi + '"]', gv);
       if (nb) nb.focus({ preventScroll: true });
       phoneToast('Vote counted');
+    });
+    /* notice sheet: the slim notice line on the wall opens the full notice (shared sheetCtl) */
+    const gNoticeBtn = $('#grpNotice', gv);
+    const gSheetEl = $('#grpNoticeSheet', gv);
+    if (gSheetEl) {
+      grpSheet = sheetCtl(gSheetEl, {
+        root: gv,
+        inertTargets: ['.grp-head', '.grp-tabs', '.grp-body'],
+        initialFocus: () => $('.ib-sheet-x', gSheetEl),
+        restoreFocus: () => { const b = $('#grpNotice', gv); if (b) b.focus({ preventScroll: true }); },
+      });
+      gSheetEl.addEventListener('click', e => { if (e.target.closest('[data-gn-close]') && grpSheet) grpSheet.close(true); });
+      closeGrpSheet = () => {
+        if (grpSheet && grpSheet.isOpen()) { grpSheet.close(true); return true; }
+        return false;
+      };
+    }
+    if (gNoticeBtn) gNoticeBtn.addEventListener('click', () => {
+      if (!currentGroup || !currentGroup.notice) return;
+      const st = $('#grpNoticeText', gv), sb = $('#grpNoticeBy', gv);
+      if (st) st.textContent = currentGroup.notice.text;
+      if (sb) sb.textContent = currentGroup.notice.by;
+      if (grpSheet) grpSheet.open();
     });
   }
 
@@ -6055,32 +6151,22 @@
     function makeSheet(el, opts) {
       opts = opts || {};
       const inertTargets = opts.inertTargets || SHEET_INERT;
+      const base = sheetCtl(el, Object.assign({}, opts, { root: iv, inertTargets }));
       const ctl = {
         el,
-        isOpen: () => !!el && !el.hidden,
+        isOpen: base.isOpen,
         open() {
           if (!el) return false;
           activeSheet = el;
-          el.hidden = false;
-          inertTargets.forEach(sel => { const n = $(sel, iv); if (n) n.setAttribute('inert', ''); });
           if (fab) fab.hidden = true;
-          if (opts.onOpen) opts.onOpen();
-          if (opts.initialFocus) setTimeout(() => {
-            if (el.hidden) return;
-            const f = typeof opts.initialFocus === 'function' ? opts.initialFocus() : $(opts.initialFocus, el);
-            if (f) f.focus({ preventScroll: true });
-          }, 40);
-          return true;
+          return base.open();
         },
         close(restoreFocus) {
           if (!el || el.hidden) return false;
-          el.hidden = true;
           if (activeSheet === el) activeSheet = null;
-          if (!activeSheet) inertTargets.forEach(sel => { const n = $(sel, iv); if (n) n.removeAttribute('inert'); });
-          if (fab) fab.hidden = !threadPane.hidden;
-          if (opts.onClose) opts.onClose();
-          if (restoreFocus !== false && opts.restoreFocus) opts.restoreFocus();
-          return true;
+          const closed = base.close(restoreFocus);
+          if (!activeSheet && fab) fab.hidden = !threadPane.hidden;
+          return closed;
         },
       };
       sheetCtls.push(ctl);
