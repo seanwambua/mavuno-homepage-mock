@@ -4432,27 +4432,25 @@
   });
 
   /* ===== layout variants =====
-     ?layout=1 (default) -> slider on top, tiles, then Verse of the day
-     ?layout=2 -> slider on top, Verse of the day, then tiles (source order)
-     ?layout=3 -> Verse of the day, tiles, slider beneath Events ===== */
+     ?layout=1 (default) -> tiles, Today deck, then Verse of the day
+     ?layout=2 -> Today deck, tiles, then Verse of the day
+     ?layout=3 -> Today deck, Verse of the day, then tiles (source order) ===== */
   const layoutParam = new URLSearchParams(location.search).get('layout');
-  if (layoutParam !== '2' && layoutParam !== '3') {
-    const qpillsEl = document.querySelector('.qpills');
-    const deckEl = document.querySelector('.deckwrap');
-    const verseTitle = [...document.querySelectorAll('.pad')].find(el => el.querySelector('.section-title.tight'));
-    const verseGrid = document.querySelector('.jumpgrid.verse-sec');
-    if (qpillsEl && deckEl && verseTitle && verseGrid) {
-      deckEl.after(qpillsEl);
-      qpillsEl.after(verseTitle);
-      verseTitle.after(verseGrid);
-      updateDeckDepth();
-      deckSync(loadDeckIndex());
-    }
-  } else if (layoutParam === '3') {
-    const qpillsEl = document.querySelector('.qpills');
-    const deckEl = document.querySelector('.deckwrap');
-    if (qpillsEl && deckEl) {
-      qpillsEl.after(deckEl);
+  const layoutSeq = layoutParam === '2'
+    ? ['deck', 'tiles', 'verse', 'grid']
+    : layoutParam === '3'
+      ? ['deck', 'verse', 'grid', 'tiles']
+      : ['tiles', 'deck', 'verse', 'grid'];
+  {
+    const nodes = {
+      tiles: document.querySelector('.qpills'),
+      deck: document.querySelector('.deckwrap'),
+      verse: [...document.querySelectorAll('.pad')].find(el => el.querySelector('.section-title.tight')),
+      grid: document.querySelector('.jumpgrid.verse-sec'),
+    };
+    const seq = layoutSeq.map(k => nodes[k]);
+    if (seq.every(Boolean)) {
+      for (let i = 1; i < seq.length; i++) seq[i - 1].after(seq[i]);
       updateDeckDepth();
       deckSync(loadDeckIndex());
     }
